@@ -3211,6 +3211,8 @@ for (const f of readdirSync(join(ROOT, 'tools/smoke-sb4')).filter((n) => n.endsW
 if (existsSync(join(ROOT, 'tools/smoke-sb5'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb5')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb5', f)))).default(H);
 // SB6 (WP-10): tools/smoke-sb6/index.mjs builds the shared helpers (H.S6) and loads one scene file per owning WP ('SB6 *' scenes; the baseline run is 'SB6 baseline*').
 if (existsSync(join(ROOT, 'tools/smoke-sb6/index.mjs'))) await (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb6/index.mjs')))).default(H);
+// SB8: tools/smoke-sb8/*.mjs, one scene file per change ('SB8 D34: ...').
+if (existsSync(join(ROOT, 'tools/smoke-sb8'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb8')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb8', f)))).default(H);
 
 // ---- run ------------------------------------------------------------------------------------
 let failed = 0;

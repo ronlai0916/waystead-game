@@ -359,7 +359,16 @@ button.sheetrow { width: 100%; font: inherit; text-align: left; cursor: pointer;
 .today__bigtext { display: grid; gap: 2px; min-width: 0; }
 .today__bigtext b { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
 .today__bigtext small { font-size: 1rem; font-weight: 600; line-height: 1.25; opacity: 0.95; }
-@media (max-height: 699px) { .today__big { min-height: 64px; } .today .tile__sub { display: none; } .today .tile { min-height: 56px; } .today__l { gap: 6px; } }
+/* SB8 D34: the question and its two choices where the one Play Wordbright button was; stacked (two side by side do not fit at 320 px), each as high as the main button */
+.today__ask-wrap { display: grid; gap: 8px; }
+.today__ask { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--text); }
+.today__choices { display: grid; gap: 8px; }
+.today__choice { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 72px; padding: 8px 18px; font-size: 1.3rem; text-align: center; text-decoration: none; }
+.today__choice svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.today__bye { display: grid; gap: 10px; justify-items: start; outline: none; }
+.today__byeline { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; color: var(--text); }
+.today__byelink { min-height: 48px; padding: 0 18px; font-size: 1rem; text-decoration: none; }
+@media (max-height: 699px) { .today__big, .today__choice { min-height: 64px; } .today .tile__sub { display: none; } .today .tile { min-height: 56px; } .today__l { gap: 6px; } }
 
 /* The 7 stones: grouped by the day they open. A label under each group only in a short week. */
 .daystones { display: flex; gap: 6px; width: 100%; box-sizing: border-box; }

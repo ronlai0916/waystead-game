@@ -70,7 +70,7 @@ html:is([data-h="xs"], [data-h="s"]) body.is-child .spellpage .pagehead { margin
 }
 @media (max-width: 600px) {
 /* from child.css: @media (max-height: 699px) { .today__big */
-html:is([data-h="xs"], [data-h="s"]) .today__big { min-height: 64px; }
+html:is([data-h="xs"], [data-h="s"]) :is(.today__big, .today__choice) { min-height: 64px; }
 html:is([data-h="xs"], [data-h="s"]) .today .tile__sub { display: none; }
 html:is([data-h="xs"], [data-h="s"]) .today .tile { min-height: 56px; }
 html:is([data-h="xs"], [data-h="s"]) .today__l { gap: 6px; }

@@ -130,10 +130,19 @@ export const dayNumber = (g, day) => Math.min(weekLength(g), Math.max(1, W.daysB
 /** "Friday" while the test is within a week, else "Fri 27 Nov". */
 export const testWhen = (g, day) => { const n = W.daysBetween(day, g.test); return n > 0 && n < 7 ? C.weekdayName(g.test) : W.dayLabel(g.test); };
 
+/** SB8 D34: the quiet goodbye's choice and its line (5 words: fits Step by step), and the device's note of it: `sb.bye:<player>` holds the day, never synced. */
+export const BYE_CHOICE = 'Come back tomorrow';
+export const BYE_LINE = 'Well done! See you tomorrow.';
+export const byeKey = (player) => 'sb.bye:' + (player || '');
+export function byeSeen(storage, player, day) { try { return !!day && storage.getItem(byeKey(player)) === day; } catch (e) { return false; } }
+export function byeSet(storage, player, day) { try { storage.setItem(byeKey(player), day); return true; } catch (e) { return false; } }
+const deviceStorage = () => { try { return localStorage; } catch (e) { return null; } };
+
 /**
  * What Today says (07a to 07p), all in a child's words:
  *   line (the short-week line under "Hello"), sub (the day line), big + bigSub (the main button), to ('job' | 'practice' | 'wordbright' | 'tricky'),
  *   jobs (how many today), say (what Read it to me reads).
+ *   D34: when the main button would be "Play Wordbright" it also has ask (the question), choices (two button labels) and bye (the goodbye line).
  * `jobs` = todayJobs; `year` = the child's school year (Game day's game count); `score` = { right, of } on the day the test was done.
  */
 export function todayText({ g, st, day, year = 0, jobs = [], testStarted = false, score = null, finishedLine = '', sbs = false }) {
@@ -172,7 +181,8 @@ export function todayText({ g, st, day, year = 0, jobs = [], testStarted = false
     }
     return out({ sub: kind === 'full' ? dayLine : 'Your test is on ' + when + '.', big: 'Do today’s job', bigSub: jobLabel(step, { games: gamesN, sentences: sentN }), to: 'job' });
   }
-  const WB = { big: 'Play Wordbright', to: 'wordbright' };
+  // SB8 D34: where the main button was "Play Wordbright", Today asks a question with two choices (`choices`; the first is the quiet goodbye, `bye`).
+  const WB = { big: 'Play Wordbright', to: 'wordbright', ask: sbs ? 'What next?' : 'What would you like to do?', choices: [BYE_CHOICE, 'Play Wordbright'], bye: BYE_LINE };
   if (st.status === 'done') {
     if (score) {
       const missed = score.of - score.right;
@@ -283,7 +293,19 @@ export function childHome(main) {
     : things.length > 1 ? '<div class="today__things"><button type="button" class="sheetrow tile" data-things aria-haspopup="dialog"><span class="sheetrow__text"><b>' + things.length + ' things waiting</b></span><span class="sheetrow__go" aria-hidden="true">' + SVG.chevron + '</span></button></div>' : '';
   const back = r.hideWords ? '' : (r.comeBack || []).map((x) => '<a class="linkbtn" href="' + comeBackHref(g, x.word, x.flow) + '" data-comeback>Come back to this: ' + esc(x.word) + '</a>').join('');
   const stones = g && st ? '<a class="seeweek" href="' + groupHref(g.id) + '/path" data-pathcard aria-label="See my week">' + stonesHtml(st.steps, day) + '</a>' : '';
-  const say = [t.line, t.sub, t.big + '.', t.bigSub].filter(Boolean).join(' ');
+  const player = S.currentPlayer() || '';
+  const sayChoices = [t.line, t.sub, t.ask, t.choices ? t.choices[0] + ', or ' + t.choices[1].replace(/^Play/, 'play') + '.' : ''].filter(Boolean).join(' ');
+  let say = t.ask ? sayChoices : [t.line, t.sub, t.big + '.', t.bigSub].filter(Boolean).join(' ');
+  // D34: the question and its two choices (the goodbye replaces them for the rest of the day); Play Wordbright is the main one, as before
+  const choicesHtml = () => '<p class="today__ask" id="today-ask" data-ask>' + esc(t.ask) + '</p><div class="today__choices" role="group" aria-labelledby="today-ask" data-choices>'
+    + '<button type="button" class="btn btn--ghost btn--hero today__choice" data-bye-choice>' + esc(t.choices[0]) + '</button>'
+    + '<a class="btn btn--primary btn--hero today__choice" href="' + esc(href) + '" data-wordbright>' + SVG.play + '<span>' + esc(t.choices[1]) + '</span></a></div>';
+  const byeHtml = () => '<div class="today__bye" role="status" tabindex="-1" data-bye><p class="today__byeline">' + esc(t.bye) + '</p>'
+    + '<a class="btn btn--ghost today__byelink" href="' + esc(href) + '" data-wordbright>' + esc(t.choices[1]) + '</a></div>';
+  const byeNow = !!t.ask && byeSeen(deviceStorage(), player, day);
+  if (byeNow) say = t.bye;
+  const mainHtml = t.ask ? '<div class="today__ask-wrap" data-askwrap>' + (byeNow ? byeHtml() : choicesHtml()) + '</div>'
+    : '<a class="btn btn--primary btn--hero today__big" href="' + esc(href) + '"' + attr + '>' + SVG.play + '<span class="today__bigtext"><b>' + esc(t.big) + '</b><small>' + esc(t.bigSub) + '</small></span></a>';
   const practiceTile = tileHtml({ href: '#/chapters', icon: SVG.practice, title: 'Practice', sub: g ? 'Year chapters and lists, any time' : 'Year chapters, one at a time', lock: locked && !!g, ...(locked && g ? { sub: 'Opens after your test' } : {}) });
   const showTricky = !!g && st.status !== 'finished' && !(score && !t.big.startsWith('Practise the'));
   const trickyTile = showTricky ? tileHtml({ href: '#/tricky', icon: SVG.again, title: 'Words to practise again', sub: locked ? 'Opens after your test' : tricky ? plural(tricky, 'word') : 'None yet', lock: locked }) : '';
@@ -295,9 +317,19 @@ export function childHome(main) {
     + '<div class="today__subrow"' + (st && st.catchUp ? ' data-catchup' : '') + '><p class="today__sub">' + esc(t.sub) + '</p>'
     + '<button type="button" class="btn btn--ghost hearit hearit--icon" data-hear title="Read it to me" aria-label="Read it to me: ' + esc(t.sub) + '">' + SVG.say + '<span class="hearit__t">Read it to me</span></button></div>'
     + thingsHtml + (back ? '<div class="comeback">' + back + '</div>' : '') + '</div>'
-    + '<div class="today__r"><a class="btn btn--primary btn--hero today__big" href="' + esc(href) + '"' + attr + '>' + SVG.play + '<span class="today__bigtext"><b>' + esc(t.big) + '</b><small>' + esc(t.bigSub) + '</small></span></a>'
+    + '<div class="today__r">' + mainHtml
     + practiceTile + trickyTile + '</div></section>' + todayFoot();
   main.querySelector('[data-hear]').addEventListener('click', () => sayLine(say));
+  const byeBtn = main.querySelector('[data-bye-choice]');
+  if (byeBtn) byeBtn.addEventListener('click', () => { // D34: "Come back tomorrow" -> the quiet goodbye, remembered for this player and this day only
+    byeSet(deviceStorage(), player, day);
+    say = t.bye;
+    const wrap = main.querySelector('[data-askwrap]');
+    if (!wrap) return;
+    wrap.innerHTML = byeHtml();
+    const b = wrap.querySelector('[data-bye]');
+    if (b) b.focus();
+  });
   const change = main.querySelector('[data-week-change]');
   if (change) change.addEventListener('click', () => openWeeks(change, pick.weeks, (id) => { setWeek(id); if (!change.isConnected) return; childHome(main); const b = main.querySelector('[data-week-change]'); if (b) b.focus(); }));
   const goWeek = main.querySelector('[data-go-week]');
