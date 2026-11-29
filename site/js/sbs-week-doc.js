@@ -8,7 +8,7 @@ import * as Su from './setup-doc.js';
 import * as Rows from './rows-doc.js';
 import { RULES } from './sbs-rules.js';
 import { fillableOf } from './tiles-doc.js';
-import { CODE } from './ladder-doc.js';
+import { CODE, rungsFor } from './ladder-doc.js';
 import { newWordCap } from './session-doc.js';
 
 /** The names a child sees for the seven stones (code names stay hello, fix, games, story, practice, test, mend). */
@@ -155,13 +155,17 @@ export function wayFor(d, g, step, setup) {
 
 // ---- the grown-up's estimate (TR-30a, D14, D18-D24) ------------------------------------------------------------------
 // Counted stone by stone, only the work still to do (a clean child, so "at least"):
-//   Meet     tries = sum(letters + 1) + 1 quick check a word   sittings = max(ceil(tries * secondsPerTry / (60 m)), ceil(words / newWordCap))
+//   Meet     tries = sum(steps up the ladder: Copy, Parts, chunk steps, letter rungs, whole word; letters + 1 for a one-chunk word) + 1 quick check a word   sittings = max(ceil(tries * secondsPerTry / (60 m)), ceil(words / newWordCap))
 //   Ladder   tries = 2 a word                                  sittings = max(ceil(tries * ... / (60 m)), ceil(words / reviewWords))
 //   Rows     tries = sizes 2 .. startAtAllFrom-1: ceil(2 N) each; sizes from startAtAllFrom: together ceil(1.2 N * count)   sittings = ceil(tries * ... / (60 m))
 //   Meanings 1; Sentences ceil(sentences / 2)  (3, 2 or 1 sentences for a full, short or quick week)
 // perDay = ceil(sittings / days to the test, at least 1). No skip factor, no focus words, no parking: every word climbs every rung.
-const lettersOf = (w) => fillableOf(typeof w === 'string' ? w : w.word).length;
 const nameOf = (w) => (typeof w === 'string' ? w : w.word);
+/** Tries to climb a new word's whole ladder (SB9): rungsFor(entry).length - 1. A one-chunk word, or one whose entry is not known, is letters + 1, as before. */
+const climbOf = (w, entryOf) => {
+  const e = typeof w === 'string' ? (entryOf && entryOf(w)) || { word: w } : w;
+  return rungsFor(e && e.word ? e : { word: nameOf(w) }).length - 1;
+};
 
 /** What of the week is still to do, for `estimate`: { meetWords, fixWords, sizes, meanings, sentences }. */
 export function remaining(d, g, today) {
@@ -176,7 +180,7 @@ export function remaining(d, g, today) {
   };
 }
 
-export function estimate(words, { minutes = RULES.session.defaultMinutes, today, test, start, kind, year, left, rules = RULES } = {}) {
+export function estimate(words, { minutes = RULES.session.defaultMinutes, today, test, start, kind, year, left, rules = RULES, entryOf = null } = {}) {
   const N = words.length;
   const m = rules.session.minutes.includes(minutes) ? minutes : rules.session.defaultMinutes;
   const secs = rules.est.secondsPerTry;
@@ -185,7 +189,7 @@ export function estimate(words, { minutes = RULES.session.defaultMinutes, today,
   const sizes = left ? left.sizes : Rows.roundSizes(N, rules);
   const lowSizes = sizes.filter((k) => k < rules.rows.startAtAllFrom).length;
   const highSizes = sizes.length - lowSizes;
-  const meetTries = words.filter((w) => meetList.includes(nameOf(w))).reduce((n, w) => n + lettersOf(w) + 1, 0) + meetList.length;
+  const meetTries = words.filter((w) => meetList.includes(nameOf(w))).reduce((n, w) => n + climbOf(w, entryOf), 0) + meetList.length;
   const ladderTries = 2 * fixN;
   const rowTries = lowSizes * Math.ceil(rules.est.rowTriesLow * N) + Math.ceil(rules.est.rowTriesHigh * N * highSizes - 1e-9);
   const sit = (tries, words, cap) => (words > 0 || tries > 0 ? Math.max(Math.ceil((tries * secs) / (60 * m)), Math.ceil(words / cap)) : 0);
@@ -211,6 +215,6 @@ export function estimate(words, { minutes = RULES.session.defaultMinutes, today,
 }
 
 /** The estimate for a week in the data: only what is left to do, from today. */
-export function estimateFor(d, g, today, setup, { year } = {}) {
-  return estimate(g.words, { minutes: Su.sbsOf(setup).min, today, test: g.test, start: g.start, year, left: remaining(d, g, today) });
+export function estimateFor(d, g, today, setup, { year, entryOf = null } = {}) {
+  return estimate(g.words, { minutes: Su.sbsOf(setup).min, today, test: g.test, start: g.start, year, entryOf, left: remaining(d, g, today) });
 }

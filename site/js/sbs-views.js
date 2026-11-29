@@ -35,6 +35,7 @@ const { CODE } = L;
 export const STEP_TEXT = Object.freeze({
   meet: 'Look, listen, then say it.',
   copy: 'Copy the word with the tiles.',
+  parts: 'Put the parts in order.',
   one: 'Fill the missing letter.',
   many: 'Fill the missing letters.',
   all: 'Hear it, then spell it.',
@@ -274,13 +275,14 @@ function arrived(main) {
 // ---- Peek: the one component, peek.js (the same place on every screen, TR-41) -------------------------------------------
 
 // ---- one word: the rung screen ------------------------------------------------------------------------------------
-const lvOf = (entry, code, keys) => (code === CODE.COPY ? 1 : code >= CODE.ALL ? (keys ? 0 : 4) : code >= L.middleCode(entry) ? 3 : 2);
+const lvOf = (entry, code, keys) => (code === CODE.COPY || code === CODE.PARTS ? 1 : code >= CODE.ALL ? (keys ? 0 : 4) : code >= L.middleCode(entry) ? 3 : 2); // SB9: Parts is level 1 like Copy (the parts are given), a chunk step level 2
 export const lvForTry = lvOf;
 
 /** The instruction for a rung. */
 export function lineFor(entry, code, { check = false } = {}) {
   if (check && code >= CODE.ALL) return STEP_TEXT.check;
   if (code === CODE.COPY) return STEP_TEXT.copy;
+  if (code === CODE.PARTS) return STEP_TEXT.parts;
   if (code >= CODE.ALL) return STEP_TEXT.all;
   return L.gapsAt(entry, code, {}).length === 1 ? STEP_TEXT.one : STEP_TEXT.many;
 }
@@ -350,6 +352,24 @@ function keysCtrl(root, spec, { onChange }) {
     destroy() {},
   };
 }
+/** SB9 (D36): the Parts step's boxes: one `.lgap` per part, the same buttons the tray fills (gap = the part's place). No letter is shown: the word is not given away. */
+export function partsBoxesHtml(spec) {
+  const n = spec.parts.length;
+  return '<div class="s6-boxes"><div class="spellboxes tileboxes is-parts" data-boxes data-np="' + n + '">'
+    + spec.parts.map((p, i) => '<button type="button" class="lgap" data-gap="' + i + '" aria-label="part ' + (i + 1) + ' of ' + n + ', empty" disabled data-nth="' + (i + 1) + '"></button>').join('') + '</div></div>';
+}
+/** The Parts tray: the part tiles in two rows (three when the parts are long for the screen), the same `.ltile` buttons and classes as the letter tray. */
+export function partsTrayHtml(spec, size = 0, room = (typeof innerWidth === 'number' ? innerWidth : 390)) {
+  const tiles = spec.tiles;
+  const wide = (t) => Math.max(size || 48, [...t.ch].length * 15 + 28);
+  const avail = Math.max(260, room - 40);
+  const fits = (list) => list.reduce((a, t) => a + wide(t), 0) + (list.length - 1) * 8 <= avail;
+  let per = Math.ceil(tiles.length / 2);
+  const rowsOf = (k) => { const out = []; for (let i = 0; i < tiles.length; i += k) out.push(tiles.slice(i, i + k)); return out; };
+  while (per > 1 && !rowsOf(per).every(fits)) per -= 1;
+  const rows = rowsOf(per).map((r) => '<div class="keyboard-row">' + r.map((t) => '<button type="button" class="ltile" data-tile="' + t.id + '" aria-label="part ' + esc(t.ch) + '">' + esc(t.ch) + '</button>').join('') + '</div>').join('');
+  return '<div class="keyboard keyboard--tray keyboard--parts' + (size === 56 || size === 48 ? ' t' + size : '') + '" role="group" aria-label="Parts">' + rows + '</div>';
+}
 const keysSpecFor = (entry) => { const letters = [...entry.word].map((ch) => ({ ch, shown: false })); const gaps = T.fillableOf(entry.word); gaps.forEach(() => {}); return { word: entry.word, letters: [...entry.word].map((ch, i) => ({ ch, shown: !gaps.includes(i) })), gaps, tiles: [] , level: 5, rows: 0, glowAfter: 2, code: CODE.ALL, input: 'keys', model: false, _n: letters.length }; };
 
 /**
@@ -363,7 +383,8 @@ export function rungScreen(main, o) {
   const { entry, code } = o;
   const word = entry.word;
   const keys = o.input === 'keys' && code >= CODE.ALL;
-  const spec = keys ? keysSpecFor(entry) : L.traySpec(entry, code, { day: o.day || '', usual: o.usual || [], lexicon: D.lexicon(), input: 'tiles' });
+  const isParts = code === CODE.PARTS; // SB9: one box per part, the parts (and one wrong part) as tiles
+  const spec = isParts ? L.partsSpec(entry, o.day || '') : keys ? keysSpecFor(entry) : L.traySpec(entry, code, { day: o.day || '', usual: o.usual || [], lexicon: D.lexicon(), input: 'tiles' });
   if (!spec) { main.innerHTML = frame('prac', '<div class="s6-mid"><p>' + esc(RULES.lines.endCalm) + '</p></div>'); return { destroy() {}, snapshot: () => ({}), lock() {} }; }
   const gaps = spec.gaps;
   const noPeek = code <= CODE.COPY && !o.check && code === CODE.COPY ? true : code === CODE.MEET;
@@ -371,8 +392,9 @@ export function rungScreen(main, o) {
   const first = o.line || lineFor(entry, code, { check: o.check });
   const pic = picHtml(entry);
   const model = spec.model ? Tr.modelHtml(word) : '';
-  const board = keys ? keyboardHtml() : Tr.trayHtml(spec, { back: false, size });
-  const block = model + '<div class="s6-boxline">' + boxesHtml(entry, gaps, { label: (i, ch) => 'letter ' + (i + 1) + ' of ' + [...word].length + ', ' + (ch || 'empty') }) + hearBtn('Hear ' + word) + '</div>'
+  const board = keys ? keyboardHtml() : isParts ? partsTrayHtml(spec, size) : Tr.trayHtml(spec, { back: false, size });
+  const boxes = isParts ? partsBoxesHtml(spec) : boxesHtml(entry, gaps, { label: (i, ch) => 'letter ' + (i + 1) + ' of ' + [...word].length + ', ' + (ch || 'empty') });
+  const block = model + '<div class="s6-boxline">' + boxes + hearBtn('Hear ' + word) + '</div>'
     + peekHtml({ peek: !noPeek, undo: true }) + board + checkHtml('Check');
   main.innerHTML = frame('prac' + (spec.model ? ' has-model' : '') + (keys ? ' kb' : ''),
     '<div class="s6-upper">' + stripHtml(o.strip || {}) + headHtml('', first, o.kind || '') + (pic ? '<div class="s6-stage">' + pic + '</div>' : '<div class="s6-stage"></div>') + '</div><div class="s6-block">' + block + '</div>', 'data-word="' + esc(word) + '"');
@@ -399,6 +421,20 @@ export function rungScreen(main, o) {
   const clearSlip = () => root.querySelectorAll('.lgap.is-slip').forEach((e) => e.classList.remove('is-slip'));
   let peekCtl = null;
   let lastPlaced = -1;
+  // Parts: a Peek shows the right part in every box not already right (the same look as a letter Peek), then puts the boxes back
+  let peekSaved = [];
+  function partsPeekShow() {
+    peekSaved = [];
+    root.querySelectorAll('.lgap[data-gap]').forEach((g) => {
+      const right = spec.parts[Number(g.dataset.gap)];
+      peekSaved.push({ el: g, text: g.textContent, cls: g.className });
+      if (!(g.classList.contains('is-filled') && g.textContent === right)) { g.textContent = right; g.classList.add('is-peeked'); g.classList.remove('is-slip', 'is-next'); }
+    });
+  }
+  function partsPeekHide() {
+    for (const s of peekSaved) if (s.el.isConnected) { s.el.textContent = s.text; s.el.className = s.cls; }
+    peekSaved = [];
+  }
   const ctrl = keys
     ? keysCtrl(root, spec, { onChange: (s) => onChange(s) })
     : Tr.mountTray(root, spec, { mode: 'practice', xs: true, onChange: (s) => onChange(s) });
@@ -406,8 +442,15 @@ export function rungScreen(main, o) {
   const keyMount = mountTileKeys({
     onLetter: (ch) => { if (!finished && !done) ctrl.key(ch); },
     onBack: () => { if (!finished && !done) ctrl.back(); },
-    onCheck: () => { if (finished) return; if (!done) pressCheck(root); else if (!checkBtn.disabled) checkBtn.click(); }, // after a right answer Enter is Next
+    // after a right answer Enter is Next. Parts (SB9): a letter key means nothing there, so Enter on a part tile PLACES it while the boxes are not full (Space does too, natively); Backspace takes the last back
+    onCheck: () => { if (finished) return; if (!done) { if (isParts && placeFocusedPart()) return; pressCheck(root); } else if (!checkBtn.disabled) checkBtn.click(); },
   });
+  function placeFocusedPart() {
+    const a = document.activeElement;
+    if (!a || !a.classList || !a.classList.contains('ltile') || a.disabled || !root.contains(a) || ctrl.state().full) return false;
+    a.click(); // a keyboard click (detail 0): the focus moves on to the next free part below
+    return true;
+  }
   function onChange(s) {
     if (finished) return;
     if (!done) checkBtn.disabled = !s.full;
@@ -415,11 +458,19 @@ export function rungScreen(main, o) {
   }
   if (o.restore && o.restore.placed) { const n = ctrl.restorePlaced(o.restore.placed); if (n) lastPlaced = -1; }
   peekCtl = noPeek || o.allowPeek === false ? null : mountPeek(root, {
-    nudgeMs: RULES.peek.nudgeMs, words: () => [{ root, entry }], ms: o.ms || 3000, lock: (on) => { ctrl.lock(on); if (on) checkBtn.disabled = true; else checkBtn.disabled = done ? false : !ctrl.state().full; }, onPeek: () => { peeks += 1; },
+    nudgeMs: RULES.peek.nudgeMs, ...(isParts ? { word, show: partsPeekShow, hide: partsPeekHide } : { words: () => [{ root, entry }] }), ms: o.ms || 3000, lock: (on) => { ctrl.lock(on); if (on) checkBtn.disabled = true; else checkBtn.disabled = done ? false : !ctrl.state().full; }, onPeek: () => { peeks += 1; },
   });
   // Hear: the word's own, and the instruction
   q('[data-hear]').addEventListener('click', () => wordTry(() => speak(word)));
   if (keys) q('[data-instruct]').addEventListener('click', () => wordTry(() => sayLine(lineP.textContent)));
+  if (isParts) {
+    // a part tile placed by the keyboard (detail 0): the focus goes to the next free tile, so Tab and Enter can carry on
+    root.querySelectorAll('.ltile[data-tile]').forEach((t) => t.addEventListener('click', (e) => {
+      if (e.detail !== 0) return;
+      const next = [...root.querySelectorAll('.ltile[data-tile]')].find((x) => !x.disabled);
+      if (next) next.focus({ preventScroll: true });
+    }));
+  }
   checkBtn.addEventListener('click', () => {
     if (!ok()) return;
     if (done) { if (!finished) { finished = true; if (o.onNext) o.onNext(); } return; }
@@ -434,7 +485,8 @@ export function rungScreen(main, o) {
     done = true;
     if (peekCtl) peekCtl.setEnabled(false);
     const st = ctrl.state();
-    const res = o.onTry ? o.onTry({ tries: st.tries, peeks, slips: st.slipSpots || [...slips], helped: !!st.helped, ctrlState: st }) : { line: STEP_TEXT.done, kind: 'ok', label: STEP_TEXT.next };
+    // a Parts slip is a part box, not a letter box: never stored as a slip spot
+    const res = o.onTry ? o.onTry({ tries: st.tries, peeks, slips: isParts ? [] : st.slipSpots || [...slips], helped: !!st.helped, ctrlState: st }) : { line: STEP_TEXT.done, kind: 'ok', label: STEP_TEXT.next };
     setLine(res.line || STEP_TEXT.done, res.kind || 'ok');
     checkBtn.innerHTML = (res.label === STEP_TEXT.onceMore ? I.again : '') + esc(res.label || STEP_TEXT.next);
     checkBtn.removeAttribute('data-check');
@@ -989,7 +1041,7 @@ export function sbsStone(main, { g, step } = {}) {
         x = W.addTry(x, {
           ...t, id: S.newId(), group: gid, day, kind: W.kindOn(x, group(), t.word, day), now,
           ...(m.slips && m.slips.length ? { sl: m.slips } : {}),
-          ...(t.r === undefined ? {} : { lv: lvOf(entry, t.r, m.keys) }), ...(m.helped ? { h: 1 } : {}),
+          ...(t.r === undefined ? {} : { lv: lvOf(entry, L.codeOfTry(t.r, t.cs), m.keys) }), ...(m.helped ? { h: 1 } : {}),
         });
       });
       return x;

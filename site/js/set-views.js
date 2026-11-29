@@ -859,7 +859,7 @@ export function setWeek(main, params = {}) {
       return {
         title: isTeacher ? RO.WORDS.teacher.set : TEXT.whenTitle, backLabel: fixedCid && kidOf(fixedCid) ? kidOf(fixedCid).nickname : TEXT.wordsTitle.replace('?', ''),
         summary: summaryHtml({ ...sumModel(), role }), dateLabel: dateLabel(), dates: datesModel(), length: lengthHtml(day, st.test),
-        estimate: estimateHtml(SD.estimateLines({ kids: ks.map((k) => ({ nickname: k.nickname, year: k.year, d: k.d })), words: finalWords(), test: st.test, today: day })),
+        estimate: estimateHtml(SD.estimateLines({ kids: ks.map((k) => ({ nickname: k.nickname, year: k.year, d: k.d })), words: finalWords(), test: st.test, today: day, entryOf: findEntry })),
         preview: pm && !pm.error ? previewHtml({ ...pm, dayOpen: st.dayOpen }) : '', kids: kidsBlock, different: diffModel() && { ...diffModel() },
         nameOpen: st.nameOpen, nameValue: st.name, namePlaceholder: defaultWeekName(), banner,
         bar: { label: st.message ? TEXT.tryAgain : setButton(role, names.length ? names : ['your child']), line: st.message ? barLine0(names) + '. ' + TEXT.choicesKept : barLine0(names), disabled: !!why || st.saving || st.offline, why: st.message ? '' : why },

@@ -6,7 +6,7 @@
 //     words    the stone's words still to do, in stone order (sbs-week-doc wordsLeft)
 //     facts    word -> W.ladderFacts (a Map, an object or a function)
 //     entries  word -> { word, chunks, tricky? } (a Map, an object or a function)
-//     rungs    word -> rung codes (optional; ladder-doc rungsFor(entry) when absent)
+//     rungs    word -> rung codes (optional; ladder-doc rungsFor(entry) when absent; a row always uses letterRungs, SB9: Parts and chunk steps are the ladder's only)
 //     known    other words the child knows at the whole word (optional, for quick checks)
 //     resume   word -> rung code the word was left at last sitting (rows-doc/ session-doc resumeOf), or 0
 //     setAside (optional) (word, day) -> true when a grown-up has set the word aside for TODAY (D25): it is skipped today, first in line tomorrow
@@ -17,7 +17,7 @@
 // A CLEAN TRY (a quick check of a word that ended clean); when it cannot, the end says so (`clean: false`, a calm line) and nothing is praised.
 import { RULES } from './sbs-rules.js';
 import * as Su from './setup-doc.js';
-import { CODE, rungsFor, startCode, newWordRun, afterTry } from './ladder-doc.js';
+import { CODE, rungsFor, letterRungs, startCode, newWordRun, afterTry, toStored } from './ladder-doc.js';
 import { resumeCode } from './rows-doc.js';
 import { runInfo } from './runs-doc.js';
 
@@ -90,7 +90,7 @@ const resumeAt = (ctx, w) => {
   if (ctx.resume) { const v = typeof ctx.resume === 'function' ? ctx.resume(w) : (ctx.resume[lc(w)] || ctx.resume[w]); if (v) return v; }
   const f = get(ctx.facts, w);
   const e = get(ctx.entries, w);
-  return f && f.resume && e ? resumeCode(f.resume.r, f.resume.clean, e) : 0;
+  return f && f.resume && e ? resumeCode(f.resume.r, f.resume.clean, e, f.resume.cs) : 0;
 };
 const totalCap = (s) => (s.stone === 'hello' ? s.newCap + s.reviewCap : s.reviewCap);
 // no word, row or new thing starts in the last 90 seconds (S2); only the one in hand and the closing checks run on
@@ -154,7 +154,7 @@ function checkFor(s, ctx, { reason, exclude = '', attempt = 0 }) {
 }
 
 // ---- the next item ---------------------------------------------------------------------------------------
-const screenKey = (item) => (item.kind === 'rung' ? (item.code === CODE.COPY ? 'copy' : item.code >= CODE.ALL ? 'all' : 'rung') : item.kind);
+const screenKey = (item) => (item.kind === 'rung' ? (item.code === CODE.COPY ? 'copy' : item.code === CODE.PARTS ? 'parts' : item.code >= CODE.ALL ? 'all' : 'rung') : item.kind); // SB9: Parts says its line the first time too; a chunk step is a 'rung' screen
 const finish = (s, item) => ({ ...item, say: !s.heard.includes(screenKey(item)) });
 
 const breakDue = (s, now) => s.wordsDone - s.breakWordsAt >= RULES.session.breakOffer.everyWords
@@ -257,7 +257,7 @@ function afterRow(s, item, outcome, ctx) {
   item.words.forEach((x, i) => {
     const w = lc(x.word);
     const entry = get(ctx.entries, w);
-    const rungs = (ctx.rungs && get(ctx.rungs, w)) || rungsFor(entry);
+    const rungs = (ctx.rungs && get(ctx.rungs, w)) || letterRungs(entry); // SB9: rows stay on the letter ladder (no Parts, no chunk steps)
     const t = per[i] || {};
     const r = afterTry(runs[w], { tries: t.tries || 0, peeks: t.peeks || 0, entry }, rungs);
     runs[w] = r.run;
@@ -361,7 +361,7 @@ export function afterItem(s0, outcome, now, ctx = {}) {
 const J = { hello: 'h', fix: 'f', mend: 'm' };
 /**
  * The fields of the try (or tries) the last item made, for W.addTry (id, group, day, now, kind and the box indices `sl` are the runner's):
- * [{ word, r, j, ss, source?, rw?, tries, peeks, clean }] (exactly addTry's field names). THE CONTRACT: every Step-by-step try carries `source: 'g'` (a known value, no dots, no
+ * [{ word, r, cs?, j, ss, source?, rw?, tries, peeks, clean }] (exactly addTry's field names; `cs` only on Parts and chunk steps, with r 1). THE CONTRACT: every Step-by-step try carries `source: 'g'` (a known value, no dots, no
  * Practice/Fix it in run) EXCEPT Mend's ladder tries (flow `f`, TR-31): without it a Meet try would count as the Normal practice round and could open the test.
  * The end-of-sitting meaning game (`then`) gives one try per card from `outcome.results` ([{ word, tries, clean }]): `source: 'm'`, `j: 'q'`, no `r`.
  * Meet, break, First/Then and the end make no try.
@@ -375,5 +375,5 @@ export function triesOf(s, outcome = {}) {
   if (l.kind === 'then') return (outcome.results || []).map((r) => ({ word: r.word, j: 'q', ss: s.ss, source: 'm', tries: r.tries || 0, peeks: 0, clean: !!r.clean })); // the meaning game: s 'm' (stars, played), no rung, no `r`
   if (l.kind !== 'rung') return [];
   const mend = s.stone === 'mend';
-  return [{ word: l.word, r: l.code, j: J[s.stone] || 'f', ss: s.ss, ...(mend ? {} : { source: 'g' }), tries: outcome.tries || 0, peeks: outcome.peeks || 0, clean: l.clean }];
+  return [{ word: l.word, ...toStored(l.code), j: J[s.stone] || 'f', ss: s.ss, ...(mend ? {} : { source: 'g' }), tries: outcome.tries || 0, peeks: outcome.peeks || 0, clean: l.clean }]; // SB9 (D38): Parts and a chunk step are stored as r 1 plus cs
 }

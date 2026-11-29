@@ -27,6 +27,15 @@ export default (H, S) => {
     const root = document.querySelector('[data-sbs]'); const w = root.dataset.word;
     const gaps = [...root.querySelectorAll('.lgap[data-gap]')].filter((g) => !g.classList.contains('is-filled')).map((g) => Number(g.dataset.gap));
     let n = 0;
+    if (root.querySelector('.tileboxes.is-parts')) { // SB9: the Parts step: tap the parts that make the word, in order (a wrong one first when asked)
+      const tiles = [...root.querySelectorAll('.ltile:not(.is-used):not([disabled])')];
+      const pick = (from, used) => { if (from === w.length) return []; for (let i = 0; i < tiles.length; i += 1) { const t = tiles[i].textContent.trim(); if (used.includes(i) || !w.startsWith(t, from)) continue; const rest = pick(from + t.length, [...used, i]); if (rest) return [i, ...rest]; } return null; };
+      const right = pick(0, []) || [];
+      const decoy = tiles.findIndex((_, i) => !right.includes(i));
+      const order = ${wrong} && decoy >= 0 ? [decoy, ...right.slice(1)] : right;
+      for (const i of order) tiles[i].click();
+      return 'ok';
+    }
     if (root.querySelector('.key[data-letter]')) { for (const g of gaps) { let L = w[g].toUpperCase(); if (n < ${wrong}) L = L === 'Q' ? 'Z' : 'Q'; n += 1; const k = root.querySelector('.key[data-letter="' + L + '"]'); if (!k) return 'no key'; k.click(); } return 'ok'; }
     for (const g of gaps) {
       const ch = w[g].toUpperCase(); const tiles = [...root.querySelectorAll('.ltile:not(.is-used):not([disabled])')];

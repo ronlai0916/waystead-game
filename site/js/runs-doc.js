@@ -3,10 +3,11 @@
 // the resume step: `ladder-doc replay` over a sitting's tries (the same afterTry the session uses), then `runInfo` on the run.
 // D26: a slip at Copy repeats Copy and is never a step-back, so it never counts towards stuck.
 import { RULES } from './sbs-rules.js';
-import { rungsFor, replay } from './ladder-doc.js';
+import { rungsFor, letterRungs, replay, codeOfTry } from './ladder-doc.js';
 
 const lc = (w) => String(w).toLowerCase();
 const LADDER_J = ['h', 'f', 'm'];
+const last0 = (list) => list[list.length - 1];
 const isSitting = (x) => typeof x === 'string' && /^[a-z0-9]{6}$/.test(x);
 const entryOf = (word) => ({ word: lc(word), chunks: [lc(word)] }); // the rung list needs only the letters
 
@@ -20,11 +21,15 @@ export function runInfo(run, rules = RULES) {
   return { backs, stuck: backs >= stuckAfter(rules), done, resumeCode: !run || done ? 0 : run.code };
 }
 
-/** Rebuild one run from tries [{ r, t, p, ... }] in order (the first try's rung is where the run began). null when there are none. */
-export function runOfTries(tries, entry) {
+/**
+ * Rebuild one run from tries [{ r, cs?, t, p, ... }] in order (the first try's step is where the run began: its r, or Parts / a chunk step when it has a cs).
+ * null when there are none. `row`: a row's run, always on the letter ladder (SB9: rows have no Parts and no chunk steps).
+ */
+export function runOfTries(tries, entry, { row = false } = {}) {
   if (!tries.length) return null;
   const e = typeof entry === 'string' ? entryOf(entry) : entry;
-  return replay(tries, e, rungsFor(e), tries[0].r);
+  const list = tries.map((x) => ({ ...x, code: codeOfTry(x.r, x.cs) }));
+  return replay(list, e, row ? letterRungs(e) : rungsFor(e), list[0].code);
 }
 
 /**
@@ -43,7 +48,7 @@ export function wordRuns(results, gid, word, entry = word) {
   const out = [];
   for (const list of groups.values()) {
     list.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
-    const run = runOfTries(list, entry);
+    const run = runOfTries(list, entry, { row: last0(list).j === 'w' });
     const last = list[list.length - 1];
     out.push({ ss: last.ss, j: last.j, rw: last.j === 'w' ? last.rw : 0, day: last.d, at: last.at, tries: list, run, info: runInfo(run) });
   }

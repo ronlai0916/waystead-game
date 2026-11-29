@@ -699,7 +699,7 @@ export function sbsWeek(d, g, today, { name = '', setup = null, entryOf = () => 
   const test = SR.testLines(d, g);
   const hp = new Set(d.notes.filter((n) => n.g === g.id && n.hp).map((n) => n.id));
   const sentences = W.notesFor(d, g).map((n) => ({ word: n.w, text: n.x, help: hp.has(n.id) }));
-  const est = K.estimateFor(d, g, today, su, { year });
+  const est = K.estimateFor(d, g, today, su, { year, entryOf });
   return { words, stuck, rows: Rows.rowsLine(d, g), sittings: sit, test, sentences, tally: SR.tally(words.map((x) => x.status)), estimate: { line: est.line, calm: est.calm }, setAsideFor: (w) => W.isSetAside(d, g.id, w, today) };
 }
 /** "You could try the usual way." when every word was On its own in each of the last two weeks that ended. */

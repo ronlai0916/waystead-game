@@ -6,7 +6,7 @@
 import * as W from './words-doc.js';
 import { RULES } from './sbs-rules.js';
 import { seedOf, rng } from './tiles-doc.js';
-import { startCode, rungsFor, CODE } from './ladder-doc.js';
+import { startCode, rungsFor, codeOfTry, CODE } from './ladder-doc.js';
 import { resumeOf } from './runs-doc.js';
 
 const lc = (w) => String(w).toLowerCase();
@@ -160,15 +160,17 @@ export function reachedInRow(d, g, size, word) {
 }
 
 /** The step a saved word is at: after a clean try the next rung, after a try that was not clean the same rung again; 0 when the word is done (or has no try). */
-export function resumeCode(r, clean, entry) {
+export function resumeCode(r, clean, entry, cs = 0) {
   if (!r) return 0;
   const rungs = rungsFor(entry);
+  let code = codeOfTry(r, cs); // SB9 (D38): a try at Parts or a chunk step is r 1 plus cs
+  if (!rungs.includes(code)) code = r; // a cs this word has no step for (its chunks changed): read the try as the plain rung it stored
   if (clean) {
-    if (r >= CODE.ALL) return 0;
-    const i = rungs.indexOf(r);
+    if (code >= CODE.ALL) return 0;
+    const i = rungs.indexOf(code);
     return i >= 0 && i + 1 < rungs.length ? rungs[i + 1] : 0;
   }
-  return rungs.includes(r) ? r : 0;
+  return rungs.includes(code) ? code : 0;
 }
 /** D22: where a word in a row was left: the step its newest run of this size is at NOW (after a step-back the rung it went back to; runs-doc), or 0. */
 export function rowResume(d, g, size, word, entry) {

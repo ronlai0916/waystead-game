@@ -285,7 +285,8 @@ html[data-h="xs"] .s6-block { gap: 10px; padding-top: 8px; }
 .s6-strip0 { flex-wrap: wrap; row-gap: 4px; }
 .s6-strip0 .s6-dots { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
 .s6-strip0 .s6-dots span { margin-left: 4px; white-space: normal; }
-.s6-steps { flex: none; }
+.s6-steps { flex: 0 1 auto; min-width: 0; max-width: 100%; } /* SB9: a 13-letter word has 29 steps: the dots narrow (10 px down to 4 px) rather than push the page sideways */
+.s6-steps i { flex: 0 1 10px; min-width: 4px; }
 .s6-steps i.is-now { outline: 2px solid var(--text); outline-offset: 1px; }
 .s6-steps i.is-done.is-now { background: var(--accent); }
 /* keyboard keys: 27-28 px wide (keyboard only, a grown-up choice), always 48 px tall */
@@ -302,6 +303,13 @@ html[data-h] .s6.kb .s6-block > .keyboard .key { height: 48px; min-height: 48px;
   .s6.prac .tileboxes { --lmax: 52px; }
 }
 .tileboxes.is-chunked.is-two.is-two { --lmax: 40px; --lfs: 32px; --lg: 4px; }
+
+/* SB9: the Parts step. One box per part (they share the line, never scroll sideways), the part tiles as wide as their letters need. */
+.s6-boxes .tileboxes.is-parts { --lg: 8px; width: 100%; flex-wrap: nowrap; justify-content: center; gap: var(--lg); }
+.tileboxes.is-parts .lgap { flex: 1 1 0; width: auto; min-width: 0; max-width: 120px; height: var(--lh); padding: 0 4px; overflow: hidden; font-size: 24px; }
+.s6-boxes .tileboxes.is-parts[data-np="5"], .s6-boxes .tileboxes.is-parts[data-np="6"], .s6-boxes .tileboxes.is-parts[data-np="7"] { --lg: 4px; }
+.tileboxes.is-parts[data-np="5"] .lgap, .tileboxes.is-parts[data-np="6"] .lgap, .tileboxes.is-parts[data-np="7"] .lgap { font-size: 19px; }
+.s6 .keyboard--tray.keyboard--parts .ltile { width: auto; min-width: var(--tw); padding: 0 14px; font-size: 24px; }
 .s6-rowcard .tileboxes.is-chunked.is-two.is-two { --lmax: 36px; --lg: 3px; }
 
 /* meaning options: each has its own Hear */

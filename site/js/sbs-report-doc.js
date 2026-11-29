@@ -1,7 +1,7 @@
 // What a grown-up reads about a Step-by-step week (SB6, TR-29, BR-30, BR-31). Pure: no page, no storage, no clock.
 // Only facts: never a percentage, a score, a level, an age or a comparison. Four statuses, from W.ladderFacts.
 import * as W from './words-doc.js';
-import { CODE, partOf } from './ladder-doc.js';
+import { CODE, partOf, isStep, codeOfTry } from './ladder-doc.js';
 import { RULES } from './sbs-rules.js';
 import * as Runs from './runs-doc.js';
 
@@ -38,12 +38,16 @@ export function slipLine(entry, facts) {
   return parts.length ? 'Slips around ' + list(parts.map((p) => "'" + p + "'")) : '';
 }
 
-/** Where the child has got to, in words: best rung code -> "3 letters missing", "the whole word". */
+/** Where the child has got to, in words: best rung code -> "3 letters missing", "the whole word". SB9: Parts is "Parts" and every chunk step "Part by part". */
 export function bestText(code) {
   if (code >= CODE.ALL) return 'the whole word';
+  if (code === CODE.PARTS) return 'Parts';
+  if (isStep(code)) return 'Part by part';
   if (code <= 1) return code === 1 ? 'copying the word' : 'met';
   return plural(code - 1, 'letter', 'letters') + ' missing';
 }
+/** SB9: the step a word is at below the letter ladder (Parts or a chunk step), read from the newest ladder try when it was clean; 0 when there is none. */
+const stepOf = (f) => (f && f.resume && f.resume.clean && f.resume.r === 1 && f.resume.cs ? codeOfTry(1, f.resume.cs) : 0);
 
 /** One line a grown-up reads for a word. `opts`: { pronoun: 'she'|'he'|'they', entry } (entry adds the slip line). */
 export function wordLine(name, word, facts, { pronoun = 'they', entry = null } = {}) {
@@ -59,7 +63,9 @@ export function wordLine(name, word, facts, { pronoun = 'they', entry = null } =
     const day = (facts.allDays || []).slice(-1)[0];
     line = w + ': all letters on ' + own + ' own once' + (day ? ', on ' + weekday(day) : '') + '. One more day like it and it is On its own.';
   } else if (st === 'climbing') {
-    line = w + ': ' + (bestOf(facts) < 1 ? (name ? name + ' has met it' : 'met') : (name ? name + ' is up to ' : 'up to ') + bestText(bestOf(facts)) + (bestOf(facts) > 1 ? ' on ' + own + ' own' : '')) + '.';
+    const at = bestOf(facts) <= 1 && stepOf(facts) ? stepOf(facts) : bestOf(facts); // Copy was reached, and the newest clean try was at Parts or a chunk step
+    const stepText = isStep(at) ? (at === CODE.PARTS ? 'putting the parts in order' : 'spelling it part by part') : '';
+    line = w + ': ' + (at < 1 ? (name ? name + ' has met it' : 'met') : stepText ? (name ? name + ' is ' : '') + stepText : (name ? name + ' is up to ' : 'up to ') + bestText(at) + (at > 1 ? ' on ' + own + ' own' : '')) + '.';
   } else {
     line = w + ': not started yet.';
   }

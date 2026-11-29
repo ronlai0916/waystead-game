@@ -24,7 +24,7 @@ export const instructionFor = (lv) => (lv >= 4 ? LINES.all : LINES.learn);
 // ---- pure helpers (tests/tray.test.js) ---------------------------------------------------
 export const tileLabel = (ch) => 'letter ' + ch;
 /** "gap 2 of 4, empty" or "gap 2 of 4, p". `ch` empty or missing: empty. */
-export const gapLabel = (n, total, ch) => 'gap ' + n + ' of ' + total + ', ' + (ch || 'empty');
+export const gapLabel = (n, total, ch, what = 'gap') => what + ' ' + n + ' of ' + total + ', ' + (ch || 'empty'); // SB9: a Parts box says "part" on every draw
 /** What a screen reader hears for the word: "a, gap, gap, l, e". `placed` maps a position to a placed letter. */
 export function patternOf(spec, placed = {}) {
   return spec.letters.map((l, i) => (l.shown ? l.ch : (placed[i] || 'gap'))).join(', ');
@@ -240,7 +240,7 @@ export function mountTray(root, spec, { mode = 'practice', glowAfter = spec && s
       el.classList.toggle('is-pulse', pulse.has(g));
       el.classList.toggle('is-right', right);
       if (el.tagName === 'BUTTON') {
-        el.setAttribute('aria-label', gapLabel(n + 1, sp.gaps.length, ch));
+        el.setAttribute('aria-label', gapLabel(n + 1, sp.gaps.length, ch, sp.kind === 'parts' ? 'part' : 'gap'));
         el.disabled = !filled || right || locked;
       }
     });

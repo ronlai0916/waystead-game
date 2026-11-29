@@ -26,6 +26,8 @@
 //   SB6 (Step by step; TRS TR-10..TR-16). Everything is optional and absent = today's behaviour; no new `k`, no new `s`:
 //   · group: any unknown field named like /^[a-z][a-zA-Z0-9]{0,11}$/ of at most 1 KB is kept as it is (TR-15). (A `focus` field from an
 //     earlier build is such a field: kept, never acted on, D21.)
+//   · SB9 (D38): a try at Parts or a chunk step (multi-chunk words, Step by step) is stored as r: 1 (Copy: practice, never recall) plus `cs`, an integer
+//     1..99 (1 = Parts, 2.. = chunk step number cs - 1). normalise keeps a valid `cs` and drops any other; an older app copy ignores it and reads Copy.
 //   · try: r 1..31 (rung code; the whole-word code is RULES.rungs.allCode = 31, MAX_RUNG), j 'h'|'f'|'w'|'k'|'b'|'m'|'q' (stone), ss (sitting id, 6 chars), sl (slip box indices, at most 5),
 //     rw 2..10 (row size), pr 0|1 (a test word spelled after a Peek: right or not); note: bl 1|3|4, hp 1;
 //   · steps: '<group>|se:<ss>' (a sitting ended), '<group>|rw:<k>' and '<group>|rw:<k>:<i>' (rows done), '<group>|practice';
@@ -142,6 +144,15 @@ const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isDay = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
 const strings = (x) => (Array.isArray(x) ? x.filter((s) => typeof s === 'string') : []);
 
+// SB9 (D38): a try's `cs` (Parts / chunk step) is an integer 1..99; anything else is dropped and the try is read as its plain `r`. The same object comes back when there is nothing to drop.
+export const MAX_CS = 99;
+export const validCs = (cs) => Number.isInteger(cs) && cs >= 1 && cs <= MAX_CS;
+function cleanCs(r) {
+  if (!('cs' in r) || (validCs(r.cs) && r.r === 1)) return r; // cs belongs only to a Copy-rung try (r 1)
+  const { cs, ...rest } = r;
+  return rest;
+}
+
 // Whatever arrives (an old device, the account): the shape above, or empty.
 export function normalise(d) {
   if (!isObj(d) || d.v !== 1) return emptyDoc();
@@ -156,7 +167,7 @@ export function normalise(d) {
     }
   }
   out.results = (Array.isArray(d.results) ? d.results : []).filter((r) => isObj(r) && typeof r.id === 'string' && typeof r.w === 'string'
-    && typeof r.g === 'string' && isDay(r.d) && ['p', 't', 'f'].includes(r.k) && num(r.at));
+    && typeof r.g === 'string' && isDay(r.d) && ['p', 't', 'f'].includes(r.k) && num(r.at)).map(cleanCs);
   for (const [key, f] of Object.entries(isObj(d.folded) ? d.folded : {})) {
     if (isObj(f) && key.includes('|')) out.folded[key] = { n: num(f.n), t: num(f.t), p: num(f.p), through: num(f.through), days: isObj(f.days) ? { ...f.days } : {} };
   }
@@ -508,13 +519,14 @@ export const MAX_BOX = 19;
 /** SB6: a list of slip box indices as stored (distinct integers 0..19, ascending, at most 5), or [] when none is valid. */
 export const cleanSlips = (a) => (Array.isArray(a) ? [...new Set(a.filter((i) => Number.isInteger(i) && i >= 0 && i <= MAX_BOX))].sort((x, y) => x - y).slice(0, MAX_SLIPS) : []);
 const isSitting = (x) => typeof x === 'string' && /^[a-z0-9]{6}$/.test(x);
-export function addTry(d, { id, word, day, group, kind, tries, peeks, clean, source, now, lv, h, hn, hr, pf, r, j, ss, sl, rw, pr }) {
+export function addTry(d, { id, word, day, group, kind, tries, peeks, clean, source, now, lv, h, hn, hr, pf, r, cs, j, ss, sl, rw, pr }) {
   // SB6 (TR-13): a test word spelled after a Peek is { c: 0, p >= 1, pr } so it is out of the pass mark and goes to "keep practising".
   // `pr` counts only when a Peek really happened (peeks >= 1): it is never invented, and then `c` is forced to 0.
   const peeked = kind === 't' && peeks >= 1 && (pr === 0 || pr === 1);
   if (peeked) clean = false;
   const sbs = {
     ...(Number.isInteger(r) && r >= 1 && r <= MAX_RUNG ? { r } : {}),
+    ...(r === 1 && validCs(cs) ? { cs } : {}), // SB9: Parts and chunk steps are r 1 plus cs
     ...(JOBS.includes(j) ? { j } : {}),
     ...(isSitting(ss) ? { ss } : {}),
     ...(cleanSlips(sl).length ? { sl: cleanSlips(sl) } : {}),
@@ -739,7 +751,7 @@ function rungOfDay(flags) {
  *   secure      allDays on RULES.secure.days different days: "Got it"
  *   metOn       the first day a try had a rung ('' = not met); days: every such day, oldest first
  *   peeksTotal, slipsTotal   over every try (and every fold) of the word, Meaning match left out
- *   resume      { r, clean, day, ss } of the newest ladder try of the word (from unfolded tries; rows, checks and builder tries are not the ladder), else null:
+ *   resume      { r, cs?, clean, day, ss } of the newest ladder try of the word (from unfolded tries; rows, checks and builder tries are not the ladder), else null:
  *               r is the exact saved step (the rung code tried), clean is true when that try had no slip and no Peek. The next sitting resumes a word
  *               in progress at this step (D22: nothing is parked)
  *   lastSitting { ss, day, peekedEvery, slipRungs } for the newest sitting (`ss`) that has a try of this word, else null
@@ -788,7 +800,7 @@ export function ladderFacts(d, word, today, L = ledger(d)) {
   }
   const ladder = mine.filter((r) => validRung(r) && !SIDE_JOBS.includes(r.j));
   const last = ladder.length ? ladder[ladder.length - 1] : null;
-  const resume = last ? { r: last.r, clean: unaided(last), day: last.d, ss: isSitting(last.ss) ? last.ss : '' } : null;
+  const resume = last ? { r: last.r, ...(last.r === 1 && validCs(last.cs) ? { cs: last.cs } : {}), clean: unaided(last), day: last.d, ss: isSitting(last.ss) ? last.ss : '' } : null;
   const window = [];
   for (const r of [...mine].reverse()) {
     for (const i of cleanSlips(r.sl)) window.push({ i, day: r.d });
