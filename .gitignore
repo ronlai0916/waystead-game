@@ -11,3 +11,6 @@ wordbright-design/assets-raw/options/
 compose-design/assets-raw/*.png
 graphify-out/
 .venv*/
+
+# image tool call ledger (local)
+tools/.image-calls.json

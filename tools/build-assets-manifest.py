@@ -15,11 +15,19 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 
 
+def real_jpeg(p):
+    """A picture counts only if it is at least 1 KB and starts FF D8 (not a 0-byte or broken file)."""
+    try:
+        return p.stat().st_size >= 1024 and p.open("rb").read(2) == b"\xff\xd8"
+    except OSError:
+        return False
+
+
 def names(folder, suffix):
     d = SITE / folder
     if not d.is_dir():
         return []
-    return sorted(p.name for p in d.iterdir() if p.suffix.lower() == suffix and p.stat().st_size > 0)
+    return sorted(p.name for p in d.iterdir() if p.suffix.lower() == suffix and p.stat().st_size > 0 and (suffix != ".jpg" or real_jpeg(p)))
 
 
 def main():
