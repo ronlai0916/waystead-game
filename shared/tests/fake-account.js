@@ -30,6 +30,9 @@ export function fakeAccount() {
     // `ledger` = rows { at, reason, amount, pictures }, `swaps` = count of credit swaps (A10 and swap:true), `jobs` = id -> { id, word, status, family, paidFrom },
     // `approved` = word -> id, `delay` = a promise that holds A2 / A4 / A10 answers. A child session may only call A6, A7.
     pictures: { missing: true, on: false, unlimited: false, trial: 5, trialUntil: null, plan: null, planLeft: 0, change: 0, credits: 0, rate: 4, hourLeft: 10, paused: false, swaps: 0, jobs: new Map(), approved: new Map(), delay: 0, mode: 'fake', blocked: new Set(), unsuitable: new Set(), unsuitableSeen: new Set(), codes: {}, ledger: [], retryAfter: 0, seq: 0 },
+    // SB12 (contract v3): a ready card carries zh {means, say}, v (its version) and zhAudio {means, say}; POST may carry cardOnly (the card text only, the picture stays as it is);
+    // GET /api/wordpics/voice/<word>?part=means|say&v=<v> (P4) answers a tiny MP3 (a maker generates it once and it is saved), 404 for a non-maker when it is not saved yet;
+    // `audio` = the saved "word.v.part" names, `voiceCalls` = every P4 asked (in order), `voiceStatus` forces that answer (429, 503), `voiceDelay` holds it (ms), `cardOnlyAsks` = words asked card-only.
     // SB11 /api/wordpics/* (contract v1/v2, the real shapes of waystead-account src/lib/wordpics.ts): `missing` (the default) or `on: false` = every route is a 404 (the account side is off).
     // Items are { word, status (the PICTURE's), v? (only when ready), card? (only when the card is ready), cardStatus }. `makers` = ids of profiles that may make
     // (the signed-in profile, the parent of a child, or the adult playing as a child); `paused` = P2 503 and canMake false; `limited` = P2 starts nothing, answers
@@ -37,7 +40,7 @@ export function fakeAccount() {
     // "making" word is one poll: the card is ready after `cardPolls` polls (cardStatus making until then), the picture `pollsToReady` polls after the card (a word in
     // `noneWords` ends picture "none", its card still ready; `noCard` words end card "none"). `library` = word -> { status, cardStatus, v, card, polls };
     // `asks` = the words P2 started, in order; `reads` = P1 calls; `images` = P3 calls; `allow` = null (any [a-z]{2,24}) or a Set of allowed words (the rest answer "none").
-    wordpics: { missing: true, on: false, makers: new Set(), paused: false, cardPolls: 1, pollsToReady: 2, noneWords: new Set(), noCard: new Set(), library: new Map(), asks: [], reads: 0, images: 0, allow: null, delay: 0, limited: false },
+    wordpics: { missing: true, on: false, makers: new Set(), paused: false, cardPolls: 1, pollsToReady: 2, noneWords: new Set(), noCard: new Set(), library: new Map(), asks: [], cardOnlyAsks: [], reads: 0, images: 0, allow: null, delay: 0, limited: false, audio: new Set(), voiceCalls: [], voiceStatus: 0, voiceDelay: 0 },
     scan: { missing: true, on: false, limit: 20, left: 20, hourLeft: 5, paused: false, consent: null, version: 'v1', vendor: 'Test vendor', reply: null },
   };
   const profile = () => {
@@ -321,7 +324,10 @@ export function fakeAccount() {
   // ---- SB11 word pictures (contract v1/v2) ---------------------------------------------------------------------------------------------
   const WEBP = Uint8Array.from(Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA', 'base64')); // a 1 x 1 webp
   const wpv = (w) => [...w].map((c) => c.charCodeAt(0).toString(16)).join('').padEnd(8, '0').slice(0, 8);
-  const wpCard = (w) => ({ colour: 'sea', means: 'A made-up meaning for ' + w + '.', say: 'We said the word ' + w + ' out loud.', tip: '', alt: 'A simple picture for ' + w });
+  const wpCard = (w) => ({ colour: 'sea', means: 'A made-up meaning for ' + w + '.', say: 'We said the word ' + w + ' out loud.', tip: '', alt: 'A simple picture for ' + w, zh: { means: '一個編出嚟嘅意思', say: '我哋大聲講出呢個字。' } });
+  /** The card's version: 8 hex from its text (the account's is a sha256 of the same fields). */
+  const cardV = (c) => { let h = 2166136261; for (const ch of JSON.stringify([c.colour, c.means, c.say, c.tip, c.alt, c.zh ? c.zh.means : '', c.zh ? c.zh.say : ''])) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h.toString(16).padStart(8, '0'); };
+  const MP3 = (() => { const f = new Uint8Array(417); f.set([0xff, 0xfb, 0x90, 0x00]); const out = new Uint8Array(834); out.set(f); out.set(f, 417); return out; })(); // two silent MPEG-1 layer III frames
   const wordpicsRoute = async (u, method, init) => {
     const wp = acct.wordpics;
     if (wp.missing || !wp.on) return json(404, { error: 'not-found' });
@@ -332,7 +338,9 @@ export function fakeAccount() {
     const canMake = maker && !wp.paused;
     const known = (w) => !wp.allow || wp.allow.has(w);
     const entry = (w) => { if (!wp.library.has(w)) wp.library.set(w, { status: 'missing', cardStatus: 'missing', v: '', card: null, polls: 0 }); return wp.library.get(w); };
-    const item = (w, e) => ({ word: w, status: e.status, ...(e.status === 'ready' ? { v: e.v } : {}), ...(e.cardStatus === 'ready' && e.card ? { card: e.card } : {}), cardStatus: e.cardStatus });
+    const heard = (w, c, part) => wp.audio.has(w + '.' + cardV(c) + '.' + part);
+    const cardOut = (w, c) => (c.zh ? { ...c, v: cardV(c), zhAudio: { means: heard(w, c, 'means'), say: heard(w, c, 'say') } } : c);
+    const item = (w, e) => ({ word: w, status: e.status, ...(e.status === 'ready' ? { v: e.v } : {}), ...(e.cardStatus === 'ready' && e.card ? { card: cardOut(w, e.card) } : {}), cardStatus: e.cardStatus });
     /** One poll of a word that is being made: the card first, then the picture. */
     const poll = (w, e) => {
       if (e.cardStatus !== 'making' && e.status !== 'making') return;
@@ -348,6 +356,18 @@ export function fakeAccount() {
       if (!e || e.status !== 'ready') return json(404, { error: 'not-found' });
       return { ok: true, status: 200, headers: { get: (k) => ({ 'content-type': 'image/webp', 'cache-control': 'private, max-age=31536000, immutable' })[String(k).toLowerCase()] ?? null }, bytes: WEBP, json: async () => null, text: async () => '' };
     }
+    const vm = /^\/api\/wordpics\/voice\/([^/]+)$/.exec(u.pathname);
+    if (vm && method === 'GET') { // P4: the Cantonese recording of a card's Chinese, made once for everyone
+      const word = vm[1]; const part = u.searchParams.get('part'); const v = u.searchParams.get('v');
+      wp.voiceCalls.push({ word, part, v, maker });
+      if (wp.voiceDelay) await new Promise((r) => setTimeout(r, wp.voiceDelay));
+      if (wp.voiceStatus) return json(wp.voiceStatus, { error: 'forced' });
+      const e = wp.library.get(word);
+      if (!/^[a-z]{2,24}$/.test(word) || (part !== 'means' && part !== 'say') || !/^[0-9a-f]{8}$/.test(v || '') || !e || e.cardStatus !== 'ready' || !e.card || !e.card.zh || cardV(e.card) !== v) return json(404, { error: 'not-found' });
+      const name = word + '.' + v + '.' + part;
+      if (!wp.audio.has(name)) { if (!maker) return json(404, { error: 'not-found' }); wp.audio.add(name); }
+      return { ok: true, status: 200, headers: { get: (k) => ({ 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=31536000, immutable' })[String(k).toLowerCase()] ?? null }, bytes: MP3, blob: async () => new Blob([MP3], { type: 'audio/mpeg' }), json: async () => null, text: async () => '' };
+    }
     if (u.pathname !== '/api/wordpics') return json(404, { error: 'not-found' });
     if (method === 'GET') {
       wp.reads += 1;
@@ -359,16 +379,19 @@ export function fakeAccount() {
     if (method === 'POST') {
       if (!maker) return json(403, { error: 'not-allowed' });
       if (wp.paused) return json(503, { error: 'paused' });
-      const words = JSON.parse(init.body || '{}').words;
+      const parsed = JSON.parse(init.body || '{}');
+      const words = parsed.words;
+      const cardOnly = new Set(Array.isArray(parsed.cardOnly) ? parsed.cardOnly : []);
       if (!Array.isArray(words) || words.length > 20) return json(400, { error: 'too-many' });
+      if ([...cardOnly].some((w) => !words.includes(w))) return json(400, { error: 'bad-card-only' });
       if (words.some((w) => typeof w !== 'string' || !/^[a-z]{2,24}$/.test(w))) return json(400, { error: 'bad-word' });
       const items = words.map((w) => {
         if (!known(w)) return { word: w, status: 'none', cardStatus: 'none' };
         const e = entry(w);
-        if (!wp.limited && (e.status === 'missing' || e.cardStatus === 'missing')) {
+        if (!wp.limited && ((e.status === 'missing' && !cardOnly.has(w)) || e.cardStatus === 'missing')) {
           if (e.cardStatus === 'missing') e.cardStatus = 'making';
-          if (e.status === 'missing') e.status = 'making';
-          e.polls = 0; wp.asks.push(w);
+          if (e.status === 'missing' && !cardOnly.has(w)) e.status = 'making';
+          e.polls = 0; wp.asks.push(w); if (cardOnly.has(w)) wp.cardOnlyAsks.push(w);
         }
         return item(w, e);
       });

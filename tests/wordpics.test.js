@@ -37,10 +37,10 @@ const names = (n) => Array.from({ length: n }, (_, i) => 'w' + String.fromCharCo
 const isP1 = (c) => c.method === 'GET' && c.path === '/api/wordpics';
 const isP2 = (c) => c.method === 'POST' && c.path === '/api/wordpics';
 
-test('the switch ships off: no request at all, whatever is asked', async () => {
-  assert.equal(WORDPICS_API, false);
+test('the switch ships on; `enabled: false` makes no request at all, whatever is asked', async () => {
+  assert.equal(WORDPICS_API, true);
   const calls = [];
-  const wp = createWordPics({ origin: ORIGIN, fetch: async (...a) => { calls.push(a); throw new Error('no request may be made'); } }); // the shipped default
+  const wp = createWordPics({ origin: ORIGIN, fetch: async (...a) => { calls.push(a); throw new Error('no request may be made'); }, enabled: false });
   await wp.lookup(['guard']);
   await wp.ensure(['guard']);
   await wp.prepare(['guard']);

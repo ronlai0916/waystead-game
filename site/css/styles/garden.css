@@ -126,6 +126,8 @@
   --card-plum: #6B3FA0;
   --card-plum-fg: #FFFFFF;
   --card-plum-soft: #F0E8F8;
+  /* SB12 (D50): the Chinese (Hong Kong) text on a meaning card's pale panel */
+  --card-zh: #3B2A7A;
   color-scheme: light;
 }
 

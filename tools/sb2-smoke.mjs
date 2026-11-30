@@ -3224,6 +3224,8 @@ if (existsSync(join(ROOT, 'tools/smoke-sb9'))) for (const f of readdirSync(join(
 if (existsSync(join(ROOT, 'tools/smoke-sb10'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb10')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb10', f)))).default(H);
 // SB11: tools/smoke-sb11/*.mjs ('SB11 pics: ...'); they use the SB6 helpers (H.S6), so they load after them.
 if (existsSync(join(ROOT, 'tools/smoke-sb11'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb11')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb11', f)))).default(H);
+// SB12: tools/smoke-sb12/*.mjs ('SB12 zh: ...'): Chinese (Hong Kong) on the card and the Cantonese key; they use the SB6 helpers and the SB11 fake-account setup.
+if (existsSync(join(ROOT, 'tools/smoke-sb12'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb12')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb12', f)))).default(H);
 
 // ---- run ------------------------------------------------------------------------------------
 let failed = 0;

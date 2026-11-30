@@ -13,7 +13,8 @@ export const STATUSES = Object.freeze(['ready', 'making', 'none', 'missing']);
 
 /**
  * The words the account may be asked about: lower case, [a-z]{2,24}, once each, and never a word whose test is due (`hidden`, a Set of lower-case
- * words: the test guard) or one the caller knows has its own picture (`skip`, a Set or a function).
+ * words: the test guard) or one the caller wants left out altogether (`skip`, a Set or a function). SB12: a word with its own picture is no longer skipped: it is
+ * asked about too, for its card text only (see wordpics.js `cardOnly`).
  */
 export function askable(words, { hidden = null, skip = null } = {}) {
   const seen = new Set();
@@ -70,6 +71,10 @@ export function parseMake(data, asked) {
 
 /** P3: where a ready picture is (v is in the address, so a new picture is a new address). */
 export const imageUrl = (origin, word, v) => String(origin).replace(/\/+$/, '') + '/api/wordpics/image/' + encodeURIComponent(word) + (V_RE.test(v || '') ? '?v=' + v : '');
+
+/** SB12, P4: where a word's Cantonese recording is (part 'means' or 'say'; `v` is the card version, so new text is a new address). '' for anything else. */
+export const voiceUrl = (origin, word, part, v) => (WORD_RE.test(word || '') && (part === 'means' || part === 'say') && V_RE.test(v || '')
+  ? String(origin).replace(/\/+$/, '') + '/api/wordpics/voice/' + encodeURIComponent(word) + '?part=' + part + '&v=' + v : '');
 
 /**
  * Where a word's picture comes from, in the one order every screen uses:

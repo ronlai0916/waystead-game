@@ -293,6 +293,12 @@ session: `/play`), My account and Sign out.
   saves a week or a word list. The service worker keeps the pictures in the runtime cache `wordpics`. See CLAUDE.md "Word pictures and
   card text made on demand".
 
+- **Chinese (Hong Kong) on the card and a Cantonese key (SB12, D50).** The Learn card and the match Peek card show the account's
+  Traditional Chinese meaning and sentence under the English (system fonts, `lang="zh-HK"`), for every word the account has a card for
+  (a word with its own picture is asked for its card only). A "Cantonese" key plays the Chinese meaning, then the sentence, from the
+  account's own recordings (Google yue-HK voice, made once per card version, shared); it never uses the device's Cantonese voice and
+  stops quietly on any failure. The recordings are kept in the `voice` runtime cache. See CLAUDE.md "Chinese (Hong Kong) on the card".
+
 The account client is `shared/account/`, the voice is `shared/voice/` and the top
 bar's Menu button is `shared/topbar/`, copied
 into each site by `node tools/sync-shared.mjs` (the sites are separate roots and

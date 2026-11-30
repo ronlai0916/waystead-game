@@ -1,18 +1,21 @@
 // SB11 (D49, contract v1/v2): the client of the account's word pictures, made on demand. No DOM. Rules that are pure are in wordpics-doc.js.
 //
-// SHIPS OFF: `WORDPICS_API = false` means no request is ever made and every screen behaves exactly as it did. Turned on by hand when Ron
-// approves the account side. If the account answers 404 (its side is off) it is off for the rest of the page load too.
+// SHIPS ON (since 30 Nov 2026): the account side decides. Its WORDPICS_ENABLED switch off means it answers 404 to everything here, and then
+// nothing is shown and nothing more is asked for the rest of the page load. `WORDPICS_API = false` (or `enabled: false`) means no request is ever made.
 //   lookup(words)  P1: where these words stand (batches of 20, deduped, kept in memory for this page load, with the answer's v and card text)
 //   ensure(words)  P2: ask for the "missing" ones to be made, when this session's family may make them (canMake). One call after another.
 //   url(word, v)   P3: the picture's address
+//   voice(word, part, v)  P4 (SB12): where a word's Cantonese recording is (the page fetches it itself, with credentials, as a blob)
+// SB12 (contract v3): `cardOnly` (a Set or a function) names words that have a picture of their own (jpg, SB6, svg): they are looked up and asked for like the
+// rest, but P2 carries them in `cardOnly` (the card text only, never a picture) and they are never expected to have an account picture.
 //   watch(words)   re-ask P1 every 4 s while the screen shows, 60 s at most
 // Signed out, offline, a slow answer or any error means "no picture", silently. A 401 stops every further call (the account's own gate shows the
 // sign-in card when it sees it); nothing here ever retries in a loop. A child sees no message about any of this.
 // Every call: credentials 'include', mode 'cors', cache 'no-store'. Nothing is logged or stored. A word that is not [a-z]{2,24}, or whose test is
 // due (the test guard: `hidden`), is never asked about.
-import { askable, batches, parseLookup, parseMake, imageUrl, nextAsk, MAX_WORDS, POLL_MS } from './wordpics-doc.js';
+import { askable, batches, parseLookup, parseMake, imageUrl, voiceUrl, nextAsk, MAX_WORDS, POLL_MS } from './wordpics-doc.js';
 
-export const WORDPICS_API = false;
+export const WORDPICS_API = true;
 export const TIMEOUT_MS = 8000;
 
 const FINAL = new Set(['ready', 'none']);
@@ -27,6 +30,7 @@ export function createWordPics({
   let canMake = false; // the last P1 answer's word
   const cache = new Map(); // word -> { status, v, card, cardStatus }
   const asked = new Set(); // words P2 was asked for this page load: never again, whatever happens
+  const ownPic = new Set(); // words with a picture of their own (SB12): card text only, no picture box, no picture watch
   const gaveUp = new Set(); // words a watch ended on (60 s, none): nothing is reserved for them any more
   const blocked = new Set(); // words the account would not start (limited, paused, not allowed): no box and no polling for them this page load
   const base = () => String(origin).replace(/\/+$/, '');
@@ -52,7 +56,12 @@ export function createWordPics({
     } finally { clearTimer(timer); }
   }
 
-  const wordsOf = (words, o = {}) => askable(words, { hidden: o.hidden, skip: o.skip });
+  const wordsOf = (words, o = {}) => {
+    const list = askable(words, { hidden: o.hidden, skip: o.skip });
+    const co = o.cardOnly;
+    if (co) for (const w of list) if (typeof co === 'function' ? co(w) : typeof co.has === 'function' && co.has(w)) ownPic.add(w);
+    return list;
+  };
 
   async function lookupNow(words, o = {}) {
     const list = wordsOf(words, o);
@@ -77,11 +86,13 @@ export function createWordPics({
     await lookupNow(list, o);
     const started = [];
     if (!canMake) return started;
-    const missing = list.filter((w) => { const st = cache.get(w); return st && (st.status === 'missing' || st.cardStatus === 'missing') && st.status !== 'ready' && !asked.has(w); });
+    // a card without Chinese reads "missing" at the account, so a word whose picture is ready can still need its card; a word with its own picture needs only that
+    const missing = list.filter((w) => { const st = cache.get(w); return !!st && !asked.has(w) && (st.cardStatus === 'missing' || (!ownPic.has(w) && st.status === 'missing')); });
     for (let i = 0; i < missing.length; i += MAX_WORDS) {
       const b = missing.slice(i, i + MAX_WORDS);
       b.forEach((w) => asked.add(w));
-      const r = await call('POST', '/api/wordpics', { words: b });
+      const only = b.filter((w) => ownPic.has(w));
+      const r = await call('POST', '/api/wordpics', only.length ? { words: b, cardOnly: only } : { words: b });
       const rest = () => missing.slice(i).forEach((w) => blocked.add(w)); // nothing more is started this page load: no box, no polling for these
       if (!r) { rest(); break; }
       if (r.status === 403 || r.status === 503) { canMake = false; rest(); break; }
@@ -89,7 +100,7 @@ export function createWordPics({
       const got = parseMake(r.data, b);
       for (const [w, st] of got) {
         cache.set(w, st);
-        if (st.status === 'missing') blocked.add(w); // the account left it (over the hourly limit)
+        if (st.status === 'missing' && !ownPic.has(w)) blocked.add(w); // the account left it (over the hourly limit)
         else started.push(w);
       }
       if (r.data && r.data.limited === true) { missing.slice(i + MAX_WORDS).forEach((w) => blocked.add(w)); break; }
@@ -114,7 +125,7 @@ export function createWordPics({
     return ensure(words, o).then(() => {}, () => {});
   }
 
-  const picPending = (w) => { const st = cache.get(w); return !!st && !blocked.has(w) && !gaveUp.has(w) && (st.status === 'making' || st.status === 'missing') && canMake; };
+  const picPending = (w) => { const st = cache.get(w); return !!st && !ownPic.has(w) && !blocked.has(w) && !gaveUp.has(w) && (st.status === 'making' || st.status === 'missing') && canMake; };
   const cardPending = (w) => { const st = cache.get(w); return !!st && st.cardStatus === 'making'; };
 
   /**
@@ -172,12 +183,14 @@ export function createWordPics({
     lookup, ensure, prepare, request, watch,
     /** P3: where a ready picture is. */
     url: (word, v) => (off ? '' : imageUrl(base(), word, v)),
+    /** P4 (SB12): where a Cantonese recording of a card is ('' when the part or version is not valid, or the feature is off). */
+    voice: (word, part, v) => (off ? '' : voiceUrl(base(), String(word).toLowerCase(), part, v)),
     /** What the cache holds for a word, or null. */
     state: (word) => cache.get(String(word).toLowerCase()) || null,
     /** For drawing, synchronously: { url } when the picture is ready, { wait: true } when a maker's screen expects one, else null. */
     peek(word) {
       const w = String(word).toLowerCase();
-      if (off || halted || gaveUp.has(w) || blocked.has(w)) return null;
+      if (off || halted || gaveUp.has(w) || blocked.has(w) || ownPic.has(w)) return null; // a word with a picture of its own never waits for another
       const st = cache.get(w);
       if (!st) return null;
       if (st.status === 'ready') return { url: imageUrl(base(), w, st.v) };
@@ -190,6 +203,6 @@ export function createWordPics({
     cardMaking: (word) => cardPending(String(word).toLowerCase()),
     /** A picture that would not load: it is not shown again this page load. */
     failed(word) { const w = String(word).toLowerCase(); const st = cache.get(w); if (st) cache.set(w, { ...st, status: 'none' }); gaveUp.add(w); },
-    forget() { cache.clear(); asked.clear(); gaveUp.clear(); blocked.clear(); canMake = false; },
+    forget() { cache.clear(); asked.clear(); ownPic.clear(); gaveUp.clear(); blocked.clear(); canMake = false; },
   };
 }

@@ -23,7 +23,7 @@ import { RULES } from './sbs-rules.js';
 import { mountPeek } from './peek.js';
 import { mountTileKeys, pressCheck, tileForLetter, focusTap, keepFocus } from './tile-keys.js';
 import { mountKeysDebug } from './keys-debug.js';
-import { speak, sayLine, spellOut, stop as stopSpeech } from './speech.js';
+import { speak, sayLine, sayCantonese, spellOut, stop as stopSpeech } from './speech.js';
 import { esc, picture, pictureState, boldWord, wordPicFailed } from './ui.js';
 import * as WPV from './wordpics-views.js'; // SB11: the account's pictures and card text, made on demand (off while WORDPICS_API is false)
 import { entryFor, findEntry, meaningsFor } from './word-info.js';
@@ -82,6 +82,8 @@ export const STEP_TEXT = Object.freeze({
   hearCard: 'Hear the card',
   playMatch: 'Play the match',
   peekCard: 'Peek at the card',
+  cantonese: 'Cantonese',
+  cantoneseHear: 'Hear it in Cantonese',
 });
 
 // ---- small helpers -------------------------------------------------------------------------------------------------
@@ -278,7 +280,7 @@ const peekHtml = ({ peek = true, undo = true } = {}) => '<div class="s6-peekrow"
 const checkHtml = (label = 'Check', tick = true) => '<button type="button" class="btn btn--primary s6-check" data-check data-fold="check" disabled>' + (tick ? I.tick : '') + esc(label) + '</button>';
 const frame = (cls, inner, attrs = '') => '<section class="s6 ' + cls + '" data-sbs ' + attrs + '><h1 class="sr" id="sbs-h1" data-h1 tabindex="-1">' + esc('Step by step') + '</h1>' + inner + '</section>';
 
-const HEAR_TAPS = '[data-hear],[data-instruct],[data-mean],[data-letters],[data-hearcard],[data-hearopt]';
+const HEAR_TAPS = '[data-hear],[data-instruct],[data-mean],[data-letters],[data-hearcard],[data-hearopt],[data-cantonese]';
 /** SB10 FIX-1 (D41): a new screen puts focus on a REAL button the child would tap (the first free tile, the first choice, Next), never on a heading or a text field.
  *  The heading and the instruction are read with that button (aria-describedby). After a Hear the focus goes back there too. Then tidy the page. */
 function arrived(main) {
@@ -897,14 +899,38 @@ export function cardHtml(card, entry, { hear = true } = {}) {
   const pic = card.picKind === 'none' ? ''
     : card.picKind === 'wait' ? '<div class="s6-card2__pic s6-stage" data-cardpic data-wp="' + esc(card.word) + '" data-alt="' + esc(card.alt) + '" aria-hidden="true"></div>'
       : '<div class="s6-card2__pic s6-stage" data-cardpic><img src="' + esc(card.picKind === 'svg' ? card.pic : card.picKind === 'acct' ? card.acctPic : card.jpg) + '"' + (card.picKind === 'acct' ? ' crossorigin="use-credentials" data-wpcard' : '') + ' alt="' + esc(card.alt) + '" width="200" height="' + (card.picKind === 'acct' ? '200' : '150') + '" decoding="async" data-cardimg></div>';
-  const sec = (cls, head, body, attr) => '<div class="s6-card2__sec s6-card2__sec--' + cls + '"' + attr + '><h2 class="s6-card2__h">' + esc(head) + '</h2><p>' + body + '</p></div>';
+  // SB12 (D50): under the English, the same in Traditional Chinese (Hong Kong): `lang="zh-HK"`, system fonts only, its own colour token. A sentence the test guard hid has none.
+  const sec = (cls, head, body, attr, zh) => '<div class="s6-card2__sec s6-card2__sec--' + cls + '"' + attr + '><h2 class="s6-card2__h">' + esc(head) + '</h2><p>' + body + '</p>'
+    + (zh ? '<p class="s6-zh" lang="zh-HK" data-zh="' + cls + '">' + esc(zh) + '</p>' : '') + '</div>';
+  const zh = card.zh || null;
+  const cant = card.cantonese && card.cantonese.length
+    ? '<button type="button" class="btn btn--ghost s6-cant" data-cantonese aria-pressed="false" aria-label="' + esc(STEP_TEXT.cantoneseHear) + '">' + esc(STEP_TEXT.cantonese) + '</button>' : '';
+  const keys = cant + (hear ? hearBtn(STEP_TEXT.hearCard, 'data-hearcard data-fold="hear"') : '');
   return '<article class="s6-card2 cc-' + card.colour + '" data-card="' + esc(card.word) + '" data-colour="' + card.colour + '" aria-label="' + esc('Card for ' + card.word) + '">'
-    + '<div class="s6-card2__top"><span class="s6-word s6-card2__word" aria-label="' + esc(card.word) + '">' + wordSpans({ ...entry, word: card.word }) + '</span>' + (hear ? hearBtn(STEP_TEXT.hearCard, 'data-hearcard data-fold="hear"') : '') + '</div>'
+    + '<div class="s6-card2__top"><span class="s6-word s6-card2__word" aria-label="' + esc(card.word) + '">' + wordSpans({ ...entry, word: card.word }) + '</span>' + (keys ? '<span class="s6-card2__keys">' + keys + '</span>' : '') + '</div>'
     + pic
-    + (card.means ? sec('means', STEP_TEXT.cardMeans, esc(card.means), ' data-cmeans') : '')
-    + (card.say ? sec('say', STEP_TEXT.cardSay, boldWord(card.say, card.word), ' data-csay') : '')
+    + (card.means ? sec('means', STEP_TEXT.cardMeans, esc(card.means), ' data-cmeans', zh && zh.means) : '')
+    + (card.say ? sec('say', STEP_TEXT.cardSay, boldWord(card.say, card.word), ' data-csay', zh && zh.say) : '')
     + (card.tip ? sec('tip', STEP_TEXT.cardTip, esc(card.tip), ' data-ctip') : '')
     + '</article>';
+}
+/**
+ * SB12: the Cantonese key of a card (in `scope`): the account's recordings of the Chinese meaning, then the Chinese sentence (`card.cantonese` says which), one after
+ * the other. A second press stops it; English speech stops first; anything that goes wrong is quiet (never the device's voice). Returns { stop }.
+ */
+export function mountCantonese(scope, card, { onStart = () => {}, onEnd = () => {} } = {}) {
+  const btn = scope.querySelector('[data-cantonese]');
+  if (!btn) return { stop() {} };
+  let on = false;
+  const set = (v) => { const was = on; on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.classList.toggle('is-on', v); if (v && !was) wordTry(onStart); else if (!v && was) wordTry(onEnd); };
+  btn.addEventListener('click', () => {
+    if (on) { wordTry(() => stopSpeech()); set(false); return; } // a second press stops it
+    const urls = (card.cantonese || []).map((part) => WPV.cantoneseUrl(card.word, part, card.v)).filter(Boolean);
+    if (!urls.length) return;
+    set(true);
+    wordTry(() => sayCantonese(urls, { onEnd: () => set(false) }));
+  });
+  return { stop() { if (on) wordTry(() => stopSpeech()); } };
 }
 /** A picture that cannot load gives way: the jpg if the card has one, else nothing (the card still reads). */
 function guardCardPictures(root, cards) {
@@ -939,6 +965,7 @@ export function learnScreen(main, o) {
     const ok = gate();
     root.querySelector('[data-hearcard]').addEventListener('click', () => wordTry(() => sayLine(cardSpeech(c))));
     root.querySelector('[data-instruct]').addEventListener('click', () => wordTry(() => sayLine(STEP_TEXT.learn)));
+    mountCantonese(root, c);
     root.querySelector('[data-next]').addEventListener('click', () => {
       if (!ok()) return;
       if (!last) { i += 1; ctl.destroy(); show(); } else if (o.onDone) o.onDone();
@@ -1013,6 +1040,7 @@ export function thenGame(main, o) {
     // Peek: the word's card, over the screen, for a moment (D44). The options and Check wait; the Peek is counted.
     let peekCtl = null;
     let overlay = null;
+    let cant = null;
     if (card) {
       peekCtl = mountPeek(root, {
         word: it.entry.word, ms: Math.max(o.ms || 0, 5000), nudgeMs: RULES.peek.nudgeMs,
@@ -1023,8 +1051,9 @@ export function thenGame(main, o) {
           overlay.innerHTML = cardHtml(card, it.entry, { hear: false });
           root.append(overlay);
           guardCardPictures(overlay, [card]);
+          cant = mountCantonese(overlay, card, { onStart: () => peekCtl && peekCtl.hold(20000), onEnd: () => peekCtl && peekCtl.release(1000) }); // the Peek stays open while it plays (20 s at most), then closes as usual
         },
-        hide: () => { if (overlay) { overlay.remove(); overlay = null; } },
+        hide: () => { if (cant) { cant.stop(); cant = null; } if (overlay) { overlay.remove(); overlay = null; } },
         lock: (on) => { root.querySelectorAll('[data-opt]').forEach((b) => { b.disabled = on; }); if (on) chk.disabled = true; else chk.disabled = picked < 0; },
         onPeek: () => { peeks += 1; wordTry(() => focusTap(root, { force: true })); },
         onEnd: () => wordTry(() => focusTap(root, { force: true })),

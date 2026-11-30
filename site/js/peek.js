@@ -42,11 +42,12 @@ export function peekRowHtml({ hint = '', label = 'Peek' } = {}) {
  */
 export function mountPeek(root, { word = '', ms = 3000, lock, onPeek, onEnd, can, allowed = Infinity, nudgeMs = 0, enabled = true, words, boxes, show, hide, line = '[data-peek]', announce = true } = {}) {
   const btn = root && root.querySelector ? root.querySelector('[data-peekbtn]') : null;
-  const quiet = { destroy() {}, touch() {}, setEnabled() {}, isShowing: () => false, peeks: () => 0, press() {} };
+  const quiet = { destroy() {}, touch() {}, setEnabled() {}, isShowing: () => false, peeks: () => 0, press() {}, hold() {}, release() {} };
   if (!btn) return quiet;
   let showing = false;
   let count = 0;
   let timer = null;
+  let endsAt = 0; // when the Peek ends if nothing holds it
   let nudge = null;
   let on = enabled;
   let saved = [];
@@ -124,6 +125,7 @@ export function mountPeek(root, { word = '', ms = 3000, lock, onPeek, onEnd, can
     paint();
     say('The word is ' + (words ? words().map((w) => w.entry.word).join(', ') : String(word).toLowerCase()) + '.'); // normal case: capitals can be spelled out letter by letter
     if (onPeek) onPeek(count);
+    endsAt = Date.now() + ms;
     timer = setTimeout(end, ms);
   }
   function end() {
@@ -160,5 +162,9 @@ export function mountPeek(root, { word = '', ms = 3000, lock, onPeek, onEnd, can
     isShowing: () => showing,
     setEnabled(v) { on = !!v; if (!showing) btn.disabled = !on || spent(); arm(); },
     peeks: () => count,
+    /** SB12: keep the Peek open while something on it plays (the Cantonese key); it still ends by itself after `capMs` at the latest. Not a second Peek: the count is unchanged. */
+    hold(capMs = 20000) { if (!showing) return; clearTimeout(timer); timer = setTimeout(end, capMs); },
+    /** SB12: the held thing is over: the Peek closes after `afterMs`, or when its own time would have ended, whichever is later. */
+    release(afterMs = 1000) { if (!showing) return; clearTimeout(timer); timer = setTimeout(end, Math.max(afterMs, endsAt - Date.now())); },
   };
 }

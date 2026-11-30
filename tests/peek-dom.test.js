@@ -216,3 +216,32 @@ test('P2d SF3: Hear and Peek stay 8 px apart in short landscape and under 360 px
   assert.match(css, /@media \(max-width: 359px\) \{ \.play \.btnrow--center, \.btnrow--peek \{ gap: 8px; \}/);
   assert.doesNotMatch(css, /btnrow--peek[^{]*\{ gap: 6px/);
 });
+
+test('SB12: hold() keeps one Peek open (same count, no second Peek) until release(), which closes it after the pause or its own time; the cap ends it anyway', async () => {
+  const root = page(); root.line = new El('p');
+  const log = [];
+  const p = mountPeek(root, { word: 'because', ms: 30, onPeek: (n) => log.push('peek' + n), onEnd: () => log.push('end') });
+  root.btn.click();
+  p.hold(500);
+  await wait(80);
+  assert.equal(p.isShowing(), true, 'still showing after its own 30 ms');
+  assert.equal(root.btn.disabled, true);
+  root.btn.click(); // pressing again is ignored: still one Peek
+  p.release(20);
+  await wait(10);
+  assert.equal(p.isShowing(), true, 'closes after the pause, not at once');
+  await wait(60);
+  assert.equal(p.isShowing(), false);
+  assert.deepEqual(log, ['peek1', 'end'], 'one Peek, one end');
+  assert.equal(p.peeks(), 1);
+  // the cap
+  const q = mountPeek(root, { word: 'because', ms: 20, onPeek: (n) => log.push('peekB' + n), onEnd: () => log.push('endB') });
+  root.btn.disabled = false;
+  q.press(); q.hold(40);
+  await wait(90);
+  assert.equal(q.isShowing(), false, 'the cap closed it');
+  // hold/release when nothing shows do nothing
+  p.hold(10); p.release(10);
+  assert.equal(p.isShowing(), false);
+  p.destroy(); q.destroy();
+});

@@ -61,9 +61,37 @@ export function normaliseCard(raw, word) {
   };
 }
 
+// ---- SB12 (D50, contract v3): Traditional Chinese (Hong Kong) on the card ------------------------------------------------------
+/** The most characters (code points, Array.from) of the Chinese meaning and of the Chinese sentence: the account's own limits. */
+export const ZH_MEANS_MAX = 30;
+export const ZH_SAY_MAX = 40;
+/** Common Simplified-only characters: a Chinese field holding one is not shown (the same list the account refuses). */
+const SIMPLIFIED = new Set(Array.from('这们说时个来对过还发会为学习爱东车门见长开关应问间闻节万与专业丛两严丧乐书买乱争亏产亲仅从仓优传伤伦儿党兰农冲况净凉击创办动务劳势区医华协单卖卢卫却压厌县变叹吗员听启呐响哑园围国图圣场坏块坚坛坝垄备头夹夺奋妇娱孙宁宝实审将尔尘层属岁岛币师带帮广庆庙库废异弃张弹强归当录彦彻总恋恳恶悬惊惨惯愿戏战扑执扩扫扬扰报担拟拥择挂挤挥捡换损摇摆摄敌数断无旧显晓暂术机杀杂权条杨极构枪柜标栏树样档桥梦检楼欢欧歼残殴毁毕气汇汉汤沟没泪泽洁洒浅测济浏浑浓涂涛涨渐渔湾溃满滞滤灭灯灵灾炉点烁烂热爷牵犹状独狭狮猎猪献环现玛琐电画疗疮痒盖盘矿码础确礼祸离秃积称窃窍竞笔笼筑签简类粮紧红纪约级纯纱纲纳纵纷纸纹纺线练组细织终绍经结绕绘给络绝统继绩绪续维综缆缓编缘缩网罗罚职联聪肠肤肿胀胜脉脑脚脏腊艰艺芦苏苹茎荐药莱获莲萝营萧蓝虏虑虫虽蚀补装裤规视览觉誉计订认讨让训议讯记讲许论设访证评识诉词译试诗话该详语误请诸读课谁调谈谊谋谢谨谱贝负贡财责贤败账货质贩贪贫购贯贱贴贵贷贸费贺资赏赔赖赚赛赞赵趋跃踪轨轮软轻载轿较辅辆辈辉输辑辞边辽达迁迈运进远违连迟迹选逊递逻遗邮邻郑酿释针钉钓钟钢钥钱钻铁铃铜银链销锁锅锐错键锻镇镜闪闭闯闲闷闹阀阅队阳阴阵阶际陆陈险随隐难雏雾静页顶项顺须预频题颜额风飞饥饭饮饰饱饼馆马驱驶驻驾骂验骑骗骤鱼鲜鸟鸡鸣鸭鸿麦黄齐齿龄龙龟猫绿脸妈么兽凤鹅鹰鲸蚂蚁绵圆袜冻'));
+/** CJK ideographs, CJK and full-width punctuation, full-width digits, ASCII digits, a dot, spaces: never a Latin letter (the account's own rule). */
+const ZH_ALLOWED = /^[\u4E00-\u9FFF\u3400-\u4DBF\u3000-\u303F\uFF01-\uFF20\uFF3B-\uFF40\uFF5B-\uFF5E0-9.\u00B7\u2027\u2014\u2026 ]+$/;
+const ZH_HAS_IDEOGRAPH = /[\u4E00-\u9FFF\u3400-\u4DBF]/;
+/** One Chinese field as the account sends it, checked again here: code points within the limit, the allowed characters, an ideograph, nothing Simplified-only. '' when it fails. */
+export function zhField(v, max) {
+  if (typeof v !== 'string') return '';
+  const s = v.trim();
+  const n = Array.from(s).length;
+  if (!n || n > max || !ZH_ALLOWED.test(s) || !ZH_HAS_IDEOGRAPH.test(s)) return '';
+  return Array.from(s).some((c) => SIMPLIFIED.has(c)) ? '' : s;
+}
+/** The Chinese of a card: { means, say } only when BOTH pass; else null (the card then shows English only). */
+export function normaliseZh(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const means = zhField(raw.means, ZH_MEANS_MAX);
+  const say = zhField(raw.say, ZH_SAY_MAX);
+  return means && say ? { means, say } : null;
+}
+const CARD_V = /^[0-9a-f]{8}$/;
+
 /**
- * SB11 (contract v2): the card text the account made on demand (P1 `card`), checked with the same rules as a file: the colour is one of the six,
+ * SB11 (contract v2, v3): the card text the account made on demand (P1 `card`), checked with the same rules as a file: the colour is one of the six,
  * every field is plain text under its cap, `means` must be there (else there is no card) and `say` must hold the word as a whole word. Anything else gives null.
+ * SB12: also `zh` ({ means, say } or null: see normaliseZh), `v` (the card version, 8 hex or ''), and `zhAudio` ({ means, say } booleans: which Cantonese
+ * recordings are saved).
  */
 export function normaliseAccountCard(raw, word) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -73,7 +101,11 @@ export function normaliseAccountCard(raw, word) {
   if (!means) return null;
   const say = cleanText(raw.say, CAPS.say);
   const holds = say && new RegExp('(^|[^a-z])' + key + '([^a-z]|$)', 'i').test(say);
-  return { colour: COLOURS.includes(raw.colour) ? raw.colour : '', means, say: holds ? say : '', tip: cleanText(raw.tip, CAPS.tip), alt: cleanText(raw.alt, CAPS.alt) };
+  const a = raw.zhAudio && typeof raw.zhAudio === 'object' ? raw.zhAudio : {};
+  return {
+    colour: COLOURS.includes(raw.colour) ? raw.colour : '', means, say: holds ? say : '', tip: cleanText(raw.tip, CAPS.tip), alt: cleanText(raw.alt, CAPS.alt),
+    zh: normaliseZh(raw.zh), v: typeof raw.v === 'string' && CARD_V.test(raw.v) ? raw.v : '', zhAudio: { means: a.means === true, say: a.say === true },
+  };
 }
 
 // ---- the files, kept in memory --------------------------------------------------------------------------------------------
@@ -105,9 +137,13 @@ export async function loadCards(words, getJson) {
  * The card for a word: { word, chunks, tricky, colour, means, say, tip, alt, pic, jpg, picKind: 'svg' | 'jpg' | 'acct' | 'wait' | 'none', fromFile }.
  *   entry   the curriculum entry (its chunks, tricky letters, meaning { definition, example } and image)
  *   opts    { raw (a loaded file; default the one kept in memory), hidden (Set of words whose test is due), hasImage (the jpg exists; default: the entry names one),
- *           account (SB11: the account's card text, normaliseAccountCard), wp (SB11: { url } an account picture that is ready, or { wait: true } one expected) }
+ *           account (SB11: the account's card text, normaliseAccountCard), wp (SB11: { url } an account picture that is ready, or { wait: true } one expected),
+ *           canMake (SB12: this session's family may have a Cantonese recording made) }
  * Text, field by field: the file (D46), then the account's card, then the curriculum. The picture: the card's own svg, else the entry's jpg, else the
  * account's picture when ready ('acct'), else a reserved box when one is expected ('wait'), else none.
+ * SB12: `zh` { means, say } (Traditional Chinese, from the account's card only; `say` is '' unless the English sentence shown IS the account's, so a sentence the
+ * test guard hid, or one from a file or the curriculum, never has a translation that does not belong to it), `v` the card version, and `cantonese`: the parts the
+ * Cantonese key plays, in order ('means', then 'say'), or [] when the key is not shown (no zh, no version, and neither a maker nor a saved recording).
  */
 export function cardOf(word, entry, opts = {}) {
   const e = entry || {};
@@ -121,6 +157,10 @@ export function cardOf(word, entry, opts = {}) {
   const sentence = [file && file.say, acct && acct.say, m.example].find((x) => x && !mentionsHidden(x, hidden)) || '';
   const tipOf = [file && file.tip, acct && acct.tip].find((x) => x && !mentionsHidden(x, hidden));
   const tip = tipOf || '';
+  const zh = acct && acct.zh ? { means: acct.zh.means, say: sentence && sentence === acct.say ? acct.zh.say : '' } : null;
+  const heard = (acct && acct.zhAudio) || {};
+  const can = (part) => !!opts.canMake || heard[part] === true;
+  const cantonese = zh && acct.v && can('means') ? ['means', ...(zh.say && can('say') ? ['say'] : [])] : [];
   const wp = opts.wp || null;
   const acctPic = wp && typeof wp.url === 'string' ? wp.url : '';
   const jpgOk = opts.hasImage === undefined ? !!e.image : !!opts.hasImage;
@@ -131,6 +171,7 @@ export function cardOf(word, entry, opts = {}) {
     word: w, chunks, tricky: e.tricky || '', colour: colourOf(w, (file && file.colour) || (acct && acct.colour)),
     means: (file && file.means) || (acct && acct.means) || shortMeaning(cleanText(m.definition, { words: 40, chars: 240 })), say: sentence, tip,
     alt: (file && file.alt) || (acct && acct.alt) || 'Picture for ' + w,
+    zh, v: zh ? acct.v : '', cantonese,
     pic: svg, jpg, acctPic, picKind: svg ? 'svg' : jpg ? 'jpg' : acctPic ? 'acct' : wp && wp.wait ? 'wait' : 'none', fromFile: !!file, fromAccount: !file && !!acct,
   };
 }

@@ -24,7 +24,10 @@ export const wp = () => client || (client = createWordPics({ origin: accountOrig
 export const resetWordPics = () => { client = null; boxes = null; };
 
 const hidden = () => { try { return S.currentPlayer() ? hiddenWords(S.readWords(), W.localDay(Date.now())) : new Set(); } catch (e) { return new Set(); } };
-/** A word that already has a picture of its own is never asked about (it would spend the maker's allowance on a picture nobody sees): its jpg, a grown-up's approved picture, or a card file's svg. */
+/**
+ * A word that already has a picture of its own (its jpg, a grown-up's approved picture, or a card file's svg) is asked about for its CARD TEXT only (SB12: every
+ * word's card gets Chinese): P2 carries it in `cardOnly`, so no picture is ever made for it (it would spend the maker's allowance on a picture nobody sees).
+ */
 const hasStatic = (word) => {
   try {
     const e = findEntry(word);
@@ -40,7 +43,9 @@ useSavedWords((words) => requestForWords(words));
 useWordPics({ peek: (word) => wp().peek(word), failed: (word) => wp().failed(word) });
 
 /** Today's picture facts for a word: what cardOf() takes as `wp` and `account`. Nothing when the feature is off or the word is unknown. */
-export const cardExtras = (word) => { try { return { wp: wp().peek(word), account: wp().card(word) }; } catch (e) { return {}; } };
+export const cardExtras = (word) => { try { return { wp: wp().peek(word), account: wp().card(word), canMake: wp().canMake }; } catch (e) { return {}; } };
+/** SB12, P4: where a word's Cantonese recording is (`part` 'means' or 'say', `v` the card's version), or '' when it cannot be asked for. */
+export const cantoneseUrl = (word, part, v) => { try { return wp().voice(word, part, v); } catch (e) { return ''; } };
 /**
  * A word with no meaning of ours (a typed one) gets the account's card text as its meaning, when the account has made one (contract v2).
  * Anything else comes back as it was. The match game then has a definition to ask about, and the card is a full card.
@@ -65,13 +70,13 @@ export async function prepare(words, { timeoutMs = 2500 } = {}) {
   if (!wordPicsLive()) return;
   let timer = null;
   try {
-    await Promise.race([wp().prepare(words, { hidden: hidden(), skip: hasStatic }), new Promise((r) => { timer = setTimeout(r, timeoutMs); })]);
+    await Promise.race([wp().prepare(words, { hidden: hidden(), cardOnly: hasStatic }), new Promise((r) => { timer = setTimeout(r, timeoutMs); })]);
   } catch (e) { /* no picture: nothing else changes */ } finally { if (timer !== null) clearTimeout(timer); }
 }
 
 /** A grown-up saved a week or a word list: ask for the words' pictures to be made (a family that may make them only). Never waits, never reports. */
 export function requestForWords(words) {
-  try { wp().request(words, { hidden: hidden(), skip: hasStatic }); } catch (e) { /* ignore */ }
+  try { wp().request(words, { hidden: hidden(), cardOnly: hasStatic }); } catch (e) { /* ignore */ }
 }
 
 // ---- the boxes that wait for a picture ----------------------------------------------------------------------------------------

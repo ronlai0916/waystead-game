@@ -6,7 +6,7 @@
 // always the bundled MP3 or the device's voice.
 import { hasWordAudio, hasLetterAudio, wordAudioUrl, letterAudioUrl, hasStoryAudio, storyAudioUrl } from './data.js';
 import { createSpeaker, savedVoice } from './voice/voice.js';
-import { createHear } from './voice/server.js';
+import { createHear, fetchRecording } from './voice/server.js';
 
 let current = null;
 let runId = 0;
@@ -23,8 +23,12 @@ let accountNow = () => null;
 export function useVoiceAccount(fn) { accountNow = fn; }
 let currentUrl = null;
 
+// SB12: while the Cantonese key's recording plays, `cantoneseEnd` says it is over (it ended, failed, or anything else started: stop() calls it).
+let cantoneseEnd = null;
+
 export function stop() {
   runId += 1;
+  if (cantoneseEnd) { const f = cantoneseEnd; cantoneseEnd = null; try { f(); } catch (e) { /* ignore */ } }
   if (current) {
     current.pause();
     current = null;
@@ -98,6 +102,37 @@ export async function sayStoryLine(key, text) {
   stop();
   if (hasStoryAudio(key) && await playFile(storyAudioUrl(key))) return true;
   return sayAloud(text, 0.95);
+}
+
+/** How long one Cantonese recording may take to arrive (a first one is made by Google while the child waits). */
+export const CANTONESE_TIMEOUT_MS = 4000;
+
+/**
+ * SB12 (D50): play the account's Cantonese recordings one after the other (urls, in order), each fetched with credentials as an MP3 blob. Any failure (a 404, 429,
+ * 503, a network error, no answer in 4 s, a file that will not play) ends it quietly: the device's own Cantonese voice is NEVER used (it sounds odd). English speech
+ * stops first; anything else that starts speaking, or stop(), ends it. `onEnd()` is called once, whichever way it ends. Resolves true when every recording played.
+ */
+export async function sayCantonese(urls, { onEnd = () => {}, fetchImpl, timeoutMs = CANTONESE_TIMEOUT_MS } = {}) {
+  stop();
+  const mine = runId;
+  let ended = false;
+  const finish = () => { if (ended) return; ended = true; if (cantoneseEnd === finish) cantoneseEnd = null; try { onEnd(); } catch (e) { /* ignore */ } };
+  cantoneseEnd = finish;
+  try {
+    for (const url of urls) {
+      if (mine !== runId) return false;
+      const blob = await fetchRecording(url, { timeoutMs, ...(fetchImpl ? { fetchImpl } : {}) });
+      if (mine !== runId || !blob) return false;
+      const played = await playBlob(blob);
+      if (currentUrl) { URL.revokeObjectURL(currentUrl); currentUrl = null; }
+      if (mine !== runId || !played) return false;
+    }
+    return true;
+  } catch (e) {
+    return false;
+  } finally {
+    if (mine === runId) finish(); // a stop() has already ended it
+  }
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

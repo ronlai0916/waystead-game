@@ -1,6 +1,6 @@
 // SB11 (D49): word pictures and card text made on demand by the account, seen from the child's Learn the meaning cards and the match Peek.
 //   CHROME_PATH=... flock /tmp/claude-0/smoke.lock node tools/sb2-smoke.mjs <fresh dir> 'SB11 pics*'
-// The switch ships OFF (WORDPICS_API = false in site/js/wordpics.js); the scenes that need it on serve that file with the switch flipped (H.serve), against the
+// The switch ships ON (WORDPICS_API = true in site/js/wordpics.js); the scenes that need it off serve that file with the switch flipped (flagOff), against the
 // fake account's /api/wordpics routes (shared/tests/fake-account.js: makers, "making" that is ready after N reads, a 404 when the account side is off).
 // Sizes: 375x667 (iphone-se), 390x844 (iphone-14), 1180x640 (ipad-landscape-bars); garden and Night.
 import { readFileSync } from 'node:fs';
@@ -10,8 +10,9 @@ export default function (H) {
   const q = JSON.stringify;
   const SIZES = ['iphone-se', 'iphone-14', 'ipad-landscape-bars'];
   const FLAG = readFileSync(ROOT + 'site/js/wordpics.js', 'utf8');
-  const flagOn = () => H.serve('js/wordpics.js', FLAG.replace('export const WORDPICS_API = false', 'export const WORDPICS_API = true'));
-  const fresh = (over = {}) => Object.assign(acct.wordpics, { missing: false, on: true, makers: new Set(), paused: false, pollsToReady: 1, noneWords: new Set(), cardAtAsk: true, library: new Map(), asks: [], reads: 0, images: 0, allow: null, delay: 0, limited: false }, over);
+  const flagOff = () => H.serve('js/wordpics.js', FLAG.replace('export const WORDPICS_API = true', 'export const WORDPICS_API = false'));
+  const flagOn = () => H.serve('js/wordpics.js', FLAG);
+  const fresh = (over = {}) => Object.assign(acct.wordpics, { missing: false, on: true, makers: new Set(), paused: false, pollsToReady: 1, noneWords: new Set(), cardAtAsk: true, library: new Map(), asks: [], reads: 0, images: 0, allow: null, delay: 0, limited: false, audio: new Set(), voiceCalls: [], cardOnlyAsks: [], voiceStatus: 0, voiceDelay: 0 }, over);
   const wpCalls = () => acct.calls.filter((c) => c.path.startsWith('/api/wordpics'));
   const p2Calls = () => acct.calls.filter((c) => c.method === 'POST' && c.path === '/api/wordpics');
   const wait = (sel, ms = 8000) => until(`document.querySelector(${q(sel)})`, sel, ms);
@@ -140,7 +141,8 @@ export default function (H) {
     await S().reset();
   });
 
-  H.scene('SB11 pics: the switch OFF (as shipped): zero account picture requests, the card is as before (iphone-14)', async () => {
+  H.scene('SB11 pics: the switch OFF (flipped in the client): zero account picture requests, the card is as before (iphone-14)', async () => {
+    flagOff();
     await open('iphone-14');
     const words = await noJpgWords();
     fresh({ makers: new Set([CHILD]) });

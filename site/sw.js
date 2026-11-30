@@ -7,7 +7,7 @@
 // Waystead voice's MP3s (G8c, the "voice" cache) and the word pictures made on demand (SB11, the "wordpics" cache): see the fetch handler.
 // Fonts are not in the shell: each style's fonts are cached the first time
 // that style is used (cache-first below).
-const VERSION = 'spellbright-2026-12-01a';
+const VERSION = 'spellbright-2026-12-01c';
 
 const SHELL = [
   './',
@@ -227,7 +227,12 @@ const VOICE_CACHE = 'voice';
 const VOICE_MAX = 1500;
 const VOICE_ORIGINS = ['https://account.waystead.co.uk', 'http://localhost:3000'];
 const VOICE_PATH = /^\/api\/voice\/en-GB-[A-Za-z0-9-]{1,40}\/[a-z]{2,20}$/;
-const isVoiceRequest = (url) => VOICE_ORIGINS.includes(url.origin) && VOICE_PATH.test(url.pathname);
+// SB12 (D50): the account's Cantonese recordings of a card (GET <account>/api/wordpics/voice/<word>?part=means|say&v=<cardv>, 200 audio/mpeg) go in this same
+// "voice" cache under the same rules (cache-first, a 200 audio answer only, at most 1,500 in all): a recording is saved for good under its version in the address
+// (a new card text is a new address), so it never goes stale. Only that path: the lookup and the ask (GET/POST /api/wordpics) are never cached.
+const CANTONESE_PATH = /^\/api\/wordpics\/voice\/[a-z]{2,24}$/;
+const CANTONESE_QUERY = /^\?part=(means|say)&v=[0-9a-f]{8}$/;
+const isVoiceRequest = (url) => VOICE_ORIGINS.includes(url.origin) && (VOICE_PATH.test(url.pathname) || (CANTONESE_PATH.test(url.pathname) && CANTONESE_QUERY.test(url.search)));
 
 async function voiceRecording(req) {
   const cache = await caches.open(VOICE_CACHE);
