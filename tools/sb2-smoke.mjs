@@ -3215,6 +3215,8 @@ if (existsSync(join(ROOT, 'tools/smoke-sb6/index.mjs'))) await (await import(pat
 if (existsSync(join(ROOT, 'tools/smoke-sb8'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb8')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb8', f)))).default(H);
 // SB9: tools/smoke-sb9/*.mjs, one scene file per change ('SB9 parts: ...'); they use the SB6 helpers (H.S6), so they load after them.
 if (existsSync(join(ROOT, 'tools/smoke-sb9'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb9')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb9', f)))).default(H);
+// SB10: tools/smoke-sb10/*.mjs ('SB10 D41: ...', 'SB10 D42: ...', 'SB10 D43/D44: ...'); they use the SB6 helpers (H.S6), so they load after them.
+if (existsSync(join(ROOT, 'tools/smoke-sb10'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb10')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb10', f)))).default(H);
 
 // ---- run ------------------------------------------------------------------------------------
 let failed = 0;

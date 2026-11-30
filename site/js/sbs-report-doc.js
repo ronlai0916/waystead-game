@@ -143,3 +143,21 @@ export function stuckWords(d, g, today, { days = 3, rules = RULES } = {}) {
 }
 /** "Stuck word: night" lines for the grown-up (words stuck today or lately and not yet spelled clean). */
 export const stuckLines = (d, g, today, opts) => stuckWords(d, g, today, opts).map((x) => 'Stuck word: ' + x.word);
+
+/**
+ * SB10 (D45): one plain line about "Learn the meaning" and its match. Facts only, no claim about the child: the match tries (j 'q', source 'm') are the
+ * evidence that the cards were seen and the game played. "Ada learnt the meanings." when each word that was played ended its latest go clean (no slip, no Peek);
+ * "Ada is learning the meanings." when some word's latest go had a slip or a Peek; '' when the match has not been played this week.
+ */
+export function meaningsLine(d, g, name = '') {
+  const latest = new Map();
+  for (const r of d.results) {
+    if (r.g !== g.id || r.j !== 'q' || r.s !== 'm') continue;
+    const k = lc(r.w);
+    if (!latest.has(k) || latest.get(k).at <= r.at) latest.set(k, r);
+  }
+  if (!latest.size) return '';
+  const done = [...latest.values()].every((r) => r.c === 1 && !r.t && !r.p);
+  const who = name || 'They';
+  return done ? who + ' learnt the meanings.' : who + (name ? ' is' : ' are') + ' learning the meanings.';
+}

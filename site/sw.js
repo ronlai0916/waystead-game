@@ -7,7 +7,7 @@
 // Waystead voice's MP3s (G8c, the "voice" cache): see the fetch handler.
 // Fonts are not in the shell: each style's fonts are cached the first time
 // that style is used (cache-first below).
-const VERSION = 'spellbright-2026-11-29a';
+const VERSION = 'spellbright-2026-11-30a';
 
 const SHELL = [
   './',
@@ -147,9 +147,12 @@ const SHELL = [
   'js/peek-doc.js',
   'js/peek.js',
   'js/tile-keys.js',
+  'js/keys-debug.js',
   'js/reset-doc.js',
   'js/rows-doc.js',
   'js/session-doc.js',
+  'js/owed-doc.js',
+  'js/cards-doc.js',
   'js/sbs-week-doc.js',
   'js/sbs-report-doc.js',
   'js/runs-doc.js',
@@ -250,7 +253,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fetch(req).catch(() => caches.match('index.html')));
     return;
   }
-  // Everything else: cache first, then network (and keep a copy).
+  // Everything else: cache first, then network (and keep a copy). SB10: this is how a meaning card (data/cards/<word>.json and its
+  // assets/cards/<word>.svg) is kept: when it is first used, never in the shell (hundreds of small files). A 404 is not kept (res.ok).
   event.respondWith((async () => {
     // Only this version's cache: an older one may still hold old files.
     const hit = await (await caches.open(VERSION)).match(req);

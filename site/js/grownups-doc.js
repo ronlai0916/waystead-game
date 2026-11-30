@@ -684,7 +684,7 @@ export function isSbsWeek(d, g, setup) {
 const dayName = (day) => W.dayLabel(day);
 /**
  * What a grown-up reads for a Step-by-step week (TR-48): facts only. entryOf(word) gives a word's entry for the "Slips around 'igh'" line.
- * { words: [{ word, status, pill, line }], stuck: [{ word, line, aside }], rows, sittings: [{ when, minutes, words, end }], test: { spelled, keep, withPeek },
+ * { words: [{ word, status, pill, line }], stuck: [{ word, line, aside }], rows, meanings (SB10: 'Ada learnt the meanings.' or ''), sittings: [{ when, minutes, words, end }], test: { spelled, keep, withPeek },
  *   sentences: [{ word, text, help }], tally, estimate: { line, calm } }
  */
 export function sbsWeek(d, g, today, { name = '', setup = null, entryOf = () => null, year = 0 } = {}) {
@@ -700,7 +700,7 @@ export function sbsWeek(d, g, today, { name = '', setup = null, entryOf = () => 
   const hp = new Set(d.notes.filter((n) => n.g === g.id && n.hp).map((n) => n.id));
   const sentences = W.notesFor(d, g).map((n) => ({ word: n.w, text: n.x, help: hp.has(n.id) }));
   const est = K.estimateFor(d, g, today, su, { year, entryOf });
-  return { words, stuck, rows: Rows.rowsLine(d, g), sittings: sit, test, sentences, tally: SR.tally(words.map((x) => x.status)), estimate: { line: est.line, calm: est.calm }, setAsideFor: (w) => W.isSetAside(d, g.id, w, today) };
+  return { words, stuck, rows: Rows.rowsLine(d, g), meanings: SR.meaningsLine(d, g, name), sittings: sit, test, sentences, tally: SR.tally(words.map((x) => x.status)), estimate: { line: est.line, calm: est.calm }, setAsideFor: (w) => W.isSetAside(d, g.id, w, today) };
 }
 /** "You could try the usual way." when every word was On its own in each of the last two weeks that ended. */
 export function usualWayOffer(d, today, entryOf = () => null) {
@@ -717,6 +717,7 @@ export function sbsPrintLines(m, { name, test }) {
   const out = m.words.map((w) => w.line);
   for (const s of m.stuck) out.push(s.line + (s.aside ? '. ' + ASIDE_LINE : '.'));
   out.push('Words in a row: ' + m.rows);
+  if (m.meanings) out.push(m.meanings);
   if (m.test.spelled.length || m.test.keep.length || m.test.withPeek.length) {
     out.push('Test on ' + test + (m.test.spelled.length ? '. Spelled: ' + m.test.spelled.join(', ') : '') + (m.test.withPeek.length ? '. ' + m.test.withPeek.join('; ') : '') + (m.test.keep.length ? '. To keep practising: ' + m.test.keep.join(', ') : '') + '.');
   }

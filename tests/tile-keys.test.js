@@ -245,8 +245,8 @@ test('after destroy the listener is gone: a key does nothing, and a second scree
 // ---- the screens are wired ----
 test('every Step by step tile screen mounts the keys and drops them in destroy (rung, row, Sentences step)', () => {
   const sbs = read('sbs-views.js');
-  assert.equal((sbs.match(/mountTileKeys\(/g) || []).length, 2, 'rungScreen and rowScreen');
-  assert.equal((sbs.match(/keyMount\.destroy\(\)/g) || []).length, 2);
+  assert.equal((sbs.match(/mountTileKeys\(/g) || []).length, 3, 'rungScreen, rowScreen and Learn (Enter or Space is Next)');
+  assert.equal((sbs.match(/keyMount\.destroy\(\)/g) || []).length, 4, 'two tile screens, and Learn: when it is redrawn and when it is destroyed');
   assert.doesNotMatch(sbs, /addEventListener\('keydown'/, 'one place for keys: tile-keys.js');
   const b = read('builder-views.js');
   assert.match(b, /mountTileKeys\(/);

@@ -13,15 +13,18 @@ import * as R from './rows-doc.js';
 import * as Runs from './runs-doc.js';
 import * as L from './ladder-doc.js';
 import * as SD from './session-doc.js';
+import * as Owed from './owed-doc.js';
+import * as Cards from './cards-doc.js';
 import * as Su from './setup-doc.js';
 import * as T from './tiles-doc.js';
 import * as D from './data.js';
 import * as Tr from './tray.js';
 import { RULES } from './sbs-rules.js';
 import { mountPeek } from './peek.js';
-import { mountTileKeys, pressCheck, tileForLetter } from './tile-keys.js';
+import { mountTileKeys, pressCheck, tileForLetter, focusTap, keepFocus } from './tile-keys.js';
+import { mountKeysDebug } from './keys-debug.js';
 import { speak, sayLine, spellOut, stop as stopSpeech } from './speech.js';
-import { esc, picture, pictureState } from './ui.js';
+import { esc, picture, pictureState, boldWord } from './ui.js';
 import { entryFor, findEntry, meaningsFor } from './word-info.js';
 import { childYear } from './who.js';
 import { useSbsChrome, markSaved } from './child-views.js';
@@ -70,6 +73,14 @@ export const STEP_TEXT = Object.freeze({
   hearIt: 'Hear it',
   sayLetters: 'Say the letters',
   meaning: 'What it means',
+  learn: 'Read it, then remember it.',
+  learnStrip: 'Learn the meanings',
+  cardMeans: 'What it means',
+  cardSay: 'In a sentence',
+  cardTip: 'Remember',
+  hearCard: 'Hear the card',
+  playMatch: 'Play the match',
+  peekCard: 'Peek at the card',
 });
 
 // ---- small helpers -------------------------------------------------------------------------------------------------
@@ -259,15 +270,20 @@ const peekHtml = ({ peek = true, undo = true } = {}) => '<div class="s6-peekrow"
   + '<button type="button" class="btn btn--ghost s6-peek' + (peek ? '' : ' is-hidden') + '" data-peekbtn data-fold="peek"' + (peek ? '' : ' tabindex="-1" aria-hidden="true"') + '>' + I.eye + 'Peek</button>'
   + (undo ? '<button type="button" class="btn btn--ghost s6-peek s6-undo" data-back aria-label="Undo the last tile" disabled>' + I.undo + 'Undo</button>' : '') + '</div>';
 const checkHtml = (label = 'Check', tick = true) => '<button type="button" class="btn btn--primary s6-check" data-check data-fold="check" disabled>' + (tick ? I.tick : '') + esc(label) + '</button>';
-const frame = (cls, inner, attrs = '') => '<section class="s6 ' + cls + '" data-sbs ' + attrs + '><h1 class="sr" data-h1 tabindex="-1">' + esc('Step by step') + '</h1>' + inner + '</section>';
+const frame = (cls, inner, attrs = '') => '<section class="s6 ' + cls + '" data-sbs ' + attrs + '><h1 class="sr" id="sbs-h1" data-h1 tabindex="-1">' + esc('Step by step') + '</h1>' + inner + '</section>';
 
-/** Focus the heading of a new screen (TR-72) without scrolling; then tidy the page. */
+const HEAR_TAPS = '[data-hear],[data-instruct],[data-mean],[data-letters],[data-hearcard],[data-hearopt]';
+/** SB10 FIX-1 (D41): a new screen puts focus on a REAL button the child would tap (the first free tile, the first choice, Next), never on a heading or a text field.
+ *  The heading and the instruction are read with that button (aria-describedby). After a Hear the focus goes back there too. Then tidy the page. */
 function arrived(main) {
   const root = main.querySelector('[data-sbs]');
   if (!root) return;
-  const h = root.querySelector('[data-h1]');
   paint(root);
-  if (h) wordTry(() => h.focus({ preventScroll: true }));
+  const line = root.querySelector('[data-line]');
+  if (line && !line.id) line.id = 'sbs-line';
+  wordTry(() => mountKeysDebug());
+  wordTry(() => focusTap(root, { force: true }));
+  root.addEventListener('click', (e) => { if (e.target.closest && e.target.closest(HEAR_TAPS)) setTimeout(() => wordTry(() => focusTap(root, { force: true })), 0); });
   fitScreen(root);
   wordTry(() => window.scrollTo(0, 0));
 }
@@ -454,11 +470,11 @@ export function rungScreen(main, o) {
   function onChange(s) {
     if (finished) return;
     if (!done) checkBtn.disabled = !s.full;
-    if (s.placed !== lastPlaced) { lastPlaced = s.placed; clearSlip(); if (peekCtl) peekCtl.touch(); if (o.onPlaced) o.onPlaced(s.placedIds || {}); }
+    if (s.placed !== lastPlaced) { lastPlaced = s.placed; setTimeout(() => wordTry(() => keepFocus(root)), 0); clearSlip(); if (peekCtl) peekCtl.touch(); if (o.onPlaced) o.onPlaced(s.placedIds || {}); }
   }
   if (o.restore && o.restore.placed) { const n = ctrl.restorePlaced(o.restore.placed); if (n) lastPlaced = -1; }
   peekCtl = noPeek || o.allowPeek === false ? null : mountPeek(root, {
-    nudgeMs: RULES.peek.nudgeMs, ...(isParts ? { word, show: partsPeekShow, hide: partsPeekHide } : { words: () => [{ root, entry }] }), ms: o.ms || 3000, lock: (on) => { ctrl.lock(on); if (on) checkBtn.disabled = true; else checkBtn.disabled = done ? false : !ctrl.state().full; }, onPeek: () => { peeks += 1; },
+    nudgeMs: RULES.peek.nudgeMs, ...(isParts ? { word, show: partsPeekShow, hide: partsPeekHide } : { words: () => [{ root, entry }] }), ms: o.ms || 3000, lock: (on) => { ctrl.lock(on); if (on) checkBtn.disabled = true; else checkBtn.disabled = done ? false : !ctrl.state().full; }, onPeek: () => { peeks += 1; wordTry(() => focusTap(root, { force: true })); }, onEnd: () => wordTry(() => focusTap(root, { force: true })),
   });
   // Hear: the word's own, and the instruction
   q('[data-hear]').addEventListener('click', () => wordTry(() => speak(word)));
@@ -743,7 +759,7 @@ export function rowScreen(main, o) {
     backBtn.disabled = done || !sts[active].order.length;
     if (!done) { const v = peekCtl && peekCtl.isShowing && peekCtl.isShowing(); if (v) checkBtn.disabled = true; }
   }
-  function render() { drawTray(); drawBoxes(); if (o.onPlaced) o.onPlaced({ active, placed: placedMap() }); const s = root; fitScreen(s); }
+  function render() { drawTray(); drawBoxes(); if (o.onPlaced) o.onPlaced({ active, placed: placedMap() }); const s = root; fitScreen(s); setTimeout(() => wordTry(() => keepFocus(root)), 0); }
   function put(id) {
     if (done || (peekCtl && peekCtl.isShowing())) return;
     const next = T.put(sts[active], id);
@@ -840,8 +856,9 @@ export function rowScreen(main, o) {
     checkBtn.focus({ preventScroll: true });
   });
   peekCtl = mountPeek(root, {
-    nudgeMs: RULES.peek.nudgeMs, words: () => list.map((x, i) => ({ root: q('.s6-rowcard[data-rw="' + i + '"]'), entry: x.entry })), ms: o.ms || 3000, onPeek: () => { peeks += 1; },
+    nudgeMs: RULES.peek.nudgeMs, words: () => list.map((x, i) => ({ root: q('.s6-rowcard[data-rw="' + i + '"]'), entry: x.entry })), ms: o.ms || 3000, onPeek: () => { peeks += 1; wordTry(() => focusTap(root, { force: true })); },
     lock: (on) => { if (!on) drawBoxes(); else checkBtn.disabled = true; tray.querySelectorAll('.ltile').forEach((b) => { b.disabled = on || b.classList.contains('is-used'); }); },
+    onEnd: () => wordTry(() => focusTap(root, { force: true })),
   });
   // restore (a reload): the tiles go back where they were
   if (o.restore && o.restore.placed) {
@@ -867,8 +884,75 @@ export function rowScreen(main, o) {
   };
 }
 
-// ---- the short game at the end of a sitting (M6): tap what each word means ------------------------------------------
-function thenGame(main, o) {
+// ---- Learn the meaning, then the short game at the end of a sitting (M6, SB10 D44) -----------------------------------
+/** The meaning card of a word (D44): its coloured parts, a picture, what it means, a sentence and a tip. `card` is cards-doc cardOf; `entry` gives the word's parts. */
+export function cardHtml(card, entry, { hear = true } = {}) {
+  const pic = card.picKind === 'none' ? '' : '<div class="s6-card2__pic s6-stage" data-cardpic><img src="' + esc(card.picKind === 'svg' ? card.pic : card.jpg) + '" alt="' + esc(card.alt) + '" width="200" height="150" decoding="async" data-cardimg></div>';
+  const sec = (cls, head, body, attr) => '<div class="s6-card2__sec s6-card2__sec--' + cls + '"' + attr + '><h2 class="s6-card2__h">' + esc(head) + '</h2><p>' + body + '</p></div>';
+  return '<article class="s6-card2 cc-' + card.colour + '" data-card="' + esc(card.word) + '" data-colour="' + card.colour + '" aria-label="' + esc('Card for ' + card.word) + '">'
+    + '<div class="s6-card2__top"><span class="s6-word s6-card2__word" aria-label="' + esc(card.word) + '">' + wordSpans({ ...entry, word: card.word }) + '</span>' + (hear ? hearBtn(STEP_TEXT.hearCard, 'data-hearcard data-fold="hear"') : '') + '</div>'
+    + pic
+    + (card.means ? sec('means', STEP_TEXT.cardMeans, esc(card.means), ' data-cmeans') : '')
+    + (card.say ? sec('say', STEP_TEXT.cardSay, boldWord(card.say, card.word), ' data-csay') : '')
+    + (card.tip ? sec('tip', STEP_TEXT.cardTip, esc(card.tip), ' data-ctip') : '')
+    + '</article>';
+}
+/** A picture that cannot load gives way: the jpg if the card has one, else nothing (the card still reads). */
+function guardCardPictures(root, cards) {
+  root.querySelectorAll('[data-cardimg]').forEach((img) => {
+    img.addEventListener('error', () => {
+      const card = cards.find((c) => root.contains(img) && img.closest('[data-card]') && img.closest('[data-card]').dataset.card === c.word);
+      if (card && card.jpg && img.getAttribute('src') !== card.jpg) { img.setAttribute('src', card.jpg); return; }
+      const box = img.closest('[data-cardpic]');
+      if (box) box.remove();
+    }, { once: false });
+  });
+}
+const cardSpeech = (card) => Cards.cardLines(card, { means: STEP_TEXT.cardMeans, say: STEP_TEXT.cardSay, tip: STEP_TEXT.cardTip });
+
+/**
+ * D44 Learn the meaning: one card at a time, for the words the game asks about (3 at most), then the game. o = { cards: [card], entries: [entry], onDone(), say }.
+ * Hear reads the whole card; Next goes to the next card and, after the last, on to the match.
+ */
+export function learnScreen(main, o) {
+  const cards = o.cards;
+  let i = 0;
+  let ctl = null;
+  let keyMount = null;
+  const show = () => {
+    const c = cards[i];
+    const last = i === cards.length - 1;
+    main.innerHTML = frame('learn', stripHtml({ total: cards.length, done: i, label: STEP_TEXT.learnStrip }) + headHtml('', STEP_TEXT.learn)
+      + '<div class="s6-cardwrap">' + cardHtml(c, o.entries[i]) + '</div>'
+      + '<div class="s6-foot"><button type="button" class="btn btn--primary" data-next data-fold="next">' + (last ? STEP_TEXT.playMatch : STEP_TEXT.next) + '</button></div>');
+    const root = main.querySelector('[data-sbs]');
+    const ok = gate();
+    root.querySelector('[data-hearcard]').addEventListener('click', () => wordTry(() => sayLine(cardSpeech(c))));
+    root.querySelector('[data-instruct]').addEventListener('click', () => wordTry(() => sayLine(STEP_TEXT.learn)));
+    root.querySelector('[data-next]').addEventListener('click', () => {
+      if (!ok()) return;
+      if (!last) { i += 1; ctl.destroy(); show(); } else if (o.onDone) o.onDone();
+    });
+    // D44: Enter or Space is Next (tile-keys' own key rules: a key on a button is left to the browser, so Next never fires twice)
+    if (keyMount) keyMount.destroy();
+    keyMount = mountTileKeys({ onCheck: () => pressCheck(root, '[data-next]'), onSpace: () => pressCheck(root, '[data-next]') });
+    guardCardPictures(root, cards);
+    arrived(main);
+    const onResize = () => fitScreen(root);
+    window.addEventListener('resize', onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+    ctl = { destroy() { window.removeEventListener('resize', onResize); stopSpeech(); } };
+    wordTry(() => speak(c.word));
+  };
+  show();
+  return { destroy() { if (keyMount) keyMount.destroy(); if (ctl) ctl.destroy(); stopSpeech(); }, snapshot: () => ({}) };
+}
+
+/**
+ * The match game: tap what each word means. SB10: Peek shows the word's card for a moment (a Peek counts, and a peeked answer is not clean).
+ * o = { items: [{ entry, options, correct }], cards: [card] (the same order), ms, onDone(results: [{ word, tries, peeks, clean }]) }.
+ */
+export function thenGame(main, o) {
   const items = o.items;
   let i = 0;
   let wrong = 0;
@@ -877,14 +961,18 @@ function thenGame(main, o) {
   let ctl = null;
   const show = () => {
     const it = items[i];
+    const card = (o.cards || [])[i] || null;
     const cards = it.options.map((t, k) => '<div class="s6-opt"><button type="button" class="s6-cardbtn" data-opt="' + k + '" data-fold="option"><span>' + esc(t) + '</span></button>' + hearBtn('Hear: ' + t, 'data-hearopt="' + k + '" data-fold="hear"') + '</div>').join('');
     main.innerHTML = frame('mean then', stripHtml({ total: items.length, done: i, label: 'A game' }) + headHtml('', STEP_TEXT.thenPick)
       + '<div class="s6-stage s6-stage--pic">' + (picHtml(it.entry, { tile: true })) + '</div>'
       + '<div class="s6-wordline"><span class="s6-word" aria-label="' + esc(it.entry.word) + '">' + esc(it.entry.word) + '</span>' + hearBtn('Hear ' + it.entry.word) + '</div>'
-      + '<div class="s6-cards">' + cards + '</div><div class="s6-foot"><button type="button" class="btn btn--primary s6-check" data-check data-fold="check" disabled>' + I.tick + 'Check</button></div>');
+      + '<div class="s6-cards" data-options>' + cards + '</div>'
+      + (card ? '<div class="s6-peekrow"><button type="button" class="btn btn--ghost s6-peek" data-peekbtn data-fold="peek" aria-label="' + esc(STEP_TEXT.peekCard) + '">' + I.eye + 'Peek</button></div>' : '')
+      + '<div class="s6-foot"><button type="button" class="btn btn--primary s6-check" data-check data-fold="check" disabled>' + I.tick + 'Check</button></div>');
     const root = main.querySelector('[data-sbs]');
     picked = -1;
     wrong = 0;
+    let peeks = 0;
     const ok = gate();
     const chk = root.querySelector('[data-check]');
     const line = root.querySelector('[data-sline]');
@@ -908,12 +996,32 @@ function thenGame(main, o) {
         chk.disabled = true;
         return;
       }
-      result.push({ word: it.entry.word, tries: wrong, clean: wrong === 0 });
+      result.push({ word: it.entry.word, tries: wrong, peeks, clean: wrong === 0 && peeks === 0 });
       i += 1;
       if (i < items.length) { ctl.destroy(); ctl = null; show(); } else o.onDone(result);
     });
+    // Peek: the word's card, over the screen, for a moment (D44). The options and Check wait; the Peek is counted.
+    let peekCtl = null;
+    let overlay = null;
+    if (card) {
+      peekCtl = mountPeek(root, {
+        word: it.entry.word, ms: Math.max(o.ms || 0, 5000), nudgeMs: RULES.peek.nudgeMs,
+        show: () => {
+          overlay = document.createElement('div');
+          overlay.className = 's6-peekcard';
+          overlay.setAttribute('data-peekcard', '');
+          overlay.innerHTML = cardHtml(card, it.entry, { hear: false });
+          root.append(overlay);
+          guardCardPictures(overlay, [card]);
+        },
+        hide: () => { if (overlay) { overlay.remove(); overlay = null; } },
+        lock: (on) => { root.querySelectorAll('[data-opt]').forEach((b) => { b.disabled = on; }); if (on) chk.disabled = true; else chk.disabled = picked < 0; },
+        onPeek: () => { peeks += 1; wordTry(() => focusTap(root, { force: true })); },
+        onEnd: () => wordTry(() => focusTap(root, { force: true })),
+      });
+    }
     arrived(main);
-    ctl = { destroy() { stopSpeech(); } };
+    ctl = { destroy() { if (peekCtl) peekCtl.destroy(); stopSpeech(); } };
     wordTry(() => speak(it.entry.word));
   };
   show();
@@ -962,12 +1070,22 @@ export function readPlace(gid, step, now = Date.now()) {
   if (!k) return null;
   try {
     const v = JSON.parse(localStorage.getItem(k) || 'null');
-    if (!v || v.v !== 1 || v.gid !== gid || v.step !== step || !/^[a-z0-9]{6}$/.test(v.ss || '')) return null;
+    if (!v || v.v !== 1 || v.only || v.gid !== gid || v.step !== step || !/^[a-z0-9]{6}$/.test(v.ss || '')) return null; // SB10: a record that holds only the owed meaning game is no place
     return now - (v.at || 0) < 6 * 3600000 ? v : null;
   } catch (e) { return null; }
 }
-export function writePlace(v) { const k = placeKey(); if (!k) return; try { localStorage.setItem(k, JSON.stringify({ v: 1, ...v, at: Date.now() })); } catch (e) { /* storage blocked: the sitting still works */ } }
-export function clearPlace() { const k = placeKey(); if (!k) return; try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+// SB10 (D43): the place record also keeps the meaning game a sitting owes (owed-doc.js): a place write and a clear never lose it
+const deviceStore = () => { try { return localStorage; } catch (e) { return null; } };
+export function writePlace(v) { const k = placeKey(); if (!k) return; try { localStorage.setItem(k, JSON.stringify(Owed.placeWithOwed(localStorage, S.currentPlayer(), v))); } catch (e) { /* storage blocked: the sitting still works */ } }
+export function clearPlace() {
+  const k = placeKey();
+  if (!k) return;
+  try { const keep = Owed.clearedPlace(localStorage, S.currentPlayer()); if (keep) localStorage.setItem(k, JSON.stringify(keep)); else localStorage.removeItem(k); } catch (e) { /* ignore */ }
+}
+/** The words a stone still owes the meaning game for (D43), or []. */
+export const readOwedWords = (gid, step) => Owed.readOwed(deviceStore(), S.currentPlayer(), gid, step);
+const writeOwedWords = (gid, step, words, late = false) => Owed.writeOwed(deviceStore(), S.currentPlayer(), gid, step, words, Date.now(), late);
+const readLateWords = (gid, step) => Owed.readLate(deviceStore(), S.currentPlayer(), gid, step);
 
 /** A new sitting id: six lower-case letters or digits. */
 const newSs = () => S.newId().slice(-6);
@@ -986,6 +1104,7 @@ export function sbsCtx({ d, g, step, day, entryOf }) {
     words, facts: factsOf, entries: entryOf,
     resume: (w) => (step === 'practice' ? 0 : Runs.resumeOf(d.results, g.id, w, entryOf(w), { stone: step })),
     setAside: (w, dy) => W.isSetAside(d, g.id, w, dy),
+    carried: readLateWords(g.id, step), // words an earlier stop carried: they join this sitting's game (D43)
   };
   if (step === 'practice') ctx.rows = R.rowsCtx(d, g, day, factsOf, entryOf);
   return ctx;
@@ -1029,8 +1148,8 @@ export function sbsStone(main, { g, step } = {}) {
   }
 
   // -- writing --
-  function writeTries(outcome, meta) {
-    const list = SD.triesOf(sitting, outcome); // exactly W.addTry's names; passed on UNCHANGED (the contract), plus what only the screen knows
+  function writeTries(outcome, meta, sit = sitting) {
+    const list = SD.triesOf(sit, outcome); // exactly W.addTry's names; passed on UNCHANGED (the contract), plus what only the screen knows
     if (!list.length) return;
     const now = Date.now();
     S.updateWords((dd) => {
@@ -1077,6 +1196,7 @@ export function sbsStone(main, { g, step } = {}) {
     clearScreen();
     const now = Date.now();
     item = SD.nextItem(sitting, ctx, now);
+    if (owedNow()) keepOwed(); // SB10 (D43): the game is owed from the moment the sitting has nothing left but the close check and the game, never earlier
     switch (item.kind) {
       case 'firstThen': return showFirstThen();
       case 'meet': return showMeet();
@@ -1181,17 +1301,63 @@ export function sbsStone(main, { g, step } = {}) {
     screen = stuckCard(main, { line: item.line, onNext: () => { advance(); refresh(); next(); } });
     if (item.say) screen.say(item.line);
   }
-  function showThen() {
+  // -- Learn the meaning, then the match (D44), and the game a stopped sitting still owes (D43) --
+  // The sitting's meaning game is owed once its words are all done: the close check or the game itself is the item (or Learn/Match is showing).
+  const owedNow = () => !!item && (item.kind === 'then' || (item.kind === 'check' && item.closing)) && !!sitting && !!sitting.then && !sitting.thenDone;
+  /** The words the game will use: the sitting's last ones with any carried from an earlier stop (cards cap kept, newest first). */
+  const gameWords = () => Owed.mergeLate(readLateWords(gid, step), Owed.doneWords(sitting));
+  /** Writes the note for a stop (Stop for now, the page left): the game's words when the game is owed, else the words done so far, carried to the end of the next sitting. */
+  function keepOwed() {
+    if (!sitting || !item || item.kind === 'end') return;
+    if (owedNow()) { const w = gameWords(); if (w.length >= 2) writeOwedWords(gid, step, w); return; }
+    const done = Owed.doneWords(sitting);
+    if (sitting.then && !sitting.thenDone && done.length) writeOwedWords(gid, step, Owed.mergeLate(readLateWords(gid, step), done, 12), true);
+  }
+  const onLeave = () => { if (alive) keepOwed(); };
+  window.addEventListener('pagehide', onLeave);
+  const fetchJson = async (url) => { const res = await fetch(url); if (res.status === 404) throw new Error('none'); if (!res.ok) throw new Error('fail'); return res.json(); };
+  let flowToken = 0;
+  /** Cards (when the words have meanings to match), then the match; onDone(results) with the match's results, or onDone(null) when there is no game to play. */
+  function meaningFlow(words, onDone) {
     const pool = D.allWords().filter((e) => e.meaning && e.meaning.definition);
-    const items = item.words.map((w) => { const e = entryOf(w); const o = meaningOptions(e, [...ctx.words.map(entryOf), ...pool], day); return o ? { entry: e, ...o } : null; }).filter(Boolean);
-    if (items.length < 2) { advance(); next(); return; }
-    screen = thenGame(main, {
-      items, onDone: (res) => {
-        advance(); // marks the game done (last = then); triesOf reads `last`
-        writeTries({ results: res }, []);
-        refresh();
-        next();
-      },
+    const items = words.map((w) => { const e = entryOf(w); const o = meaningOptions(e, [...ctx.words.map(entryOf), ...pool], day); return o ? { entry: e, ...o } : null; }).filter(Boolean);
+    if (items.length < 2) { onDone(null); return; }
+    const token = (flowToken += 1);
+    const loading = Promise.race([Cards.loadCards(items.map((x) => x.entry.word), fetchJson), sleepMs(2500)]).catch(() => {});
+    loading.then(() => {
+      if (!alive || token !== flowToken) return;
+      const hidden = St.hiddenWords(S.readWords(), day);
+      const cards = items.map((x) => Cards.cardOf(x.entry.word, x.entry, { hidden, hasImage: wordTry(() => pictureState(x.entry) === 'ready' && !!x.entry.image) }));
+      clearScreen();
+      screen = learnScreen(main, {
+        cards, entries: items.map((x) => x.entry),
+        onDone: () => {
+          if (!alive || token !== flowToken) return;
+          clearScreen();
+          screen = thenGame(main, { items, cards, ms, onDone: (res) => { if (alive && token === flowToken) onDone(res); } });
+        },
+      });
+    });
+  }
+  function showThen() {
+    meaningFlow(item.words, (res) => {
+      advance(); // marks the game done (last = then); triesOf reads `last`
+      if (res) writeTries({ results: res }, []);
+      writeOwedWords(gid, step, []); // played (or nothing to play): never again for these words
+      refresh();
+      next();
+    });
+  }
+  /** The game a stopped sitting owed, shown before anything else when the stone opens again (Carry on, the next sitting, the next day). */
+  function playOwed(words, after) {
+    meaningFlow(words, (res) => {
+      if (res) {
+        const played = SD.afterItem(sitting, { item: { kind: 'then' } }, Date.now(), ctx); // only for its `last` and its sitting id: the live sitting is not marked
+        writeTries({ results: res }, [], played);
+      }
+      writeOwedWords(gid, step, []);
+      refresh();
+      after();
     });
   }
   function showEnd() {
@@ -1211,6 +1377,7 @@ export function sbsStone(main, { g, step } = {}) {
   function doBreak() {
     if (!alive || !sitting || pendingBreak || !item || item.kind === 'end') return;
     pendingBreak = true;
+    flowToken += 1;
     const snap = screen && screen.snapshot ? screen.snapshot() : {};
     const keep = item;
     clearScreen();
@@ -1240,9 +1407,10 @@ export function sbsStone(main, { g, step } = {}) {
   }
   function doStop() {
     if (!alive || !sitting) return;
+    flowToken += 1; // a meaning card or game still loading must not draw over the Stopped card
     clearScreen();
     stopSpeech();
-    if (item && item.kind !== 'end') { sitting = SD.afterItem(sitting, { item, stop: true }, Date.now(), ctx); writeMarks(); }
+    if (item && item.kind !== 'end') { keepOwed(); sitting = SD.afterItem(sitting, { item, stop: true }, Date.now(), ctx); writeMarks(); }
     screen = stoppedCard(main, {
       onCarry: () => { start(true); },
       onHome: home,
@@ -1261,9 +1429,14 @@ export function sbsStone(main, { g, step } = {}) {
     if (saved) { sitting = { ...sitting, heard: saved.heard || [] }; restoredPlace = saved; }
     const hhmm = (() => { const n = new Date(); return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); })();
     if (SD.afterTime(setup, hhmm)) { screen = finishedCard(main, { onHome: home }); return; }
-    next();
-    // a restore does not show the First/then card again
-    if (saved && item && item.kind === 'firstThen') { advance(); next(); }
+    const go = () => {
+      next();
+      // a restore does not show the First/then card again
+      if (saved && item && item.kind === 'firstThen') { advance(); next(); }
+    };
+    const owed = readOwedWords(gid, step);
+    if (owed.length >= 2) { item = null; playOwed(owed, go); return; } // SB10 (D43): the meaning game left from before comes first
+    go();
   }
   (async () => {
     await ensure;
@@ -1272,7 +1445,7 @@ export function sbsStone(main, { g, step } = {}) {
     if (!alive) return;
     start(false);
   })();
-  return () => { alive = false; chrome.release(); clearScreen(); stopSpeech(); document.body.classList.remove('is-sbs'); main.classList.remove('sbs-main'); };
+  return () => { keepOwed(); alive = false; window.removeEventListener('pagehide', onLeave); flowToken += 1; chrome.release(); clearScreen(); stopSpeech(); document.body.classList.remove('is-sbs'); main.classList.remove('sbs-main'); };
 }
 
 export { CHECKS_J };

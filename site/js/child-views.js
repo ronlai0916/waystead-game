@@ -21,6 +21,8 @@ import { accountOrigin } from './account/config.js';
 import * as K from './sbs-week-doc.js';
 import * as Su from './setup-doc.js';
 import * as SD from './session-doc.js';
+import * as Owed from './owed-doc.js';
+import { focusTap } from './tile-keys.js';
 import { safeDecode } from './chapters-doc.js'; // SB4-WP13: a bad address piece is '' (never throws)
 
 const hhmmNow = () => { const n = new Date(); return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); };
@@ -133,6 +135,8 @@ export const testWhen = (g, day) => { const n = W.daysBetween(day, g.test); retu
 /** SB8 D34: the quiet goodbye's choice and its line (5 words: fits Step by step), and the device's note of it: `sb.bye:<player>` holds the day, never synced. */
 export const BYE_CHOICE = 'Come back tomorrow';
 export const BYE_LINE = 'Well done! See you tomorrow.';
+/** SB10 (D42): when a next job is waiting, the main choice is to start it now (it opens the next job in the fixed order; it can be pressed again after that job). */
+export const NEXT_CHOICE = "Start tomorrow's job";
 export const byeKey = (player) => 'sb.bye:' + (player || '');
 export function byeSeen(storage, player, day) { try { return !!day && storage.getItem(byeKey(player)) === day; } catch (e) { return false; } }
 export function byeSet(storage, player, day) { try { storage.setItem(byeKey(player), day); return true; } catch (e) { return false; } }
@@ -145,7 +149,7 @@ const deviceStorage = () => { try { return localStorage; } catch (e) { return nu
  *   D34: when the main button would be "Play Wordbright" it also has ask (the question), choices (two button labels) and bye (the goodbye line).
  * `jobs` = todayJobs; `year` = the child's school year (Game day's game count); `score` = { right, of } on the day the test was done.
  */
-export function todayText({ g, st, day, year = 0, jobs = [], testStarted = false, score = null, finishedLine = '', sbs = false }) {
+export function todayText({ g, st, day, year = 0, jobs = [], testStarted = false, score = null, finishedLine = '', sbs = false, next = '' }) {
   if (!g) return { line: '', sub: 'No week yet. Your grown-up sets your weeks. You can still practise.', big: 'Pick words', bigSub: 'Choose words to practise', to: 'practice', jobs: 0 };
   const kind = St.weekKind(g);
   const gamesN = G.dayGames(year, kind).length;
@@ -188,6 +192,8 @@ export function todayText({ g, st, day, year = 0, jobs = [], testStarted = false
       const missed = score.of - score.right;
       return out({ line: '', sub: 'Test done: ' + score.right + ' of ' + score.of + '. Well done!', ...(missed ? { big: 'Practise the ' + plural(missed, 'test word'), bigSub: 'Words you missed today', to: 'tricky' } : { ...WB, bigSub: 'You did them all' }) });
     }
+    // SB10 (D42): a job is waiting in the week: the choices are Start tomorrow's job (the main one) and Come back tomorrow; Play Wordbright is a small link in the foot
+    if (next && !finishedLine) return out({ line: '', sub: 'Today’s job is done. See you tomorrow!', ...WB, big: NEXT_CHOICE, choices: [BYE_CHOICE, NEXT_CHOICE], to: 'next', next, bigSub: 'The next job is ready' });
     return out({ line: '', sub: finishedLine || 'Today’s job is done. See you tomorrow!', ...WB, bigSub: 'A word game to enjoy' });
   }
   if (st.status === 'rest') return out({ line: '', sub: 'No job today. Have a rest.', big: 'Pick words', bigSub: 'Choose words to practise', to: 'practice' });
@@ -249,7 +255,8 @@ function byCached(setup) {
     return C.setupWithBy(setup, key && !n ? localStorage.getItem(key) : '');
   } catch (e) { return setup || {}; }
 }
-const todayFoot = () => '<nav class="wrap page today__foot" aria-label="More from Waystead" data-todayfoot>' + FOOT_LINKS.map((l) => '<a href="' + esc(l.href) + '">' + esc(l.text) + '</a>').join('') + '</nav>';
+/** The four quiet links; with `wordbright` (D42: a next job is on offer) "Play Wordbright" is a fifth, small one, first. */
+const todayFoot = (wordbright = false) => '<nav class="wrap page today__foot" aria-label="More from Waystead" data-todayfoot>' + (wordbright ? '<a href="../wordbright/" data-wordbright>Play Wordbright</a>' : '') + FOOT_LINKS.map((l) => '<a href="' + esc(l.href) + '">' + esc(l.text) + '</a>').join('') + '</nav>';
 
 /* ------------------------------------------------------------------ home --- */
 export function childHome(main) {
@@ -268,12 +275,13 @@ export function childHome(main) {
   const done = g && st ? st.steps.find((x) => x.id === 'test') : null;
   const results = g && done && done.state === 'done' && St.doneDay(d, g, 'test') === day ? W.testResults(d, g) : [];
   const score = results.length ? { right: results.filter((x) => x.result.right).length, of: results.length } : null;
-  const t = todayText({ g, st, day, year, jobs, testStarted, sbs: sbsWay, score: st && st.status === 'done' ? score : null,
+  const nextJob = g && st && st.status === 'done' && !score ? (sbsWay ? K.earlyNext(d, g, day) : St.earlyJob(d, g, day)) : ''; // SB10 (D42)
+  const t = todayText({ g, st, day, year, jobs, testStarted, sbs: sbsWay, score: st && st.status === 'done' ? score : null, next: nextJob,
     finishedLine: sbsWay && SD.afterTime(setupNow, hhmmNow()) ? 'Spelling is finished for today.' : '' });
   const locked = St.dueGroups(d, day).length > 0; // a test is due: Practice, Words to practise again and Games stay shut until it is done
   const tricky = S.trickyWords().length;
   const setBy = g ? C.setByLine(g.id, byCached(S.readSetup())) : '';
-  const href = { job: g && r.step ? stepHref(d, g, r.step.id, day) : '#/chapters', wordbright: '../wordbright/', practice: '#/chapters', tricky: '#/tricky' }[t.to];
+  const href = { job: g && r.step ? stepHref(d, g, r.step.id, day) : '#/chapters', next: g && t.next ? stepHref(d, g, t.next, day) : '#/', wordbright: '../wordbright/', practice: '#/chapters', tricky: '#/tricky' }[t.to];
   const attr = t.to === 'job' ? ' data-job' : t.to === 'wordbright' ? ' data-wordbright' : '';
   const name = firstName(playerName());
   const weekLine = pick.canSwitch
@@ -284,6 +292,9 @@ export function childHome(main) {
   const due = pick.due[0];
   if (due) things.push({ id: 'test', text: 'Your test for ' + due.name + ' is ready', sub: 'Do it when you like', href: groupHref(due.id) + '/test', attr: ' data-taketest' });
   else if (pick.next) things.push({ id: 'week', text: pick.next.name + ' has a job waiting', sub: 'Go to that week', week: pick.next.id, attr: ' data-nextweek' });
+  // SB10 (D43): a sitting that stopped before its meaning game: the game is still owed, so Today says so and goes straight back to it (the stone may be done by now)
+  const owedStep = g && sbsWay && !SD.afterTime(setupNow, hhmmNow()) ? ['hello', 'fix', 'practice'].find((step) => Owed.readOwed(deviceStorage(), S.currentPlayer() || '', g.id, step).length >= 2 && K.canOpen(d, g, step, day, setupNow)) : '';
+  if (owedStep) things.push({ id: 'owed', text: 'Finish your meaning game', sub: 'Learn the meanings, then match', href: groupHref(g.id) + '/study/' + owedStep, attr: ' data-owed' });
   const exam = St.dueGroups(d, day).length === 0 ? C.examLine(S.readSetup(), S.readDoc(), day, year, S.helpNow(year).pf) : null;
   if (exam) things.push({ id: 'exam', text: exam.line, sub: 'Start it when you are', href: exam.href, attr: ' data-examrow' });
   const thing = (x) => (x.week
@@ -294,16 +305,20 @@ export function childHome(main) {
   const back = r.hideWords ? '' : (r.comeBack || []).map((x) => '<a class="linkbtn" href="' + comeBackHref(g, x.word, x.flow) + '" data-comeback>Come back to this: ' + esc(x.word) + '</a>').join('');
   const stones = g && st ? '<a class="seeweek" href="' + groupHref(g.id) + '/path" data-pathcard aria-label="See my week">' + stonesHtml(st.steps, day) + '</a>' : '';
   const player = S.currentPlayer() || '';
-  const sayChoices = [t.line, t.sub, t.ask, t.choices ? t.choices[0] + ', or ' + t.choices[1].replace(/^Play/, 'play') + '.' : ''].filter(Boolean).join(' ');
+  const sayChoices = [t.line, t.sub, t.ask, t.choices ? t.choices[0] + ', or ' + t.choices[1].replace(/^(Play|Start)/, (m) => m.toLowerCase()) + '.' : ''].filter(Boolean).join(' ');
   let say = t.ask ? sayChoices : [t.line, t.sub, t.big + '.', t.bigSub].filter(Boolean).join(' ');
   // D34: the question and its two choices (the goodbye replaces them for the rest of the day); Play Wordbright is the main one, as before
+  // SB10 (D42): with a next job waiting, the second choice starts it (the main button, first on a phone's thumb); Play Wordbright moves to a small foot link
+  const startNext = !!t.next;
   const choicesHtml = () => '<p class="today__ask" id="today-ask" data-ask>' + esc(t.ask) + '</p><div class="today__choices" role="group" aria-labelledby="today-ask" data-choices>'
     + '<button type="button" class="btn btn--ghost btn--hero today__choice" data-bye-choice>' + esc(t.choices[0]) + '</button>'
-    + '<a class="btn btn--primary btn--hero today__choice" href="' + esc(href) + '" data-wordbright>' + SVG.play + '<span>' + esc(t.choices[1]) + '</span></a></div>';
+    + (startNext ? '<a class="btn btn--primary btn--hero today__choice" href="' + esc(href) + '" data-startnext>' + SVG.play + '<span>' + esc(t.choices[1]) + '</span></a>'
+      : '<a class="btn btn--primary btn--hero today__choice" href="' + esc(href) + '" data-wordbright>' + SVG.play + '<span>' + esc(t.choices[1]) + '</span></a>') + '</div>';
   const byeHtml = () => '<div class="today__bye" role="status" tabindex="-1" data-bye><p class="today__byeline">' + esc(t.bye) + '</p>'
-    + '<a class="btn btn--ghost today__byelink" href="' + esc(href) + '" data-wordbright>' + esc(t.choices[1]) + '</a></div>';
+    + (startNext ? '<a class="btn btn--primary today__byelink" href="' + esc(href) + '" data-startnext>' + esc(t.choices[1]) + '</a>'
+      : '<a class="btn btn--ghost today__byelink" href="' + esc(href) + '" data-wordbright>' + esc(t.choices[1]) + '</a>') + '</div>';
   const byeNow = !!t.ask && byeSeen(deviceStorage(), player, day);
-  if (byeNow) say = t.bye;
+  if (byeNow) say = startNext ? t.bye + ' ' + t.choices[1] + '.' : t.bye;
   const mainHtml = t.ask ? '<div class="today__ask-wrap" data-askwrap>' + (byeNow ? byeHtml() : choicesHtml()) + '</div>'
     : '<a class="btn btn--primary btn--hero today__big" href="' + esc(href) + '"' + attr + '>' + SVG.play + '<span class="today__bigtext"><b>' + esc(t.big) + '</b><small>' + esc(t.bigSub) + '</small></span></a>';
   const practiceTile = tileHtml({ href: '#/chapters', icon: SVG.practice, title: 'Practice', sub: g ? 'Year chapters and lists, any time' : 'Year chapters, one at a time', lock: locked && !!g, ...(locked && g ? { sub: 'Opens after your test' } : {}) });
@@ -318,12 +333,12 @@ export function childHome(main) {
     + '<button type="button" class="btn btn--ghost hearit hearit--icon" data-hear title="Read it to me" aria-label="Read it to me: ' + esc(t.sub) + '">' + SVG.say + '<span class="hearit__t">Read it to me</span></button></div>'
     + thingsHtml + (back ? '<div class="comeback">' + back + '</div>' : '') + '</div>'
     + '<div class="today__r">' + mainHtml
-    + practiceTile + trickyTile + '</div></section>' + todayFoot();
+    + practiceTile + trickyTile + '</div></section>' + todayFoot(startNext);
   main.querySelector('[data-hear]').addEventListener('click', () => sayLine(say));
   const byeBtn = main.querySelector('[data-bye-choice]');
   if (byeBtn) byeBtn.addEventListener('click', () => { // D34: "Come back tomorrow" -> the quiet goodbye, remembered for this player and this day only
     byeSet(deviceStorage(), player, day);
-    say = t.bye;
+    say = startNext ? t.bye + ' ' + t.choices[1] + '.' : t.bye;
     const wrap = main.querySelector('[data-askwrap]');
     if (!wrap) return;
     wrap.innerHTML = byeHtml();
@@ -553,6 +568,9 @@ export function closeMenu(returnFocus = true) {
   root.remove();
   stop();
   if (returnFocus && opener && opener.isConnected) opener.focus();
+  // SB10 (D41): on a Step by step screen the key press after a sheet closes must still reach the tiles, so focus goes to a real button of the screen (a tile, Next).
+  // Elsewhere, and with no such button, the usual return to the opener stays (C1).
+  try { if (document.body.classList.contains('is-sbs')) focusTap(document.querySelector('[data-sbs]'), { force: true }); } catch (e) { /* no page: nothing to focus */ }
   return true;
 }
 

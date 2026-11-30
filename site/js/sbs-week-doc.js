@@ -46,6 +46,16 @@ export function weekState(d, g, today) {
   return { ...s, status, job, steps, share: 0, early };
 }
 
+/**
+ * SB10 (D42): the job "Start tomorrow's job" opens on Today, or ''. It is the first job not yet done (the fixed order is kept), offered only when
+ * today's own share is done (the usual state is 'done'): weekState's early (before the test date) or catch-up (from it) job. Never the test, never Mend.
+ */
+export function earlyNext(d, g, today) {
+  if (St.studyState(d, g, today).status !== 'done') return '';
+  const w = weekState(d, g, today);
+  return w.status === 'job' && St.BEFORE_TEST.includes(w.job) ? w.job : '';
+}
+
 /** A stone's page may open (D9): the test is not due, and the stone is done (a revisit) or is the job now. The test and Mend keep their own rules. */
 export function canOpen(d, g, step, today, setup) {
   const due = W.jobFor(d, g, today) === 'test';

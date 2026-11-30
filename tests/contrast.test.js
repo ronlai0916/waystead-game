@@ -85,6 +85,10 @@ const TEXT = [
   // The Waystead Learning panel (its heading, text and Teal button)
   ['--learning', '--learning-soft'], ['--text', '--learning-soft'], ['#FFFFFF', '--learning-btn'],
 ];
+// SB10 (D44): the six colours of a meaning card: the chip's text on its colour, the card's text on its pale panel, the word's first part on the panel
+const CARD_COLOURS = ['sky', 'leaf', 'sun', 'berry', 'sea', 'plum'];
+const CARD_TEXT = CARD_COLOURS.flatMap((c) => [[`--card-${c}-fg`, `--card-${c}`], ['--text', `--card-${c}-soft`], ['--muted', `--card-${c}-soft`], [`--card-${c}`, `--card-${c}-soft`]]);
+const CARD_UI = CARD_COLOURS.flatMap((c) => [[`--card-${c}`, '--bg'], [`--card-${c}`, '--surface']]);
 // Icons and outlines: 3:1 (WCAG 1.4.11). --sb is the spelling-part rail;
 // --petal-edge colours the lives dots.
 const UI = [['--sb', '--surface-2'], ['--stone-edge', '--surface'], ['--sb', '--accent-soft'], ['--stone-edge', '--stone-wait-bg'], ['--stone-edge', '--panel'], ['--stone-edge', '--surface'], ['--sb', '--panel'], ['--focus', '--bg'], ['--accent', '--surface'], ['--sb', '--surface'], ['--sb', '--bg'], ['--petal-edge', '--bg'], ['--ring-still', '--surface'],
@@ -104,8 +108,8 @@ for (const [style, t] of Object.entries(STYLES)) {
         if (r < min) low.push(`${fg} on ${bg}: ${r.toFixed(2)}:1 (needs ${min})`);
       }
     };
-    check([...TEXT, WARM[style]], 4.5);
-    check(UI, 3);
+    check([...TEXT, ...CARD_TEXT, WARM[style]], 4.5);
+    check([...UI, ...CARD_UI], 3);
     assert.deepEqual(low, []);
   });
 }

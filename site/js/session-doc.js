@@ -222,8 +222,10 @@ export function nextItem(s, ctx, now) {
     if (c) return finish(s, { kind: 'check', word: c.word, code: c.code, j: 'k', reason: 'close', closing: true });
   }
   if (s.then && !s.thenDone) {
-    const words = [...new Set(s.done.map((x) => x.word))].slice(-RULES.session.thenGame.cards);
-    if (words.length >= 2) return finish(s, { kind: 'then', game: RULES.session.thenGame.game, cards: words.length, words });
+    // D43: words an earlier stop carried (ctx.carried, oldest first) join this sitting's own; the newest keep their place when the cards cap is reached
+    const own = [...new Set(s.done.map((x) => x.word))];
+    const words = [...new Set([...((ctx && ctx.carried) || []).map(lc), ...own])].slice(-RULES.session.thenGame.cards);
+    if (own.length >= 1 && words.length >= 2) return finish(s, { kind: 'then', game: RULES.session.thenGame.game, cards: words.length, words });
   }
   return endItem(true);
 }
@@ -363,7 +365,7 @@ const J = { hello: 'h', fix: 'f', mend: 'm' };
  * The fields of the try (or tries) the last item made, for W.addTry (id, group, day, now, kind and the box indices `sl` are the runner's):
  * [{ word, r, cs?, j, ss, source?, rw?, tries, peeks, clean }] (exactly addTry's field names; `cs` only on Parts and chunk steps, with r 1). THE CONTRACT: every Step-by-step try carries `source: 'g'` (a known value, no dots, no
  * Practice/Fix it in run) EXCEPT Mend's ladder tries (flow `f`, TR-31): without it a Meet try would count as the Normal practice round and could open the test.
- * The end-of-sitting meaning game (`then`) gives one try per card from `outcome.results` ([{ word, tries, clean }]): `source: 'm'`, `j: 'q'`, no `r`.
+ * The end-of-sitting meaning game (`then`) gives one try per card from `outcome.results` ([{ word, tries, peeks?, clean }]; SB10: a Peek at the card counts and is never clean): `source: 'm'`, `j: 'q'`, no `r`.
  * Meet, break, First/Then and the end make no try.
  */
 export function triesOf(s, outcome = {}) {
@@ -372,7 +374,7 @@ export function triesOf(s, outcome = {}) {
   const per = outcome.perWord || [];
   if (l.kind === 'row') return l.words.map((w, i) => ({ word: w.word, r: w.code, j: 'w', rw: l.size, ss: s.ss, source: 'g', tries: (per[i] || {}).tries || 0, peeks: (per[i] || {}).peeks || 0, clean: w.clean }));
   if (l.kind === 'check') return [{ word: l.word, r: l.code, j: 'k', ss: s.ss, source: 'g', tries: outcome.tries || 0, peeks: outcome.peeks || 0, clean: l.clean }];
-  if (l.kind === 'then') return (outcome.results || []).map((r) => ({ word: r.word, j: 'q', ss: s.ss, source: 'm', tries: r.tries || 0, peeks: 0, clean: !!r.clean })); // the meaning game: s 'm' (stars, played), no rung, no `r`
+  if (l.kind === 'then') return (outcome.results || []).map((r) => ({ word: r.word, j: 'q', ss: s.ss, source: 'm', tries: r.tries || 0, peeks: r.peeks || 0, clean: !!r.clean && !r.peeks })); // the meaning game: s 'm' (stars, played), no rung, no `r`
   if (l.kind !== 'rung') return [];
   const mend = s.stone === 'mend';
   return [{ word: l.word, ...toStored(l.code), j: J[s.stone] || 'f', ss: s.ss, ...(mend ? {} : { source: 'g' }), tries: outcome.tries || 0, peeks: outcome.peeks || 0, clean: l.clean }]; // SB9 (D38): Parts and a chunk step are stored as r 1 plus cs

@@ -124,10 +124,23 @@ export function catchUpLine(g, today) {
   return (today === g.test ? 'Today is your test day.' : 'Your test day was ' + W.dayLabel(g.test) + '.') + ' Finish your jobs, then take the test here.';
 }
 
-/** A job's page may open: today's job, or one already done, again, while the words are on show before the test. */
-export function canOpen(d, g, step, today) {
+/**
+ * SB10 (D42): once today's share of jobs is done (status 'done') and the test date has not come, the NEXT job in the fixed order may be opened now:
+ * "Start tomorrow's job". It is only ever the first job not yet done, so no job is passed over; no date is moved, so a job that waits still waits
+ * ("waiting", never "late") and the catch-up after the test date still runs on its own cap (it has none of this). A job finished early is simply done
+ * on today's date; tomorrow's share is worked out from what is left, as always. Returns the job id, or '' when there is nothing to start early
+ * (a rest day, a job on offer, the test date reached, every job done).
+ */
+export function earlyJob(d, g, today) {
+  if (today >= g.test) return '';
+  if (studyState(d, g, today).status !== 'done') return '';
+  return BEFORE_TEST.find((id) => !doneDay(d, g, id)) || '';
+}
+
+/** A job's page may open: today's job, the early next job (earlyJob; only when `early` is true, as the job pages ask), or one already done, again, while the words are on show before the test. */
+export function canOpen(d, g, step, today, early = false) {
   const s = studyState(d, g, today);
-  return s.job === step || (W.jobFor(d, g, today) === 'practise' && !!doneDay(d, g, step));
+  return s.job === step || (early && !!step && earlyJob(d, g, today) === step) || (W.jobFor(d, g, today) === 'practise' && !!doneDay(d, g, step));
 }
 
 /** Mend and keep: 'fixups' first; then 'quick', all the words; 'done'. */

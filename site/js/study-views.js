@@ -480,7 +480,8 @@ export function studyStep(main, { gid, step, n }) {
       return SBS_STONES.includes(step) ? sbsStone(main, { g, step, n }) : SBS_PAGES[step](main, g);
     }
   }
-  if (!PAGES[step] || !St.canOpen(d, g, step, today())) { location.replace(groupHref(id)); return undefined; }
+  // SB10 (D42): `true` lets "Start tomorrow's job" open the next job early
+  if (!PAGES[step] || !St.canOpen(d, g, step, today(), true)) { location.replace(groupHref(id)); return undefined; }
   if (step === 'mend' && St.mendPart(d, g, today()) === 'fixups') { location.replace(groupHref(id)); return undefined; }
   return PAGES[step](main, g, n);
 }

@@ -3,15 +3,17 @@
 export default function (H) {
   const { scene, click, ev, ok, has, until, sleep, send, shot, style, seedChild, open, weekDoc, MON, plus, W, CHILD } = H;
   const SIZES = [[320, 568, true], [375, 667, true], [390, 844, true], [820, 1180, false]]; // phone widths and an iPad portrait
-  const doneDoc = () => { let d = weekDoc(['build', 'earth', 'fruit', 'heart'], plus(7)); const g = W.groupById(d, 'g1'); // hello, fix, then the day's own job: done for today at plus(2)
-    for (const [id, day] of [['hello', MON], ['fix', plus(1)], ['games', plus(2)]]) d = W.markStep(d, g, id, day, Date.parse(day + 'T09:00:00')); return d; };
+  // SB10 (D42): while a job is still waiting in the week, a done day offers "Start tomorrow's job" instead of Play Wordbright (smoke-sb10/today.mjs). This scene is the SB8 screen:
+  // every job of the week done (the last on plus(2)), the test still to come, so Today is "ready" and nothing is left to start.
+  const doneDoc = () => { let d = weekDoc(['build', 'earth', 'fruit', 'heart'], plus(7)); const g = W.groupById(d, 'g1');
+    for (const [id, day] of [['hello', MON], ['fix', plus(1)], ['games', plus(2)], ['story', plus(2)], ['practice', plus(2)]]) d = W.markStep(d, g, id, day, Date.parse(day + 'T09:00:00')); return d; };
   const box = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; const r = e.getBoundingClientRect(); return { t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right), ih: innerHeight, iw: innerWidth }; })()`);
   const view = async (w, h, mobile) => { await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile }); await sleep(150); await ev('window.scrollTo(0, 0)'); };
 
   scene('SB8 D34: a done day asks the question; both choices are in view above the bar; Come back tomorrow says goodbye', async () => {
     await seedChild(doneDoc(), plus(2));
     await open(plus(2), '#/');
-    await until('document.querySelector("[data-room=done]") && document.querySelector("[data-choices]")', 'Today done with the two choices');
+    await until('document.querySelector("[data-room=ready]") && document.querySelector("[data-choices]")', 'Today done with the two choices');
     ok(/What would you like to do\?/.test(await ev('document.querySelector("[data-ask]").textContent')), 'the question');
     ok(await ev('[...document.querySelectorAll("[data-choices] > *")].map((e) => e.textContent.trim()).join("|")') === 'Come back tomorrow|Play Wordbright', 'two choices, in that order');
     ok(await ev('document.querySelector("[data-choices] a").getAttribute("href")') === '../wordbright/', 'Play Wordbright goes to ../wordbright/');
@@ -54,11 +56,11 @@ export default function (H) {
     ok(/Well done! See you tomorrow\./.test(await ev('globalThis.__lines.join(" | ")')), 'Read it to me reads the goodbye: ' + await ev('globalThis.__lines.join(" | ")'));
     // a reload the same day keeps the goodbye; another day (an older note) shows the choices again
     await open(plus(2), '#/');
-    await until('document.querySelector("[data-room=done]")', 'Today again');
+    await until('document.querySelector("[data-room=ready]")', 'Today again');
     ok(await has('[data-bye]') && !await has('[data-choices]'), 'the same day, after a reload: still the goodbye');
     await ev('localStorage.setItem("sb.bye:' + CHILD + '", ' + JSON.stringify(plus(1)) + ')');
     await open(plus(2), '#/');
-    await until('document.querySelector("[data-room=done]")', 'Today with an older note');
+    await until('document.querySelector("[data-room=ready]")', 'Today with an older note');
     ok(await has('[data-choices]') && !await has('[data-bye]'), 'a note from another day: the choices are back');
   });
 }

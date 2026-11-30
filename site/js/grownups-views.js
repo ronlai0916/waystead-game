@@ -460,7 +460,8 @@ export function sbsWordsHtml(m, nick) {
     + '<p class="small muted">' + esc(Object.values(SR.STATUS_TEXT).join(', ')) + '. Facts from ' + esc(possessive(nick)) + ' practice, never marks.</p>'
     + stuckHtml(m.stuck, nick)
     + '<ul class="gu-sbslist">' + m.words.map((w) => '<li class="gu-sw" data-word="' + esc(w.word) + '" data-status="' + w.status + '"><div class="gu-sw__top">' + sbsPill(w) + '</div><p>' + lineHtml(w.line) + '</p></li>').join('') + '</ul>'
-    + '<p class="gu-rows" data-rowsline><b>Words in a row.</b> ' + esc(m.rows) + '</p></section>';
+    + '<p class="gu-rows" data-rowsline><b>Words in a row.</b> ' + esc(m.rows) + '</p>'
+    + (m.meanings ? '<p class="gu-rows" data-meaningsline>' + esc(m.meanings) + '</p>' : '') + '</section>';
 }
 /** Sittings, the test and the sentences of a Step-by-step week. */
 export function sbsMoreHtml(m, nick, g, offer) {

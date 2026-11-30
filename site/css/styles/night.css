@@ -126,6 +126,25 @@
   --glow: var(--sb);
   --soft-bg: #3A2C10;
   --soft-fg: #FFE08A;
+  /* SB10 (D44): the six colours of a meaning card: the strong colour (a heading chip, the border, the first part of the word), the text on it, a pale panel. */
+  --card-sky: #7CC4F2;
+  --card-sky-fg: #11133A;
+  --card-sky-soft: #1A2F4A;
+  --card-leaf: #8ED9A0;
+  --card-leaf-fg: #11133A;
+  --card-leaf-soft: #173A2A;
+  --card-sun: #FFD45C;
+  --card-sun-fg: #11133A;
+  --card-sun-soft: #3A2C10;
+  --card-berry: #FF9ACB;
+  --card-berry-fg: #11133A;
+  --card-berry-soft: #3E1B33;
+  --card-sea: #A5B4FF;
+  --card-sea-fg: #11133A;
+  --card-sea-soft: #1F2459;
+  --card-plum: #C9A6F2;
+  --card-plum-fg: #11133A;
+  --card-plum-soft: #2A2050;
   color-scheme: dark;
 }
 
