@@ -24,7 +24,8 @@ import { mountPeek } from './peek.js';
 import { mountTileKeys, pressCheck, tileForLetter, focusTap, keepFocus } from './tile-keys.js';
 import { mountKeysDebug } from './keys-debug.js';
 import { speak, sayLine, spellOut, stop as stopSpeech } from './speech.js';
-import { esc, picture, pictureState, boldWord } from './ui.js';
+import { esc, picture, pictureState, boldWord, wordPicFailed } from './ui.js';
+import * as WPV from './wordpics-views.js'; // SB11: the account's pictures and card text, made on demand (off while WORDPICS_API is false)
 import { entryFor, findEntry, meaningsFor } from './word-info.js';
 import { childYear } from './who.js';
 import { useSbsChrome, markSaved } from './child-views.js';
@@ -259,7 +260,12 @@ export function stripHtml({ total = 0, done = 0, now = true, label = '', steps =
 }
 /** The picture of a word (its own approved or made picture), or '' when it has none (a screen that spells the word never shows a letter tile: it would give a letter away). */
 export function picHtml(entry, { tile = false } = {}) {
-  if (pictureState(entry) === 'ready') return '<span class="s6-pic">' + picture(entry) + '</span>';
+  const st = pictureState(entry);
+  if (st === 'ready') return '<span class="s6-pic">' + picture(entry) + '</span>';
+  if (st === 'wait') { // SB11: the box is kept for a picture the account is making; with none it becomes what this screen showed before (the letter tile, or nothing)
+    const fb = tile ? '<span class="s6-pic s6-pic--tile" role="img" aria-label="Letter tile ' + esc(entry.word[0]) + '">' + esc(entry.word[0]) + '</span>' : '';
+    return '<span class="s6-pic" data-fbo="' + esc(fb) + '">' + picture(entry) + '</span>';
+  }
   if (tile) return '<span class="s6-pic s6-pic--tile" role="img" aria-label="Letter tile ' + esc(entry.word[0]) + '">' + esc(entry.word[0]) + '</span>';
   return '';
 }
@@ -887,7 +893,10 @@ export function rowScreen(main, o) {
 // ---- Learn the meaning, then the short game at the end of a sitting (M6, SB10 D44) -----------------------------------
 /** The meaning card of a word (D44): its coloured parts, a picture, what it means, a sentence and a tip. `card` is cards-doc cardOf; `entry` gives the word's parts. */
 export function cardHtml(card, entry, { hear = true } = {}) {
-  const pic = card.picKind === 'none' ? '' : '<div class="s6-card2__pic s6-stage" data-cardpic><img src="' + esc(card.picKind === 'svg' ? card.pic : card.jpg) + '" alt="' + esc(card.alt) + '" width="200" height="150" decoding="async" data-cardimg></div>';
+  // SB11: 'acct' is the account's picture (made on demand; credentials go with it), 'wait' keeps the box empty and quiet until wordpics-views.js fills it
+  const pic = card.picKind === 'none' ? ''
+    : card.picKind === 'wait' ? '<div class="s6-card2__pic s6-stage" data-cardpic data-wp="' + esc(card.word) + '" data-alt="' + esc(card.alt) + '" aria-hidden="true"></div>'
+      : '<div class="s6-card2__pic s6-stage" data-cardpic><img src="' + esc(card.picKind === 'svg' ? card.pic : card.picKind === 'acct' ? card.acctPic : card.jpg) + '"' + (card.picKind === 'acct' ? ' crossorigin="use-credentials" data-wpcard' : '') + ' alt="' + esc(card.alt) + '" width="200" height="' + (card.picKind === 'acct' ? '200' : '150') + '" decoding="async" data-cardimg></div>';
   const sec = (cls, head, body, attr) => '<div class="s6-card2__sec s6-card2__sec--' + cls + '"' + attr + '><h2 class="s6-card2__h">' + esc(head) + '</h2><p>' + body + '</p></div>';
   return '<article class="s6-card2 cc-' + card.colour + '" data-card="' + esc(card.word) + '" data-colour="' + card.colour + '" aria-label="' + esc('Card for ' + card.word) + '">'
     + '<div class="s6-card2__top"><span class="s6-word s6-card2__word" aria-label="' + esc(card.word) + '">' + wordSpans({ ...entry, word: card.word }) + '</span>' + (hear ? hearBtn(STEP_TEXT.hearCard, 'data-hearcard data-fold="hear"') : '') + '</div>'
@@ -902,6 +911,7 @@ function guardCardPictures(root, cards) {
   root.querySelectorAll('[data-cardimg]').forEach((img) => {
     img.addEventListener('error', () => {
       const card = cards.find((c) => root.contains(img) && img.closest('[data-card]') && img.closest('[data-card]').dataset.card === c.word);
+      if (img.hasAttribute('data-wpcard')) { wordPicFailed(img.closest('[data-card]') ? img.closest('[data-card]').dataset.card : ''); img.removeAttribute('data-wpcard'); img.removeAttribute('crossorigin'); }
       if (card && card.jpg && img.getAttribute('src') !== card.jpg) { img.setAttribute('src', card.jpg); return; }
       const box = img.closest('[data-cardpic]');
       if (box) box.remove();
@@ -1320,24 +1330,32 @@ export function sbsStone(main, { g, step } = {}) {
   /** Cards (when the words have meanings to match), then the match; onDone(results) with the match's results, or onDone(null) when there is no game to play. */
   function meaningFlow(words, onDone) {
     const pool = D.allWords().filter((e) => e.meaning && e.meaning.definition);
-    const items = words.map((w) => { const e = entryOf(w); const o = meaningOptions(e, [...ctx.words.map(entryOf), ...pool], day); return o ? { entry: e, ...o } : null; }).filter(Boolean);
-    if (items.length < 2) { onDone(null); return; }
-    const token = (flowToken += 1);
-    const loading = Promise.race([Cards.loadCards(items.map((x) => x.entry.word), fetchJson), sleepMs(2500)]).catch(() => {});
-    loading.then(() => {
-      if (!alive || token !== flowToken) return;
-      const hidden = St.hiddenWords(S.readWords(), day);
-      const cards = items.map((x) => Cards.cardOf(x.entry.word, x.entry, { hidden, hasImage: wordTry(() => pictureState(x.entry) === 'ready' && !!x.entry.image) }));
-      clearScreen();
-      screen = learnScreen(main, {
-        cards, entries: items.map((x) => x.entry),
-        onDone: () => {
-          if (!alive || token !== flowToken) return;
-          clearScreen();
-          screen = thenGame(main, { items, cards, ms, onDone: (res) => { if (alive && token === flowToken) onDone(res); } });
-        },
+    // SB11: a word with no meaning of ours (typed) gets the account's card text as its meaning, when the account has made one (wordpics-views.js)
+    const withCard = WPV.withAccountMeaning;
+    const run = () => {
+      const items = words.map((w) => { const e = withCard(entryOf(w)); const o = meaningOptions(e, [...ctx.words.map(entryOf), ...pool], day); return o ? { entry: e, ...o } : null; }).filter(Boolean);
+      if (items.length < 2) { onDone(null); return; }
+      const token = (flowToken += 1);
+      const loading = Promise.race([Cards.loadCards(items.map((x) => x.entry.word), fetchJson), sleepMs(2500)]).catch(() => {});
+      loading.then(() => {
+        if (!alive || token !== flowToken) return;
+        const hidden = St.hiddenWords(S.readWords(), day);
+        const cards = items.map((x) => Cards.cardOf(x.entry.word, x.entry, { hidden, hasImage: wordTry(() => pictureState(x.entry) === 'ready' && !!x.entry.image), ...WPV.cardExtras(x.entry.word) }));
+        clearScreen();
+        screen = learnScreen(main, {
+          cards, entries: items.map((x) => x.entry),
+          onDone: () => {
+            if (!alive || token !== flowToken) return;
+            clearScreen();
+            screen = thenGame(main, { items, cards, ms, onDone: (res) => { if (alive && token === flowToken) onDone(res); } });
+          },
+        });
       });
-    });
+    };
+    // Off (the shipping state): exactly as before, with nothing to wait for. On: the words are looked up first (never longer than 2.5 s).
+    if (!WPV.wordPicsLive()) { run(); return; }
+    const mine = flowToken;
+    WPV.prepare(words).then(() => { if (alive && mine === flowToken) run(); });
   }
   function showThen() {
     meaningFlow(item.words, (res) => {

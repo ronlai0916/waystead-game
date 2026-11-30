@@ -20,16 +20,27 @@ const WAYMARK = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 34 L
 // The word's picture. When the illustration hasn't been made yet, a tile
 // stands in: in play it shows the part of speech (a fair hint), otherwise the
 // first letter.
-export function picture(w, { blur = null, alt = true } = {}) {
+export function picture(w, { blur = null, alt = true, fbOuter = null } = {}) {
   const cls = 'pic' + (blur != null ? ' pic--blur' : '');
   const label = alt ? 'Picture for ' + w.word : '';
   let inner;
   const own = ownPictureUrl(w);
+  const wp = !hasImage(w) && !own ? wordPicOf(w) : null; // SB11: the account's picture, after the jpg and a grown-up's approved one
   if (hasImage(w)) {
     inner = '<img src="assets/images/' + esc(w.image) + '" alt="' + esc(label) + '" loading="lazy" decoding="async">';
   } else if (own) {
     // SB6 TR-53: a grown-up's approved picture of an own word. If it cannot load, the tile below takes its place (the error listener at the foot of this file).
     inner = '<img src="' + esc(own) + '" alt="' + esc(label) + '" loading="lazy" decoding="async" data-ownpic="' + esc(w.word) + '" data-letter="' + esc(w.word[0].toUpperCase()) + '" data-pos="' + esc((w.meaning && w.meaning.partOfSpeech) || '') + '">';
+  } else if (wp && wp.url) {
+    // SB11: made on demand by the account (credentials go with it: the picture is for signed-in players). If it cannot load, the tile takes its place.
+    inner = '<img src="' + esc(wp.url) + '" crossorigin="use-credentials" alt="' + esc(label) + '" loading="lazy" decoding="async" data-wppic="' + esc(w.word) + '" data-letter="' + esc(w.word[0].toUpperCase()) + '" data-pos="' + esc((w.meaning && w.meaning.partOfSpeech) || '') + '">';
+  } else if (wp && wp.wait && blur == null) {
+    // SB11: a picture is expected: its box is kept (the .pic has its own size), empty and quiet; wordpics-views.js fills it, or takes it away after 60 s
+    // If nothing comes in 60 s the box shows what it would have shown before: the lettered tile in the same box (`data-fb`), or, when `fbOuter` is given
+    // (the own word's sentence card, which is a different shape), that in the box's place. Either way the screen reads as it always did.
+    const tile = '<div class="pic__ph" role="img" aria-label="' + esc(label) + '"><div><b>' + esc(w.word[0].toUpperCase()) + '</b><br><span>' + esc(w.meaning.partOfSpeech) + '</span></div></div>';
+    inner = '<div class="pic__wait" data-wp="' + esc(w.word) + '" data-alt="' + esc(label) + '" data-fb="' + esc(tile) + '" aria-hidden="true"></div>';
+    if (fbOuter !== null) return '<div class="' + cls + '" data-pic data-fbo="' + esc(fbOuter) + '">' + inner + '</div>';
   } else if (blur != null) {
     inner = '<div class="pic__ph" role="img" aria-label="Picture not drawn yet">' + WAYMARK + '<span>' + esc(w.meaning.partOfSpeech) + '</span></div>';
   } else {
@@ -150,8 +161,23 @@ const ownPictureUrl = (w) => {
   const id = w && typeof w.word === 'string' ? APPROVED.map.get(w.word.toLowerCase()) : null;
   return id ? APPROVED.url(id) || '' : '';
 };
-/** Where a word's picture stands: 'ready' (a made picture, or a grown-up's approved one), or 'none'. A child never sees "on its way": nothing is shown until it is approved. */
-export const pictureState = (w) => (hasImage(w) || ownPictureUrl(w) ? 'ready' : 'none');
+// SB11: the account's on-demand pictures (wordpics-views.js gives peek(word) -> { url } | { wait: true } | null; nothing when the feature is off).
+let WORDPICS = { peek: () => null, failed: () => {} };
+export function useWordPics(p) { WORDPICS = p && typeof p.peek === 'function' ? p : { peek: () => null, failed: () => {} }; }
+/** SB11: the approved SB6 picture of a word, or '' (the account is never asked about a word that has one). */
+export const ownPictureOf = (word) => ownPictureUrl({ word });
+/** SB11: a picture that would not load is not shown again this page load. */
+export const wordPicFailed = (word) => { try { WORDPICS.failed(word); } catch (e) { /* ignore */ } };
+const wordPicOf = (w) => { try { return w && typeof w.word === 'string' ? WORDPICS.peek(w.word) : null; } catch (e) { return null; } };
+/**
+ * Where a word's picture stands: 'ready' (a made picture, a grown-up's approved one, or the account's), 'wait' (the account is expected to have one soon: its
+ * box is kept) or 'none'. A child never sees "on its way": a waiting box is empty and quiet.
+ */
+export const pictureState = (w) => {
+  if (hasImage(w) || ownPictureUrl(w)) return 'ready';
+  const wp = wordPicOf(w);
+  return wp && wp.url ? 'ready' : wp && wp.wait ? 'wait' : 'none';
+};
 
 /** "1 of 3 in a row", with its dots. */
 export const inARowHtml = (n, of = 3) => dotsHtml(n, of) + ' <span class="inarow">' + n + ' of ' + of + ' in a row</span>';
@@ -187,12 +213,13 @@ export function applyMeters(root) {
 if (typeof document !== 'undefined') {
   document.addEventListener('error', (e) => {
     const img = e.target;
-    if (!img || img.tagName !== 'IMG' || !img.dataset || !img.dataset.ownpic) return;
-    APPROVED.map.delete(img.dataset.ownpic.toLowerCase());
+    if (!img || img.tagName !== 'IMG' || !img.dataset || !(img.dataset.ownpic || img.dataset.wppic)) return;
+    if (img.dataset.wppic) { try { WORDPICS.failed(img.dataset.wppic); } catch (e) { /* ignore */ } } // SB11: not shown again this page load
+    else APPROVED.map.delete(img.dataset.ownpic.toLowerCase());
     const ph = document.createElement('div');
     ph.className = 'pic__ph';
     ph.setAttribute('role', 'img');
-    ph.setAttribute('aria-label', 'Picture for ' + img.dataset.ownpic);
+    ph.setAttribute('aria-label', 'Picture for ' + (img.dataset.ownpic || img.dataset.wppic));
     const box = document.createElement('div');
     // A screen that spells the word never shows its letter (SB6): inside [data-sbs] or .b6 the tile stays plain and neutral.
     if (!img.closest('[data-sbs], .b6')) {

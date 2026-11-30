@@ -127,8 +127,8 @@ export default function (H) {
     for (let i = 0; i < WORDS.length; i += 1) { await tap('[data-next]'); await sleep(250); }
     await until('document.querySelector("[data-opt]")', 'the match');
     await playMatch(1);
-    await ev('location.reload()');
-    await until('document.querySelector("[data-card]")', 'the owed game first after the reload', 12000);
+    await ev('window.__preReload = 1; setTimeout(() => location.reload(), 0); 1');
+    await until('!window.__preReload && document.querySelector("[data-card]")', 'the owed game first after the reload', 12000);
     ok((await kind()).includes('learn'), 'Learn first: ' + await kind());
     await S().reset();
   });

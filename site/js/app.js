@@ -29,6 +29,7 @@ import { adultParent } from './nav-doc.js'; // SB5 (TR-4)
 import { createRoleStore } from './role-data.js'; // SB5 (role: redirects and landing)
 import { safeDecode } from './chapters-doc.js';
 import { storyReview } from './story-views.js';
+import { startWordPics } from './wordpics-views.js'; // SB11 (word pictures made on demand; off while WORDPICS_API is false)
 import * as W from './words-doc.js';
 import { weekGuard } from './child-doc.js';
 import * as S from './store.js';
@@ -41,6 +42,7 @@ import { watchForUpdate, workerContainer } from './update/update.js';
 import { wireTopNav } from './nav/nav.js';
 
 const main = document.getElementById('main');
+startWordPics(main);
 const backBtn = document.getElementById('back');
 let cleanup = null;
 let account = null;

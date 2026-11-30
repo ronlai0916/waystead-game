@@ -86,6 +86,11 @@ const account = createServer(async (req, res) => {
   const body = !chunks.length ? undefined : raw ? Buffer.concat(chunks) : Buffer.concat(chunks).toString();
   const r = await acct.fetch(ACCOUNT + req.url, { method: req.method, credentials: 'include', body, ...(raw ? { headers: { 'Content-Type': req.headers['content-type'] || '' } } : {}) });
   const retry = r.headers.get('Retry-After');
+  if (r.bytes) { // SB11: a word picture (P3) is bytes, not JSON
+    res.writeHead(r.status, { ...cors, 'Content-Type': r.headers.get('content-type') || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.end(Buffer.from(r.bytes));
+    return;
+  }
   const data = r.status === 204 ? null : await r.json();
   if (typeof data === 'string') { // the fake answered text (a page, not JSON)
     res.writeHead(r.status, { ...cors, 'Content-Type': 'text/html' });
@@ -153,7 +158,7 @@ async function ev(expr) {
 async function until(expr, what = expr, ms = 6000) {
   const t = Date.now();
   while (Date.now() - t < ms) {
-    if (await ev('!!(' + expr + ')')) return;
+    try { if (await ev('!!(' + expr + ')')) return; } catch (e) { if (!/navigated or closed|context was destroyed|Cannot find context/.test(String(e && e.message))) throw e; } // a page mid-reload: ask again
     await sleep(40);
   }
   const text = await ev('document.querySelector("main").innerText.slice(0,300)');
@@ -3217,6 +3222,8 @@ if (existsSync(join(ROOT, 'tools/smoke-sb8'))) for (const f of readdirSync(join(
 if (existsSync(join(ROOT, 'tools/smoke-sb9'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb9')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb9', f)))).default(H);
 // SB10: tools/smoke-sb10/*.mjs ('SB10 D41: ...', 'SB10 D42: ...', 'SB10 D43/D44: ...'); they use the SB6 helpers (H.S6), so they load after them.
 if (existsSync(join(ROOT, 'tools/smoke-sb10'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb10')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb10', f)))).default(H);
+// SB11: tools/smoke-sb11/*.mjs ('SB11 pics: ...'); they use the SB6 helpers (H.S6), so they load after them.
+if (existsSync(join(ROOT, 'tools/smoke-sb11'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb11')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb11', f)))).default(H);
 
 // ---- run ------------------------------------------------------------------------------------
 let failed = 0;

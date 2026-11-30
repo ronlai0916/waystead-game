@@ -788,3 +788,9 @@ ul.report__list.card { padding-left: 34px; }
 .play .btnrow--center, .btnrow--peek { flex-wrap: wrap; gap: 10px; } /* wraps (Peek under Hear) only where the two labels do not fit; neither is ever squeezed or clipped */
 .play .btnrow--center > .btn, .btnrow--peek > .btn { flex: 1 1 0; min-width: max-content; width: auto; max-width: 320px; white-space: nowrap; }
 @media (max-width: 359px) { .play .btnrow--center, .btnrow--peek { gap: 8px; } .play .btnrow--center > .btn, .btnrow--peek > .btn { padding-inline: 10px; } } /* a 320 px phone: both labels still fit on one row */
+
+/* SB11: a word picture the account made on demand. The box (.pic, the card's picture box) keeps its own size, so nothing moves when the picture arrives. */
+.pic__wait { position: absolute; inset: 0; }
+.wp-fade { opacity: 0; transition: opacity 400ms ease-out; }
+.wp-fade.is-in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wp-fade { opacity: 1; transition: none; } }

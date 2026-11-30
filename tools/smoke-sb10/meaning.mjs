@@ -91,7 +91,7 @@ export default function (H) {
     // Stop for now (leave the page) keeps it
     await ev('location.hash = "#/"');
     await until('document.querySelector("[data-room]")', 'Today');
-    await ev('location.reload()'); await until('document.querySelector("[data-room]")', 'Today after reload', 12000);
+    await ev('window.__preReload = 1; setTimeout(() => location.reload(), 0); 1'); await until('!window.__preReload && document.querySelector("[data-room]")', 'Today after reload', 12000);
     const kept = await ev(`(() => { const pid = JSON.parse(localStorage.getItem('wa.player')).id; const r = JSON.parse(localStorage.getItem('sb.sbs:' + pid) || 'null'); return !!(r && r.owed && r.owed['g1|fix']); })()`);
     ok(kept, 'the note survives leaving and reloading');
     ok(await has('[data-owed]'), 'Today shows "Finish your meaning game"');

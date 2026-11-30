@@ -145,6 +145,12 @@ function changeMaster(oid, fn) {
   return { result, before };
 }
 
+// SB11: a grown-up's save of words (a list, a week) tells wordpics-views.js, which asks the account for their pictures when this family may make them.
+// Fire and forget: the save never waits for it. Nothing is called while the hook is not set (tests, and the feature off).
+let savedHook = null;
+export function useSavedWords(fn) { savedHook = typeof fn === 'function' ? fn : null; }
+export function wordsSaved(words) { try { if (savedHook && Array.isArray(words) && words.length) savedHook(words.slice()); } catch (e) { /* the save is already done */ } }
+
 /**
  * Only the master: make or change a list in the grown-up's own value and send nothing (Set a week with typed words puts the copy
  * inside the week's own PUT, TR-16). Answers { ok: true, oid, entry, before } | { error } | { problem }.
@@ -156,6 +162,7 @@ export function saveOwnMaster({ oid, name, words, src = 'typed', to, info }, { n
   let made;
   try { made = changeMaster(id, (own) => Ow.set(own, id, { name, words, src, to, info }, now(), { isReady })); } catch (e) { return { problem: 'other' }; }
   if (made.result.error) return { error: made.result.error };
+  wordsSaved(made.result.own[id] && made.result.own[id].words);
   return { ok: true, oid: id, entry: made.result.own[id], before: made.before };
 }
 

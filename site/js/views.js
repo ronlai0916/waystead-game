@@ -4,7 +4,7 @@ import * as D from './data.js';
 import * as S from './store.js';
 import * as W from './words-doc.js';
 import { speak, spellOut, stop } from './speech.js';
-import { hasSentenceCard, sentenceCard, wireSentence } from './study-views.js'; // SB4-WP9
+import { hasSentenceCard, sentenceCard, wireSentence, studyPicture } from './study-views.js'; // SB4-WP9
 import { runSession, summaryHtml } from './play.js';
 import { esc, ICON, picture, chunked, chunkText, boldWord, shuffle, toast, meter, applyMeters } from './ui.js';
 import { backAgainFor, hiddenToday } from './words-views.js';
@@ -65,7 +65,7 @@ export function study(main, params) {
     + '<div class="pagehead"><span class="eyebrow">' + esc(eyebrowOf(ch, 'Study')) + '</span><h1>' + esc(t.name) + '</h1>'
     + '<p class="muted">Take your time with each word. Tap “Spell it out” to hear it letter by letter.</p></div>'
     + '<div class="studylist">' + wordEntries(ch).map((w) =>
-      '<article class="card wordcard' + (hasSentenceCard(w) ? ' wordcard--nopic' : '') + '" id="w-' + esc(w.word) + '">' + (hasSentenceCard(w) ? sentenceCard(w) : picture(w))
+      '<article class="card wordcard' + (hasSentenceCard(w) ? ' wordcard--nopic' : '') + '" id="w-' + esc(w.word) + '">' + studyPicture(w)
       + '<div class="wordcard__body">'
       + '<h2 class="wordcard__word">' + chunked(w, '', { tricky: true }) + '</h2>'
       + (w.meaning.definition // an own word with no meaning has no meaning card

@@ -92,9 +92,17 @@ const roundHear = (attr, label) => '<button type="button" class="hearround" ' + 
 // slice: nothing returns 'pending' yet); or none at all, a calm layout with no empty box.
 // SB4-WP9: a word with no picture but an example shows the sentence as a card, with Hear; with no example, today's lettered tile.
 export const hasSentenceCard = (w) => pictureState(w) === 'none' && !!(w.meaning && w.meaning.example);
-export function sentenceCard(w) {
-  return '<div class="pic pic--sentence"><p class="example">' + boldWord(w.meaning.example, w.word) + '</p>' + roundHear('data-sentence', 'Hear the sentence') + '</div>';
+export function sentenceCard(w, { late = false } = {}) {
+  // late: the card of a picture that never came (wordpics-views.js puts it in the box's place): its Hear button is wired by one listener on the page (below)
+  return '<div class="pic pic--sentence"><p class="example">' + boldWord(w.meaning.example, w.word) + '</p>' + roundHear(late ? 'data-sentence-late="' + esc(w.meaning.example) + '"' : 'data-sentence', 'Hear the sentence') + '</div>';
 }
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', (e) => { const b = e.target && e.target.closest ? e.target.closest('[data-sentence-late]') : null; if (b) sayLine(b.getAttribute('data-sentence-late')); });
+}
+/** SB11: the picture of a word the account is expected to make: its kept box, and the sentence card it falls back to if no picture comes (own words with an example). */
+export const waitingPicture = (w) => picture(w, { fbOuter: w.meaning && w.meaning.example ? sentenceCard(w, { late: true }) : null });
+/** The picture part of a study card (Hello words, the chapter pages): the sentence card, a ready picture, a kept box, or nothing. */
+export const studyPicture = (w) => (hasSentenceCard(w) ? sentenceCard(w) : pictureState(w) === 'wait' ? waitingPicture(w) : picture(w));
 export function wireSentence(root, w) {
   const b = root.querySelector('[data-sentence]');
   if (b) b.addEventListener('click', () => sayLine(w.meaning.example));
@@ -102,6 +110,7 @@ export function wireSentence(root, w) {
 function helloPicture(w) {
   const st = pictureState(w);
   if (hasSentenceCard(w)) return sentenceCard(w);
+  if (st === 'wait') return waitingPicture(w); // SB11: keeps the picture's box while the account makes it
   if (st === 'ready') return picture(w);
   if (st === 'pending') return '<div class="nopic nopic--wait"><img class="nopic__pip" src="assets/characters/pip-thinking-256.webp" width="64" height="64" alt=""><p><b>Picture on its way</b><br><span class="muted">Pip is drawing it.</span></p></div>';
   return '';
@@ -110,7 +119,7 @@ function helloPicture(w) {
 function wordCard(w, clue) {
   const m = w.meaning;
   // 24a: a picture and a short word share one row on a phone (CSS, device.css); a long word and a sentence card keep their own rows
-  const row = pictureState(w) === 'ready' && !hasSentenceCard(w) && [...w.word].length <= 8;
+  const row = ['ready', 'wait'].includes(pictureState(w)) && !hasSentenceCard(w) && [...w.word].length <= 8;
   return '<div class="card wordcard wordcard--hello' + (pictureState(w) === 'none' ? ' wordcard--nopic' : '') + (row ? ' wordcard--row' : ' wordcard--stack') + '">' + helloPicture(w)
     + '<div class="wordcard__word">' + chunked(w, '', { tricky: true }) + '</div>'
     + (clue ? '<p class="small"><b>Your clue:</b> ' + esc(clue) + '</p>' : '')

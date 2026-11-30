@@ -287,6 +287,12 @@ session: `/play`), My account and Sign out.
   (as `prefs.voice`). The best choice names its voice ("Best British voice
   (Daniel)"); the list below never repeats it. With no British voice, a tip on adding one.
 
+- **Word pictures made on demand (SB11, off).** `WORDPICS_API` in `site/js/wordpics.js` ships `false`. On, a word with no jpg of its own
+  gets its picture (and, for a word of ours with no card, its card text) from the account's `/api/wordpics` routes: any signed-in player
+  sees one that exists; only a family on the account's allow-list can have a missing one made, while a child plays or when a grown-up
+  saves a week or a word list. The service worker keeps the pictures in the runtime cache `wordpics`. See CLAUDE.md "Word pictures and
+  card text made on demand".
+
 The account client is `shared/account/`, the voice is `shared/voice/` and the top
 bar's Menu button is `shared/topbar/`, copied
 into each site by `node tools/sync-shared.mjs` (the sites are separate roots and

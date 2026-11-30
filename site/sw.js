@@ -4,10 +4,10 @@
 // Bump VERSION on every deploy so phones pick up the new files. A new version
 // takes over at once and the page reloads itself then (update/update.js).
 // Account calls (account.waystead.co.uk) are never cached, apart from the
-// Waystead voice's MP3s (G8c, the "voice" cache): see the fetch handler.
+// Waystead voice's MP3s (G8c, the "voice" cache) and the word pictures made on demand (SB11, the "wordpics" cache): see the fetch handler.
 // Fonts are not in the shell: each style's fonts are cached the first time
 // that style is used (cache-first below).
-const VERSION = 'spellbright-2026-11-30a';
+const VERSION = 'spellbright-2026-12-01a';
 
 const SHELL = [
   './',
@@ -162,6 +162,10 @@ const SHELL = [
   'js/pictures-data.js',
   'js/pictures-doc.js',
   'js/pictures-views.js',
+  'js/wordpics.js',
+  'js/wordpics-doc.js',
+  'js/wordpics-boxes.js',
+  'js/wordpics-views.js',
   'css/sbs.css',
   'css/builder.css',
   'css/pictures.css',
@@ -238,12 +242,38 @@ async function voiceRecording(req) {
   return res;
 }
 
+// SB11: the pictures the account makes on demand (GET <account>/api/wordpics/image/<word>?v=<v>, 200 image/webp): their own runtime cache,
+// "wordpics", the same way as the voice: cache-first, at most 1,500 (the oldest go first), only a 200 image/webp answer is kept (a 401, 404 or an
+// opaque answer never is), never in the shell and kept across VERSION changes. The address holds v, so a new picture is a new entry.
+// The lookup (GET /api/wordpics?words=) and the ask (POST) are never cached: they go to the network like every other account call.
+const WP_CACHE = 'wordpics';
+const WP_MAX = 1500;
+const WP_PATH = /^\/api\/wordpics\/image\/[a-z]{2,24}$/;
+const isWordPicRequest = (url) => VOICE_ORIGINS.includes(url.origin) && WP_PATH.test(url.pathname);
+
+async function wordPicture(req) {
+  const cache = await caches.open(WP_CACHE);
+  const hit = await cache.match(req.url);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.status === 200 && /^image\/webp\b/.test(res.headers.get('content-type') || '')) {
+    try { // a full disk or a refused write never costs the picture itself
+      await cache.put(req.url, res.clone());
+      const keys = await cache.keys(); // oldest first
+      for (let i = 0; i < keys.length - WP_MAX; i++) await cache.delete(keys[i]);
+    } catch (e) { /* the picture is still returned */ }
+  }
+  return res;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // G8c: a Waystead voice recording: the "voice" cache (above).
   if (isVoiceRequest(url)) { event.respondWith(voiceRecording(req)); return; }
+  // SB11: a word picture the account made: the "wordpics" cache (above).
+  if (isWordPicRequest(url)) { event.respondWith(wordPicture(req)); return; }
   // Otherwise never the Waystead account (its API, its avatars): those go to the network,
   // and only the browser's own cache may keep a picture. Nor any /api path here.
   if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;

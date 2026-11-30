@@ -38,8 +38,16 @@ async function wordbrightMeanings() {
   return meanings;
 }
 
+// SB11: the pages call meaningsFor(words) just before they draw a list of words, so it is also where the account's pictures are looked up (and, for a
+// maker, asked for): wordpics-views.js gives the function (it never waits long and never fails). Nothing happens while WORDPICS_API is false.
+let prepareHook = null;
+export function useWordPrep(fn) { prepareHook = typeof fn === 'function' ? fn : null; }
 /** Fill in the typed words' meanings. Never fails: a word with no meaning still works. */
 export async function meaningsFor(words) {
+  // the meanings and the account's pictures are looked up side by side, so the wait is the longer of the two (the pictures' own wait is at most 2.5 s)
+  await Promise.all([fillMeanings(words), prepareHook ? Promise.resolve().then(() => prepareHook(words)).catch(() => {}) : null]);
+}
+async function fillMeanings(words) {
   const typed = words.filter((w) => !findEntry(w) && !looked.has(w));
   if (!typed.length) return;
   try {

@@ -13,7 +13,7 @@ import * as Ow from './own-doc.js';
 import * as Su from './setup-doc.js';
 import * as SET from './set-doc.js';
 import * as A from './grownups-data.js';
-import { saveOwnMaster } from './own-data.js';
+import { saveOwnMaster, wordsSaved } from './own-data.js';
 
 const NO_GIDS = 'no-week-id';
 
@@ -85,7 +85,9 @@ export async function setWeek(api, { oid = '', cids = [], gids = {}, name, test,
       return r;
     });
   });
-  return { results: Object.fromEntries(cids.map((c, i) => [c, brief(rs[i])])), master };
+  const results = Object.fromEntries(cids.map((c, i) => [c, brief(rs[i])]));
+  if (Object.values(results).some((r) => r && r.ok)) wordsSaved(words); // SB11: the week's words may get pictures (fire and forget)
+  return { results, master };
 }
 
 /**
@@ -119,7 +121,9 @@ export async function setWeekFromWords(api, { words, src = 'typed', name, listNa
 // ---- change, delete and bring back a week (TR-18): one child's own group, so one child per call -----------------------
 /** Change this child's week (only the keys given: words, test, name). Answers { ok } | { error } | { problem }. */
 export async function changeWeek(api, cid, gid, changes, { today, now = () => Date.now(), by } = {}) {
-  return brief(await A.changeWords(api, cid, (d) => SET.weekChange(d, gid, changes, { today, now: now() }), { now, by }));
+  const r = brief(await A.changeWords(api, cid, (d) => SET.weekChange(d, gid, changes, { today, now: now() }), { now, by }));
+  if (r.ok && changes && Array.isArray(changes.words)) wordsSaved(changes.words); // SB11
+  return r;
 }
 /** Delete this child's week (it can be brought back for 30 days; its tries stay). */
 export async function deleteWeek(api, cid, gid, { now = () => Date.now(), by } = {}) {

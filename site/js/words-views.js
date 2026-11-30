@@ -27,6 +27,7 @@ import * as A from './assess-doc.js';
 import * as AV from './assess-views.js';
 import { handleKey as tileKey, pressCheck } from './tile-keys.js';
 import { safeDecode } from './chapters-doc.js'; // SB4-WP13: a bad address piece is '' (never throws)
+import { requestForWords } from './wordpics-views.js'; // SB11
 
 const AGAIN_MS = 1600; // how long a finished word stays before it comes back
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -418,6 +419,7 @@ function groupForm(main, existing) {
       : W.createGroup(d, { id: S.newId(), name, test, words: chosen, today: day, now });
     if (r.error) { toast(r.error); return; }
     S.updateWords(() => r.doc);
+    if (document.body.classList.contains('is-adult') && !(existing && locked)) requestForWords(chosen); // SB11: a grown-up's save: a family that may make them asks for the pictures (fire and forget; the save never waits)
     location.hash = groupHref(existing ? existing.id : r.id);
   }
   draw();

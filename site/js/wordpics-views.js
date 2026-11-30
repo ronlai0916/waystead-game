@@ -1,0 +1,130 @@
+// SB11 (D49): the page side of the account's on-demand word pictures. wordpics.js is the client (no DOM); this file gives it to the screens:
+//   - ui.js's picture() and the meaning cards ask `peek(word)` (a picture that is ready, or a box that is expected, or nothing);
+//   - `prepare(words)` looks the words up (and, for a maker, asks for the missing ones) just before a screen draws, never waiting long;
+//   - a watcher on <main> finds every kept box (`[data-wp]`), asks again every 4 s while it is on screen (60 s at most) and fades the picture in;
+//   - `requestForWords(words)` is what a grown-up's save fires (fire and forget).
+// OFF (WORDPICS_API = false in wordpics.js): none of this makes a request and every screen is exactly as it was.
+// A child never sees a word about making, limits or errors; a box that never fills is taken away quietly.
+import { createWordPics, WORDPICS_API } from './wordpics.js';
+import { createBoxes } from './wordpics-boxes.js';
+import { accountOrigin } from './account/config.js';
+import * as S from './store.js';
+import * as W from './words-doc.js';
+import { hiddenWords } from './study-doc.js';
+import { findEntry, useWordPrep } from './word-info.js';
+import * as D from './data.js';
+import { useSavedWords } from './own-data.js';
+import { useWordPics, wordPicFailed, ownPictureOf } from './ui.js';
+import { normaliseAccountCard, keptCard } from './cards-doc.js';
+import { mentionsHidden } from './test-guard.js';
+
+let client = null;
+export const wp = () => client || (client = createWordPics({ origin: accountOrigin(typeof location === 'undefined' ? null : location), signedIn: () => !!S.currentPlayer(), online: () => navigator.onLine !== false }));
+/** For tests and the smoke: forget the client (a new one is made on the next use). */
+export const resetWordPics = () => { client = null; boxes = null; };
+
+const hidden = () => { try { return S.currentPlayer() ? hiddenWords(S.readWords(), W.localDay(Date.now())) : new Set(); } catch (e) { return new Set(); } };
+/** A word that already has a picture of its own is never asked about (it would spend the maker's allowance on a picture nobody sees): its jpg, a grown-up's approved picture, or a card file's svg. */
+const hasStatic = (word) => {
+  try {
+    const e = findEntry(word);
+    if (e && D.hasImage(e)) return true;
+    if (ownPictureOf(word)) return true;
+    const k = keptCard(word);
+    return !!(k && k.pic);
+  } catch (e) { return false; }
+};
+
+useWordPrep((words) => prepare(words));
+useSavedWords((words) => requestForWords(words));
+useWordPics({ peek: (word) => wp().peek(word), failed: (word) => wp().failed(word) });
+
+/** Today's picture facts for a word: what cardOf() takes as `wp` and `account`. Nothing when the feature is off or the word is unknown. */
+export const cardExtras = (word) => { try { return { wp: wp().peek(word), account: wp().card(word) }; } catch (e) { return {}; } };
+/**
+ * A word with no meaning of ours (a typed one) gets the account's card text as its meaning, when the account has made one (contract v2).
+ * Anything else comes back as it was. The match game then has a definition to ask about, and the card is a full card.
+ */
+export function withAccountMeaning(entry) {
+  try {
+    if (!entry || (entry.meaning && entry.meaning.definition)) return entry;
+    const card = normaliseAccountCard(wp().card(entry.word), entry.word);
+    const due = hidden(); // the test guard covers what the account wrote: a card whose means or alt names a word whose test is due is not used
+    if (!card || mentionsHidden(card.means, due) || mentionsHidden(card.alt, due)) return entry;
+    return { ...entry, meaning: { partOfSpeech: (entry.meaning && entry.meaning.partOfSpeech) || 'word', definition: card.means, example: card.say && !mentionsHidden(card.say, due) ? card.say : '' } };
+  } catch (e) { return entry; }
+}
+/** Is the feature live on this page (a request may be made)? */
+export const wordPicsLive = () => { try { return !wp().off; } catch (e) { return false; } };
+
+/**
+ * Before a screen draws: look these words up and, for a family that may make them, ask for the missing ones. Waits at most `timeoutMs` (a slow account never
+ * holds a screen), never rejects, and never asks about a word whose test is due or that has its own jpg.
+ */
+export async function prepare(words, { timeoutMs = 2500 } = {}) {
+  if (!wordPicsLive()) return;
+  let timer = null;
+  try {
+    await Promise.race([wp().prepare(words, { hidden: hidden(), skip: hasStatic }), new Promise((r) => { timer = setTimeout(r, timeoutMs); })]);
+  } catch (e) { /* no picture: nothing else changes */ } finally { if (timer !== null) clearTimeout(timer); }
+}
+
+/** A grown-up saved a week or a word list: ask for the words' pictures to be made (a family that may make them only). Never waits, never reports. */
+export function requestForWords(words) {
+  try { wp().request(words, { hidden: hidden(), skip: hasStatic }); } catch (e) { /* ignore */ }
+}
+
+// ---- the boxes that wait for a picture ----------------------------------------------------------------------------------------
+function fill(el, word, url) {
+  const alt = el.hasAttribute('data-alt') ? el.getAttribute('data-alt') : 'Picture for ' + word; // the builder passes '' on purpose
+  const img = document.createElement('img');
+  img.setAttribute('crossorigin', 'use-credentials'); // before src: the request is a credentialed CORS one from the start
+  img.src = url;
+  img.alt = alt;
+  img.decoding = 'async';
+  img.className = 'wp-fade';
+  const isCard = el.hasAttribute('data-cardpic');
+  if (isCard) {
+    img.width = 200; img.height = 200;
+    img.setAttribute('data-cardimg', ''); img.setAttribute('data-wpcard', '');
+    img.addEventListener('error', () => { wordPicFailed(word); el.remove(); });
+    el.removeAttribute('data-wp'); el.removeAttribute('aria-hidden'); el.removeAttribute('data-alt');
+    el.append(img);
+  } else {
+    img.setAttribute('data-wppic', word);
+    el.replaceWith(img); // the ui.js error listener takes the tile's place if it cannot load
+  }
+  const show = () => requestAnimationFrame(() => img.classList.add('is-in'));
+  if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show, { once: true });
+}
+/** No picture came: the box shows what the screen showed before SB11 (the tile in the same box, the sentence card, or nothing). A meaning card has no picture box then. */
+function drop(el) {
+  if (el.hasAttribute('data-cardpic')) { el.remove(); return; }
+  const outer = el.closest('[data-fbo]');
+  if (outer) { outer.outerHTML = outer.getAttribute('data-fbo'); return; }
+  const fb = el.getAttribute('data-fb');
+  if (fb !== null) {
+    const box = document.createElement('div');
+    box.innerHTML = fb;
+    if (el.closest('[data-sbs], .b6')) box.querySelectorAll('b, br').forEach((x) => x.remove()); // a screen that spells the word never shows its letter
+    el.replaceWith(...box.childNodes);
+    return;
+  }
+  el.remove();
+}
+const boxesOf = () => createBoxes({ client: wp(), hidden, fill, drop, isPaused: () => typeof document !== 'undefined' && document.hidden });
+let boxes = null;
+function scan(node) {
+  if (!node || node.nodeType !== 1) return;
+  const found = node.matches && node.matches('[data-wp]') ? [node] : [];
+  found.push(...node.querySelectorAll('[data-wp]'));
+  if (found.length) (boxes || (boxes = boxesOf())).add(found);
+}
+let watching = false;
+/** Start looking for kept boxes under <main> (once, and only while the switch is on: off, nothing is observed). A box already ready when seen is filled at once. */
+export function startWordPics(root) {
+  if (watching || !WORDPICS_API || !root || typeof MutationObserver !== 'function') return;
+  watching = true;
+  new MutationObserver((muts) => { for (const m of muts) m.addedNodes.forEach(scan); }).observe(root, { childList: true, subtree: true });
+  scan(root);
+}

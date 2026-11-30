@@ -61,6 +61,21 @@ export function normaliseCard(raw, word) {
   };
 }
 
+/**
+ * SB11 (contract v2): the card text the account made on demand (P1 `card`), checked with the same rules as a file: the colour is one of the six,
+ * every field is plain text under its cap, `means` must be there (else there is no card) and `say` must hold the word as a whole word. Anything else gives null.
+ */
+export function normaliseAccountCard(raw, word) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const key = cardKey(word);
+  if (!key) return null;
+  const means = cleanText(raw.means, CAPS.means);
+  if (!means) return null;
+  const say = cleanText(raw.say, CAPS.say);
+  const holds = say && new RegExp('(^|[^a-z])' + key + '([^a-z]|$)', 'i').test(say);
+  return { colour: COLOURS.includes(raw.colour) ? raw.colour : '', means, say: holds ? say : '', tip: cleanText(raw.tip, CAPS.tip), alt: cleanText(raw.alt, CAPS.alt) };
+}
+
 // ---- the files, kept in memory --------------------------------------------------------------------------------------------
 const kept = new Map(); // word key -> normalised card | null (looked for, none)
 const retried = new Set(); // words whose fetch failed once (not a 404): asked once more, then kept as none
@@ -87,10 +102,12 @@ export async function loadCards(words, getJson) {
 
 // ---- the card --------------------------------------------------------------------------------------------------------------
 /**
- * The card for a word: { word, chunks, tricky, colour, means, say, tip, alt, pic, jpg, picKind: 'svg' | 'jpg' | 'none', fromFile }.
+ * The card for a word: { word, chunks, tricky, colour, means, say, tip, alt, pic, jpg, picKind: 'svg' | 'jpg' | 'acct' | 'wait' | 'none', fromFile }.
  *   entry   the curriculum entry (its chunks, tricky letters, meaning { definition, example } and image)
- *   opts    { raw (a loaded file; default the one kept in memory), hidden (Set of words whose test is due), hasImage (the jpg exists; default: the entry names one) }
- * The picture is the card's own svg when the file names one, else the entry's jpg, else none.
+ *   opts    { raw (a loaded file; default the one kept in memory), hidden (Set of words whose test is due), hasImage (the jpg exists; default: the entry names one),
+ *           account (SB11: the account's card text, normaliseAccountCard), wp (SB11: { url } an account picture that is ready, or { wait: true } one expected) }
+ * Text, field by field: the file (D46), then the account's card, then the curriculum. The picture: the card's own svg, else the entry's jpg, else the
+ * account's picture when ready ('acct'), else a reserved box when one is expected ('wait'), else none.
  */
 export function cardOf(word, entry, opts = {}) {
   const e = entry || {};
@@ -98,17 +115,23 @@ export function cardOf(word, entry, opts = {}) {
   const file = opts.raw !== undefined ? normaliseCard(opts.raw, w) : keptCard(w);
   const m = e.meaning || {};
   const hidden = opts.hidden;
-  const sentence = [file && file.say, m.example].find((x) => x && !mentionsHidden(x, hidden)) || '';
-  const tip = file && file.tip && !mentionsHidden(file.tip, hidden) ? file.tip : '';
+  // the account's text is made, not curated: its means and alt are held to the test guard as well (a card whose means or alt names a word whose test is due is not used at all)
+  const acct0 = opts.account ? normaliseAccountCard(opts.account, w) : null;
+  const acct = acct0 && !mentionsHidden(acct0.means, hidden) && !mentionsHidden(acct0.alt, hidden) ? acct0 : null;
+  const sentence = [file && file.say, acct && acct.say, m.example].find((x) => x && !mentionsHidden(x, hidden)) || '';
+  const tipOf = [file && file.tip, acct && acct.tip].find((x) => x && !mentionsHidden(x, hidden));
+  const tip = tipOf || '';
+  const wp = opts.wp || null;
+  const acctPic = wp && typeof wp.url === 'string' ? wp.url : '';
   const jpgOk = opts.hasImage === undefined ? !!e.image : !!opts.hasImage;
   const jpg = jpgOk && typeof e.image === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(e.image) ? 'assets/images/' + e.image : '';
   const svg = file && file.pic ? PIC_DIR + file.pic : '';
   const chunks = Array.isArray(e.chunks) && e.chunks.join('') === w ? e.chunks : [w];
   return {
-    word: w, chunks, tricky: e.tricky || '', colour: colourOf(w, file && file.colour),
-    means: (file && file.means) || shortMeaning(cleanText(m.definition, { words: 40, chars: 240 })), say: sentence, tip,
-    alt: (file && file.alt) || 'Picture for ' + w,
-    pic: svg, jpg, picKind: svg ? 'svg' : jpg ? 'jpg' : 'none', fromFile: !!file,
+    word: w, chunks, tricky: e.tricky || '', colour: colourOf(w, (file && file.colour) || (acct && acct.colour)),
+    means: (file && file.means) || (acct && acct.means) || shortMeaning(cleanText(m.definition, { words: 40, chars: 240 })), say: sentence, tip,
+    alt: (file && file.alt) || (acct && acct.alt) || 'Picture for ' + w,
+    pic: svg, jpg, acctPic, picKind: svg ? 'svg' : jpg ? 'jpg' : acctPic ? 'acct' : wp && wp.wait ? 'wait' : 'none', fromFile: !!file, fromAccount: !file && !!acct,
   };
 }
 

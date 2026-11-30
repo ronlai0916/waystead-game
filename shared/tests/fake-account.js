@@ -30,6 +30,14 @@ export function fakeAccount() {
     // `ledger` = rows { at, reason, amount, pictures }, `swaps` = count of credit swaps (A10 and swap:true), `jobs` = id -> { id, word, status, family, paidFrom },
     // `approved` = word -> id, `delay` = a promise that holds A2 / A4 / A10 answers. A child session may only call A6, A7.
     pictures: { missing: true, on: false, unlimited: false, trial: 5, trialUntil: null, plan: null, planLeft: 0, change: 0, credits: 0, rate: 4, hourLeft: 10, paused: false, swaps: 0, jobs: new Map(), approved: new Map(), delay: 0, mode: 'fake', blocked: new Set(), unsuitable: new Set(), unsuitableSeen: new Set(), codes: {}, ledger: [], retryAfter: 0, seq: 0 },
+    // SB11 /api/wordpics/* (contract v1/v2, the real shapes of waystead-account src/lib/wordpics.ts): `missing` (the default) or `on: false` = every route is a 404 (the account side is off).
+    // Items are { word, status (the PICTURE's), v? (only when ready), card? (only when the card is ready), cardStatus }. `makers` = ids of profiles that may make
+    // (the signed-in profile, the parent of a child, or the adult playing as a child); `paused` = P2 503 and canMake false; `limited` = P2 starts nothing, answers
+    // `limited: true` + Retry-After with the words still missing. Timing, as the real one: P2 starts the CARD first, then the picture. Every P1 or P2 read of a
+    // "making" word is one poll: the card is ready after `cardPolls` polls (cardStatus making until then), the picture `pollsToReady` polls after the card (a word in
+    // `noneWords` ends picture "none", its card still ready; `noCard` words end card "none"). `library` = word -> { status, cardStatus, v, card, polls };
+    // `asks` = the words P2 started, in order; `reads` = P1 calls; `images` = P3 calls; `allow` = null (any [a-z]{2,24}) or a Set of allowed words (the rest answer "none").
+    wordpics: { missing: true, on: false, makers: new Set(), paused: false, cardPolls: 1, pollsToReady: 2, noneWords: new Set(), noCard: new Set(), library: new Map(), asks: [], reads: 0, images: 0, allow: null, delay: 0, limited: false },
     scan: { missing: true, on: false, limit: 20, left: 20, hourLeft: 5, paused: false, consent: null, version: 'v1', vendor: 'Test vendor', reply: null },
   };
   const profile = () => {
@@ -310,6 +318,65 @@ export function fakeAccount() {
     return json(404, { error: 'not-found' });
   };
 
+  // ---- SB11 word pictures (contract v1/v2) ---------------------------------------------------------------------------------------------
+  const WEBP = Uint8Array.from(Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA', 'base64')); // a 1 x 1 webp
+  const wpv = (w) => [...w].map((c) => c.charCodeAt(0).toString(16)).join('').padEnd(8, '0').slice(0, 8);
+  const wpCard = (w) => ({ colour: 'sea', means: 'A made-up meaning for ' + w + '.', say: 'We said the word ' + w + ' out loud.', tip: '', alt: 'A simple picture for ' + w });
+  const wordpicsRoute = async (u, method, init) => {
+    const wp = acct.wordpics;
+    if (wp.missing || !wp.on) return json(404, { error: 'not-found' });
+    const me = acct.who;
+    if (!me || !me.signedIn) return json(401, { signedIn: false });
+    const ids = [me.id, me.parentId, me.playingAs && me.playingAs.id].filter(Boolean);
+    const maker = ids.some((i) => wp.makers.has(i));
+    const canMake = maker && !wp.paused;
+    const known = (w) => !wp.allow || wp.allow.has(w);
+    const entry = (w) => { if (!wp.library.has(w)) wp.library.set(w, { status: 'missing', cardStatus: 'missing', v: '', card: null, polls: 0 }); return wp.library.get(w); };
+    const item = (w, e) => ({ word: w, status: e.status, ...(e.status === 'ready' ? { v: e.v } : {}), ...(e.cardStatus === 'ready' && e.card ? { card: e.card } : {}), cardStatus: e.cardStatus });
+    /** One poll of a word that is being made: the card first, then the picture. */
+    const poll = (w, e) => {
+      if (e.cardStatus !== 'making' && e.status !== 'making') return;
+      e.polls += 1;
+      if (e.cardStatus === 'making' && e.polls >= wp.cardPolls) { if (wp.noCard.has(w)) { e.cardStatus = 'none'; e.status = 'none'; } else { e.cardStatus = 'ready'; e.card = e.card || wpCard(w); } }
+      if (e.status === 'making' && e.cardStatus !== 'making' && e.polls >= wp.cardPolls + wp.pollsToReady) { if (wp.noneWords.has(w)) e.status = 'none'; else { e.status = 'ready'; e.v = wpv(w); } }
+    };
+    const read = (w) => { if (!known(w)) return { word: w, status: 'none', cardStatus: 'none' }; const e = entry(w); poll(w, e); return item(w, e); };
+    const im = /^\/api\/wordpics\/image\/([^/]+)$/.exec(u.pathname);
+    if (im && method === 'GET') {
+      wp.images += 1;
+      const e = wp.library.get(im[1]);
+      if (!e || e.status !== 'ready') return json(404, { error: 'not-found' });
+      return { ok: true, status: 200, headers: { get: (k) => ({ 'content-type': 'image/webp', 'cache-control': 'private, max-age=31536000, immutable' })[String(k).toLowerCase()] ?? null }, bytes: WEBP, json: async () => null, text: async () => '' };
+    }
+    if (u.pathname !== '/api/wordpics') return json(404, { error: 'not-found' });
+    if (method === 'GET') {
+      wp.reads += 1;
+      const words = (u.searchParams.get('words') || '').split(',').filter(Boolean);
+      if (words.length > 20) return json(400, { error: 'too-many' });
+      if (!words.length || words.some((w) => !/^[a-z]{2,24}$/.test(w))) return json(400, { error: 'bad-word' });
+      return json(200, { canMake, items: words.map(read) });
+    }
+    if (method === 'POST') {
+      if (!maker) return json(403, { error: 'not-allowed' });
+      if (wp.paused) return json(503, { error: 'paused' });
+      const words = JSON.parse(init.body || '{}').words;
+      if (!Array.isArray(words) || words.length > 20) return json(400, { error: 'too-many' });
+      if (words.some((w) => typeof w !== 'string' || !/^[a-z]{2,24}$/.test(w))) return json(400, { error: 'bad-word' });
+      const items = words.map((w) => {
+        if (!known(w)) return { word: w, status: 'none', cardStatus: 'none' };
+        const e = entry(w);
+        if (!wp.limited && (e.status === 'missing' || e.cardStatus === 'missing')) {
+          if (e.cardStatus === 'missing') e.cardStatus = 'making';
+          if (e.status === 'missing') e.status = 'making';
+          e.polls = 0; wp.asks.push(w);
+        }
+        return item(w, e);
+      });
+      return json(202, { items, ...(wp.limited ? { limited: true } : {}) }, wp.limited ? { 'Retry-After': '60' } : {});
+    }
+    return json(405, { error: 'method' });
+  };
+
   acct.fetch = async (url, init = {}) => {
     const u = new URL(url);
     const method = init.method || 'GET';
@@ -326,6 +393,7 @@ export function fakeAccount() {
     if (isScan) return scanRoute(u, method, init, rawBytes, rawType);
     if (u.pathname.startsWith('/api/sentences')) return sentencesRoute(u, method, init);
     if (u.pathname.startsWith('/api/pictures')) return picturesRoute(u, method, init);
+    if (u.pathname.startsWith('/api/wordpics')) { if (acct.wordpics.delay) await new Promise((r) => setTimeout(r, acct.wordpics.delay)); return wordpicsRoute(u, method, init); }
     if (/^\/api\/(credits|story)\/(family|redeem)$/.test(u.pathname)) return creditsRoute(u, method, init);
     if (acct.failNext && acct.failNext.times > 0) {
       acct.failNext.times -= 1;
@@ -391,6 +459,9 @@ export function fakeAccount() {
     }
     return json(405, { error: 'method' });
   };
+
+  /** Put a word in the library by hand: wordpicsSet('guard', { status: 'ready', card: {...} }). */
+  acct.wordpicsSet = (word, e) => { acct.wordpics.library.set(word, { status: 'missing', cardStatus: e.card ? 'ready' : 'missing', v: '', card: null, polls: 0, ...e, ...(e.status === 'ready' && !e.v ? { v: wpv(word) } : {}) }); };
 
   // Write a value as another device would (bumping the version).
   acct.put = (pid, game, key, value) => {

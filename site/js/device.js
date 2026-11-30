@@ -206,7 +206,8 @@
   doc.addEventListener('DOMContentLoaded', function () {
     apply();
     var bar = doc.querySelector('.topbar');
-    if (bar && root.ResizeObserver) new root.ResizeObserver(queue).observe(bar);
+    if (bar && root.ResizeObserver) new root.ResizeObserver(queue).observe(bar, { box: 'border-box' }); // a look that changes only the bar's border (garden has none) still re-measures --head-h
+    doc.addEventListener('sb:look', queue);
   });
   root.sbDevice = { detect: detect, reserveFor: reserveFor, sizeClass: sizeClass, orientOf: orientOf, apply: apply, measure: measure };
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
