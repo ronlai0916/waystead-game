@@ -128,6 +128,19 @@ export async function loadApproved(words, { timeoutMs = 2500 } = {}) {
   return map;
 }
 
+/**
+ * SB13: the approved pictures of these words as a Map(word -> id), WITHOUT touching ui.js's map (a screen may be showing another list). Pictures off: an empty
+ * Map (none can exist). Offline, signed out, slow (2.5 s) or any problem: null, which means "not known".
+ */
+export async function approvedFor(words, { timeoutMs = 2500 } = {}) {
+  try {
+    const list = askable(words);
+    if (!picturesOn() || !list.length) return new Map();
+    const map = await Promise.race([pictures().approved(list), new Promise((r) => setTimeout(() => r(null), timeoutMs))]);
+    return !map || map.problem ? null : map;
+  } catch (e) { return null; }
+}
+
 // ---- a small dialog (the same look as the other grown-up dialogs) ------------------------------------------------------------
 function dialog({ title, bodyHtml, actions, label }) {
   return new Promise((resolve) => {

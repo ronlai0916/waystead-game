@@ -27,7 +27,7 @@ import * as A from './assess-doc.js';
 import * as AV from './assess-views.js';
 import { handleKey as tileKey, pressCheck } from './tile-keys.js';
 import { safeDecode } from './chapters-doc.js'; // SB4-WP13: a bad address piece is '' (never throws)
-import { requestForWords } from './wordpics-views.js'; // SB11
+import { requestForWords, onTheGo } from './wordpics-views.js'; // SB11, SB13
 
 const AGAIN_MS = 1600; // how long a finished word stays before it comes back
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -316,6 +316,7 @@ export function group(main, { gid }) {
   const d0 = S.readWords();
   const g = W.groupById(d0, safeDecode(gid));
   if (!g) { location.replace('#/'); return; }
+  onTheGo(g.id, g.words); // SB13 (D51): the week's missing cards and pictures, made in the background (a maker family only)
   // (app.js's router has already sent a child to the pick when the week switch is off: C.weekGuard.)
   drawGroup(main, g, document.body.classList.contains('is-child') ? W.liveGroups(d0).filter((o) => o.id !== g.id) : []);
 }

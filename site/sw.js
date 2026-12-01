@@ -7,7 +7,7 @@
 // Waystead voice's MP3s (G8c, the "voice" cache) and the word pictures made on demand (SB11, the "wordpics" cache): see the fetch handler.
 // Fonts are not in the shell: each style's fonts are cached the first time
 // that style is used (cache-first below).
-const VERSION = 'spellbright-2026-12-01c';
+const VERSION = 'spellbright-2026-12-01d';
 
 const SHELL = [
   './',

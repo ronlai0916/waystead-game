@@ -23,6 +23,7 @@ import * as Su from './setup-doc.js';
 import * as SD from './session-doc.js';
 import * as Owed from './owed-doc.js';
 import { focusTap } from './tile-keys.js';
+import { onTheGo } from './wordpics-views.js'; // SB13 (D51)
 import { safeDecode } from './chapters-doc.js'; // SB4-WP13: a bad address piece is '' (never throws)
 
 const hhmmNow = () => { const n = new Date(); return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); };
@@ -356,6 +357,7 @@ export function childHome(main) {
   } }));
   const saved = main.querySelector('[data-saved]');
   if (saved) setTimeout(() => saved.remove(), 6000);
+  if (g) onTheGo(g.id, g.words); // SB13 (D51): the week's missing cards and pictures, made in the background (a maker family only)
   if (g) warmStatements(g.words, { origin: accountOrigin(location), storage: (() => { try { return localStorage; } catch (e) { return null; } })(), playerId: S.currentPlayer() || '' });
   return () => stop();
 }

@@ -5,6 +5,9 @@
 // a stale one answers 409 with the stored value and version. Prefs at most
 // 4 KB, a value at most 64 KB. `offline = true` makes every call fail as a
 // network error. No cookie or token exists here: `who` is the session.
+// SB13: the wordpics state a fresh account starts with (the smoke resets to it at the start of every scene)
+const wordpicsDefaults = () => ({ missing: true, on: false, makers: new Set(), paused: false, cardPolls: 1, pollsToReady: 2, noneWords: new Set(), noCard: new Set(), library: new Map(), asks: [], cardOnlyAsks: [], reads: 0, images: 0, allow: null, delay: 0, limited: false, audio: new Set(), voiceCalls: [], voiceStatus: 0, voiceDelay: 0 });
+
 export function fakeAccount() {
   const acct = {
     who: null, // null, or a /api/me answer
@@ -40,7 +43,7 @@ export function fakeAccount() {
     // "making" word is one poll: the card is ready after `cardPolls` polls (cardStatus making until then), the picture `pollsToReady` polls after the card (a word in
     // `noneWords` ends picture "none", its card still ready; `noCard` words end card "none"). `library` = word -> { status, cardStatus, v, card, polls };
     // `asks` = the words P2 started, in order; `reads` = P1 calls; `images` = P3 calls; `allow` = null (any [a-z]{2,24}) or a Set of allowed words (the rest answer "none").
-    wordpics: { missing: true, on: false, makers: new Set(), paused: false, cardPolls: 1, pollsToReady: 2, noneWords: new Set(), noCard: new Set(), library: new Map(), asks: [], cardOnlyAsks: [], reads: 0, images: 0, allow: null, delay: 0, limited: false, audio: new Set(), voiceCalls: [], voiceStatus: 0, voiceDelay: 0 },
+    wordpics: wordpicsDefaults(),
     scan: { missing: true, on: false, limit: 20, left: 20, hourLeft: 5, paused: false, consent: null, version: 'v1', vendor: 'Test vendor', reply: null },
   };
   const profile = () => {
@@ -484,6 +487,8 @@ export function fakeAccount() {
   };
 
   /** Put a word in the library by hand: wordpicsSet('guard', { status: 'ready', card: {...} }). */
+  /** SB13: back to a fresh account's wordpics state (same object, so a reference stays good) and an empty call list; the smoke does this at the start of every scene. */
+  acct.wordpicsReset = () => { for (const k of Object.keys(acct.wordpics)) delete acct.wordpics[k]; Object.assign(acct.wordpics, wordpicsDefaults()); acct.calls.length = 0; };
   acct.wordpicsSet = (word, e) => { acct.wordpics.library.set(word, { status: 'missing', cardStatus: e.card ? 'ready' : 'missing', v: '', card: null, polls: 0, ...e, ...(e.status === 'ready' && !e.v ? { v: wpv(word) } : {}) }); };
 
   // Write a value as another device would (bumping the version).

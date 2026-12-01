@@ -17,11 +17,12 @@ import { useSavedWords } from './own-data.js';
 import { useWordPics, wordPicFailed, ownPictureOf } from './ui.js';
 import { normaliseAccountCard, keptCard } from './cards-doc.js';
 import { mentionsHidden } from './test-guard.js';
+import { askable } from './wordpics-doc.js';
 
 let client = null;
 export const wp = () => client || (client = createWordPics({ origin: accountOrigin(typeof location === 'undefined' ? null : location), signedIn: () => !!S.currentPlayer(), online: () => navigator.onLine !== false }));
 /** For tests and the smoke: forget the client (a new one is made on the next use). */
-export const resetWordPics = () => { client = null; boxes = null; };
+export const resetWordPics = () => { client = null; boxes = null; wentOnTheGo.clear(); };
 
 const hidden = () => { try { return S.currentPlayer() ? hiddenWords(S.readWords(), W.localDay(Date.now())) : new Set(); } catch (e) { return new Set(); } };
 /**
@@ -77,6 +78,44 @@ export async function prepare(words, { timeoutMs = 2500 } = {}) {
 /** A grown-up saved a week or a word list: ask for the words' pictures to be made (a family that may make them only). Never waits, never reports. */
 export function requestForWords(words) {
   try { wp().request(words, { hidden: hidden(), cardOnly: hasStatic }); } catch (e) { /* ignore */ }
+}
+
+/**
+ * SB13 (D51): make it on the go. Words saved before the account switch was on (or whose cards are still missing) are made when a maker family's session opens
+ * Today, a week's group page or any job of a week (and an own chapter being studied): ONE background P1 + P2 for the week's askable words, `key` once per page
+ * load (a week's id, 'own:<oid>'). Words whose test is due are never in it; a word with its own picture goes as `cardOnly` (hasStatic). Never waits, never
+ * changes the screen, never rejects; a non-maker (P1 canMake false) or any failure (off, 401, 403, 429, 503, offline) means nothing, with no retry.
+ * The client's own de-dupe (`asked`) means a Learn screen opened afterwards does not ask for the same words again.
+ */
+const wentOnTheGo = new Set();
+export function onTheGo(key, words) {
+  try {
+    const k = String(key || '');
+    if (!k || wentOnTheGo.has(k) || !wordPicsLive()) return;
+    if (wp().looked && !wp().canMake) return; // this page load already knows this session cannot make anything: no more look-ups or asks (not stored: the next load looks again)
+    const list = askable(words, { hidden: hidden() });
+    if (!list.length) return; // nothing to ask (or all hidden): the week may still be tried when its test is done
+    wentOnTheGo.add(k);
+    go(list);
+  } catch (e) { /* nothing changes */ }
+}
+/**
+ * A typed word (no entry of ours) may have a grown-up's approved picture (SB6), which is not known until its look-up has answered: it is never sent before then,
+ * or P2 would make a picture nobody sees. Curriculum words need no wait. If that look-up fails or is slow, the typed words are left out (Learn asks for them
+ * after its own look-up); the others still go.
+ */
+async function go(list) {
+  try {
+    const typed = list.filter((w) => !findEntry(w));
+    let approved = new Map();
+    let send = list;
+    if (typed.length) {
+      const got = await import('./pictures-views.js').then((m) => m.approvedFor(typed)).catch(() => null);
+      if (got) approved = got; else send = list.filter((w) => !typed.includes(w));
+    }
+    const due = hidden(); // read again: the wait may have been long enough for a test to fall due
+    wp().request(send, { hidden: due, cardOnly: (w) => approved.has(w) || hasStatic(w) });
+  } catch (e) { /* nothing changes */ }
 }
 
 // ---- the boxes that wait for a picture ----------------------------------------------------------------------------------------

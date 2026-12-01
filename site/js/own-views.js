@@ -26,6 +26,7 @@ import { checkTyped, NEEDS_LIST } from './wordcheck.js';
 import { findEntry, meaningsFor } from './word-info.js';
 import { recheckWho } from './who.js';
 import { esc } from './ui.js';
+import { onTheGo } from './wordpics-views.js'; // SB13 (D51)
 import { accountOrigin } from './account/config.js';
 import * as Sc from './scan-doc.js'; // SB4-WP8
 import * as SD from './scan-data.js'; // SB4-WP8
@@ -1066,8 +1067,9 @@ export function readyList(main, { id = '', year = '' } = {}) {
 /* ------------------------------------------------------------------ the child's routes --- */
 const tried = new Set();
 /** A chapter view that first fetches the meanings of typed words (Wordbright's, when it has one), for at most 2.5 seconds. */
-const ready = (view) => (main, params) => {
+const ready = (view, { go = false } = {}) => (main, params) => {
   const e = (S.readSetup().own || {})[D.safeDecode(params.oid)];
+  if (go && e && !e.gone) onTheGo('own:' + D.safeDecode(params.oid), e.words); // SB13 (D51): an own chapter being studied
   const need = e && !e.gone ? e.words.filter((w) => !findEntry(w) && !tried.has(w)) : [];
   // SB6 TR-53: once per page load, the grown-up's APPROVED pictures of these words (a test-due word never gets here: the router's guard comes first).
   // Off, offline or slow (2.5 s): none, and every word keeps its sentence card. A removed picture is gone on the next load.
@@ -1092,10 +1094,10 @@ const ready = (view) => (main, params) => {
   });
   return () => { stopped = true; if (typeof inner === 'function') inner(); };
 };
-export const chapter = ready(FV.chapter);
-export const study = ready(V.study);
+export const chapter = ready(FV.chapter, { go: true });
+export const study = ready(V.study, { go: true });
 export const spell = ready(V.spell);
-export const quick = ready(V.quick);
-export const practice = ready(V.practice);
+export const quick = ready(V.quick, { go: true });
+export const practice = ready(V.practice, { go: true });
 export const test = ready(V.test);
 export const quiz = ready(AV.chapterQuiz);

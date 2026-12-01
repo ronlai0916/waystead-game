@@ -28,6 +28,7 @@ import { peekRowHtml, peekButtonHtml, mountPeek } from './peek.js';
 import { peekMs } from './peek-doc.js';
 import * as Su from './setup-doc.js';
 import { handleKey as tileKey, pressCheck } from './tile-keys.js';
+import { onTheGo } from './wordpics-views.js'; // SB13 (D51)
 import { safeDecode } from './chapters-doc.js'; // SB4-WP13: a bad address piece is '' (never throws)
 
 const today = () => W.localDay(Date.now());
@@ -482,6 +483,7 @@ export function studyStep(main, { gid, step, n }) {
   const d = S.readWords();
   const g = W.groupById(d, id);
   if (!g) { location.replace('#/'); return undefined; }
+  onTheGo(g.id, g.words); // SB13 (D51): any job of the week: its missing cards and pictures, made in the background
   // SB6 (TR-31, TR-43): the way the stone runs is decided by wayFor (a stone started keeps its way; a done one follows today's setting)
   if (SBS_STONES.includes(step) || SBS_PAGES[step]) {
     if (wayOf(d, g, step) === 'sbs') {

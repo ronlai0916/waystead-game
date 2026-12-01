@@ -28,6 +28,7 @@ export function createWordPics({
   let off = !enabled; // a 404 from the account's routes turns it off for this page load
   let halted = false; // a 401: no further call this page load
   let canMake = false; // the last P1 answer's word
+  let looked = false; // SB13: a P1 has been answered this page load (so canMake is known)
   const cache = new Map(); // word -> { status, v, card, cardStatus }
   const asked = new Set(); // words P2 was asked for this page load: never again, whatever happens
   const ownPic = new Set(); // words with a picture of their own (SB12): card text only, no picture box, no picture watch
@@ -72,6 +73,7 @@ export function createWordPics({
       const got = parseLookup(r.data, b);
       if (!got) break;
       canMake = got.canMake;
+      looked = true;
       for (const [w, st] of got.items) cache.set(w, st);
     }
     const out = new Map();
@@ -180,6 +182,8 @@ export function createWordPics({
   return {
     get off() { return off || halted; },
     get canMake() { return canMake && !off && !halted; },
+    /** SB13: once a P1 has answered this page load, whether this session may make anything is known (not stored anywhere). */
+    get looked() { return looked; },
     lookup, ensure, prepare, request, watch,
     /** P3: where a ready picture is. */
     url: (word, v) => (off ? '' : imageUrl(base(), word, v)),
@@ -203,6 +207,6 @@ export function createWordPics({
     cardMaking: (word) => cardPending(String(word).toLowerCase()),
     /** A picture that would not load: it is not shown again this page load. */
     failed(word) { const w = String(word).toLowerCase(); const st = cache.get(w); if (st) cache.set(w, { ...st, status: 'none' }); gaveUp.add(w); },
-    forget() { cache.clear(); asked.clear(); ownPic.clear(); gaveUp.clear(); blocked.clear(); canMake = false; },
+    forget() { cache.clear(); asked.clear(); ownPic.clear(); gaveUp.clear(); blocked.clear(); canMake = false; looked = false; },
   };
 }

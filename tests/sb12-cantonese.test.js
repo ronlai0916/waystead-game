@@ -297,7 +297,7 @@ test('sw: the Cantonese recordings go in the voice cache (200 audio only); the l
     assert.equal(await get(url, answer(200, 'audio/mpeg')), 'not-handled', url);
   }
   assert.ok(![...stores.keys()].includes('wordpics') || ![...stores.get('wordpics').keys()].some((k) => /voice/.test(k)), 'never in the picture cache');
-  assert.match(src, /VERSION = 'spellbright-2026-12-01c'/);
+  assert.match(src, /VERSION = 'spellbright-2026-12-01d'/);
 });
 
 test('every blob URL made for a recording is released: after each part, on a stop, and when a later part fails', async () => {

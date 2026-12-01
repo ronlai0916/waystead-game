@@ -27,6 +27,7 @@ import { peekRowHtml, peekButtonHtml, mountPeek } from './peek.js';
 import { peekMs } from './peek-doc.js';
 import * as Su from './setup-doc.js';
 import { RULES } from './sbs-rules.js';
+import { onTheGo } from './wordpics-views.js'; // SB13 (D51)
 
 const today = () => W.localDay(Date.now());
 const groupHref = (id) => '#/words/g/' + encodeURIComponent(id);
@@ -1023,6 +1024,7 @@ export function gameMode(main, { gid }) {
   const d = S.readWords();
   const g = W.groupById(d, id);
   if (!g) { location.replace('#/'); return; }
+  onTheGo(g.id, g.words); // SB13 (D51)
   const draw = (bank) => {
     main.innerHTML = '<section class="wrap page"><div class="pagehead"><span class="eyebrow">My words</span><h1>' + esc(g.name) + '</h1>'
       + '<p class="muted">The same words, any time.</p></div>' + modeSwitch(g, 'game')
@@ -1039,6 +1041,7 @@ export function oneGame(main, { gid, game }) {
   const d = S.readWords();
   const g = W.groupById(d, id);
   if (!g) { location.replace('#/'); return undefined; }
+  onTheGo(g.id, g.words); // SB13 (D51)
   if (!PLAY[game]) { location.replace(groupHref(id) + '/games'); return undefined; }
   if (game === 'quick' && Su.wayOf(S.readSetup()) === 'sbs') { location.replace(groupHref(id) + '/study/games'); return undefined; } // Step by step has no timed game: on to the Meanings stone
   return playGames(main, g, {

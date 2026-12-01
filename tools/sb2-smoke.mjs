@@ -3226,6 +3226,8 @@ if (existsSync(join(ROOT, 'tools/smoke-sb10'))) for (const f of readdirSync(join
 if (existsSync(join(ROOT, 'tools/smoke-sb11'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb11')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb11', f)))).default(H);
 // SB12: tools/smoke-sb12/*.mjs ('SB12 zh: ...'): Chinese (Hong Kong) on the card and the Cantonese key; they use the SB6 helpers and the SB11 fake-account setup.
 if (existsSync(join(ROOT, 'tools/smoke-sb12'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb12')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb12', f)))).default(H);
+// SB13: tools/smoke-sb13/*.mjs ('SB13 on the go: ...'): words saved before the switch-on are made on the go.
+if (existsSync(join(ROOT, 'tools/smoke-sb13'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb13')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb13', f)))).default(H);
 
 // ---- run ------------------------------------------------------------------------------------
 let failed = 0;
@@ -3244,6 +3246,7 @@ async function main() {
     console.log(s.name);
     overrides.clear(); // H.serve is for one scene
     allowedLog = null; netDown = false; curScene = s.name;
+    if (acct.wordpicsReset) acct.wordpicsReset(); // SB13: no scene inherits the last one's makers, cards or calls
     await send('Emulation.setEmulatedMedia', { media: '', features: [] }); // H.emulate is for one scene
     try { await s.fn(); console.log('  ok'); } catch (e) {
       failed += 1;
