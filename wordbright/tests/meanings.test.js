@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createMeanings, shardKey, wordInfo, readIndex, SPELLBRIGHT_AUDIO } from '../site/js/meanings.js';
-import { resultsHtml, movedWords, LOOK_UP, fillRows, PENDING_MEANING, FAILED_MEANING, NO_MEANING } from '../site/js/ui/results.js';
+import { resultsHtml, wordRowHtml, movedWords, LOOK_UP, fillRows, PENDING_MEANING, FAILED_MEANING, NO_MEANING } from '../site/js/ui/results.js';
 import { starEntry } from '../site/js/ui/moves.js';
 import { newGame, play, act } from '../site/js/engine/game.js';
 import { computerTurn } from '../site/js/ai/computer.js';
@@ -392,4 +392,17 @@ test('G9c: an index from before the Wiktionary shards still finds REN (a fresh i
   assert.equal(got.get('ren').m, 'A kidney.');
   assert.equal(got.get('sin').m, 'Estrangement from god.');
   assert.ok(calls.includes('fresh data/meanings/index.json'));
+});
+
+test('SB14 (D52): a dictionary example (WordNet or Wiktionary) is never in a word row; a Star word keeps its own example; VERSION bumped', () => {
+  const dict = { m: 'Gather, as of natural products.', p: 'verb', e: 'Harvest the grapes.' };
+  assert.equal(wordInfo('harvest', dict, null).example, '');
+  assert.equal(wordInfo('harvest', { ...dict, src: 'wikt' }, null).example, '');
+  const star = starEntry(starWords, 'build');
+  assert.ok(star.example);
+  assert.equal(wordInfo('build', { ...dict }, star).example, star.example);
+  const html = wordRowHtml({ word: 'harvest', points: 9 }, wordInfo('harvest', dict, null), {});
+  assert.ok(!/Harvest the grapes/.test(html) && !/class="example"/.test(html));
+  assert.ok(/class="example"/.test(wordRowHtml({ word: 'build', points: 9 }, wordInfo('build', dict, star), {})), 'our own Star example still shows');
+  assert.match(readFileSync(new URL('../site/sw.js', import.meta.url), 'utf8'), /VERSION = 'wordbright-2026-12-01a'/);
 });

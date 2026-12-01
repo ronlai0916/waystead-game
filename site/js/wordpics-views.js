@@ -75,6 +75,18 @@ export async function prepare(words, { timeoutMs = 2500 } = {}) {
   } catch (e) { /* no picture: nothing else changes */ } finally { if (timer !== null) clearTimeout(timer); }
 }
 
+/**
+ * SB14: a look-up only (P1, never a request to make anything), for a page that shows the card the account already has (the old chapter pages). Waits at most
+ * `timeoutMs`, never rejects, never reads a word whose test is due or asks the account about it. Asking to make is `onTheGo`'s job (SB13 rules), not this one's.
+ */
+export async function lookupWords(words, { timeoutMs = 2500 } = {}) {
+  if (!wordPicsLive()) return;
+  let timer = null;
+  try {
+    await Promise.race([wp().lookup(words, { hidden: hidden(), cardOnly: hasStatic }), new Promise((r) => { timer = setTimeout(r, timeoutMs); })]);
+  } catch (e) { /* nothing to show */ } finally { if (timer !== null) clearTimeout(timer); }
+}
+
 /** A grown-up saved a week or a word list: ask for the words' pictures to be made (a family that may make them only). Never waits, never reports. */
 export function requestForWords(words) {
   try { wp().request(words, { hidden: hidden(), cardOnly: hasStatic }); } catch (e) { /* ignore */ }

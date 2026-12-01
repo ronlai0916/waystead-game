@@ -3228,6 +3228,8 @@ if (existsSync(join(ROOT, 'tools/smoke-sb11'))) for (const f of readdirSync(join
 if (existsSync(join(ROOT, 'tools/smoke-sb12'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb12')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb12', f)))).default(H);
 // SB13: tools/smoke-sb13/*.mjs ('SB13 on the go: ...'): words saved before the switch-on are made on the go.
 if (existsSync(join(ROOT, 'tools/smoke-sb13'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb13')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb13', f)))).default(H);
+// SB14: tools/smoke-sb14/*.mjs ('SB14 study: ...'): the old chapter pages use the new card; no dictionary sentence for a child.
+if (existsSync(join(ROOT, 'tools/smoke-sb14'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb14')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb14', f)))).default(H);
 
 // ---- run ------------------------------------------------------------------------------------
 let failed = 0;

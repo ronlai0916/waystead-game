@@ -893,6 +893,9 @@ export function rowScreen(main, o) {
 }
 
 // ---- Learn the meaning, then the short game at the end of a sitting (M6, SB10 D44) -----------------------------------
+/** SB14: the Cantonese key of a card ('' when the card has none to play): the one button every page that shows a card uses. */
+export const cantoneseKey = (card) => (card && card.cantonese && card.cantonese.length
+  ? '<button type="button" class="btn btn--ghost s6-cant" data-cantonese aria-pressed="false" aria-label="' + esc(STEP_TEXT.cantoneseHear) + '">' + esc(STEP_TEXT.cantonese) + '</button>' : '');
 /** The meaning card of a word (D44): its coloured parts, a picture, what it means, a sentence and a tip. `card` is cards-doc cardOf; `entry` gives the word's parts. */
 export function cardHtml(card, entry, { hear = true } = {}) {
   // SB11: 'acct' is the account's picture (made on demand; credentials go with it), 'wait' keeps the box empty and quiet until wordpics-views.js fills it
@@ -903,8 +906,7 @@ export function cardHtml(card, entry, { hear = true } = {}) {
   const sec = (cls, head, body, attr, zh) => '<div class="s6-card2__sec s6-card2__sec--' + cls + '"' + attr + '><h2 class="s6-card2__h">' + esc(head) + '</h2><p>' + body + '</p>'
     + (zh ? '<p class="s6-zh" lang="zh-HK" data-zh="' + cls + '">' + esc(zh) + '</p>' : '') + '</div>';
   const zh = card.zh || null;
-  const cant = card.cantonese && card.cantonese.length
-    ? '<button type="button" class="btn btn--ghost s6-cant" data-cantonese aria-pressed="false" aria-label="' + esc(STEP_TEXT.cantoneseHear) + '">' + esc(STEP_TEXT.cantonese) + '</button>' : '';
+  const cant = cantoneseKey(card);
   const keys = cant + (hear ? hearBtn(STEP_TEXT.hearCard, 'data-hearcard data-fold="hear"') : '');
   return '<article class="s6-card2 cc-' + card.colour + '" data-card="' + esc(card.word) + '" data-colour="' + card.colour + '" aria-label="' + esc('Card for ' + card.word) + '">'
     + '<div class="s6-card2__top"><span class="s6-word s6-card2__word" aria-label="' + esc(card.word) + '">' + wordSpans({ ...entry, word: card.word }) + '</span>' + (keys ? '<span class="s6-card2__keys">' + keys + '</span>' : '') + '</div>'

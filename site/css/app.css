@@ -794,3 +794,19 @@ ul.report__list.card { padding-left: 34px; }
 .wp-fade { opacity: 0; transition: opacity 400ms ease-out; }
 .wp-fade.is-in { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .wp-fade { opacity: 1; transition: none; } }
+
+/* ---- SB14 (D52): a word card with no picture (the sentence card, WP9, or nothing) gives its body the card's full width ----
+   Cause: `.wordcard` is a two-column grid (a picture column and a body column) and `.pic--sentence` spans both columns (row 1), so the body was auto-placed in the first,
+   narrow column of row 2 with the second column empty beside it. One column, whatever the width; a card with a picture keeps its two columns. */
+.wordcard.wordcard--nopic { grid-template-columns: minmax(0, 1fr); }
+.wordcard.wordcard--nopic > .pic--sentence { grid-column: auto; }
+.wordcard.wordcard--nopic > .wordcard__body { grid-column: 1 / -1; }
+/* the card's Chinese and its Cantonese key on these pages (the same token and system fonts as the Learn card) */
+.wordcard__body .s6-zh, .spell .s6-zh, .hint__body .s6-zh { margin: 0; font-family: "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", "Heiti TC", "Noto Sans CJK TC", system-ui, sans-serif; font-size: 0.94rem; line-height: 1.4; color: var(--card-zh); }
+.wordcard__body [data-cmeans], .spell [data-cmeans] { margin: 0; }
+.hint__keys { margin-top: 6px; }
+/* a sentence card that takes the place of a picture that never came (wordpics-views.js, after 60 s) spans the card's width, so the body under it does too, and the sentence is
+   not said twice (the body's own copy is hidden next to it) */
+.wordcard > .pic--sentence + .wordcard__body { grid-column: 1 / -1; }
+.wordcard > .pic--sentence + .wordcard__body [data-csay] { display: none; }
+.wordcard__text, .spell__text { display: contents; }

@@ -54,6 +54,9 @@ async function fillMeanings(words) {
     const m = await wordbrightMeanings();
     const found = await m.lookup(typed);
     // Not Wiktionary's (src: 'wikt'): those need a credit link, which only Wordbright's panel has.
-    for (const [w, e] of found) if (e.m && e.src !== 'wikt') looked.set(w, { partOfSpeech: e.p || 'word', definition: e.m, example: e.e || '' });
+    // SB14 (D52): and never its example sentence (the entry's `e` field): a dictionary sentence ("He disobeyed his supervisor and was fired.") is not written for a child, so no page
+    // that a child reads or hears (study cards, the sentence card, Hello, Peek, games, the sentence builder, a test) can get one from here. A typed word's sentence is
+    // the card's `say` (the account's, checked), which the chapter pages and the match card use.
+    for (const [w, e] of found) if (e.m && e.src !== 'wikt') looked.set(w, { partOfSpeech: e.p || 'word', definition: e.m, example: '' });
   } catch (e) { /* no meanings to hand: the word still works */ }
 }

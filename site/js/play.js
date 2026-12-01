@@ -19,11 +19,23 @@ import { playable } from './games-doc.js';
 import { peekButtonHtml, mountPeek } from './peek.js';
 import { peekMs } from './peek-doc.js';
 import * as Su from './setup-doc.js';
+import { cantoneseKey, mountCantonese } from './sbs-views.js'; // SB14: the card's Chinese and Cantonese key in the hint
 
 const MAX_BLUR = 20;
 
+/** SB14: under the meaning in "Show the meaning": the Chinese (Hong Kong) of the meaning and of the sentence, and the Cantonese key, when the word's card has them. */
+function hintChinese(w) {
+  const c = w.card;
+  if (!c) return '';
+  const zh = c.zh;
+  return (zh && zh.means ? '<p class="s6-zh" lang="zh-HK" data-zh="means">' + esc(zh.means) + '</p>' : '')
+    + (zh && zh.say && c.say ? '<p class="s6-zh" lang="zh-HK" data-zh="say">' + esc(zh.say) + '</p>' : '')
+    + (cantoneseKey(c) ? '<div class="hint__keys cc-' + esc(c.colour) + '">' + cantoneseKey(c) + '</div>' : '');
+}
+
 export function runSession(main, opts) {
   const { title, eyebrow, mode, onFinish, backAgain = [], lastLabel = 'See how you did', progress = true } = opts;
+  const enrich = opts.enrich; // SB14
   const words = opts.words.filter((e) => playable(e, 'flower')); // SB4-WP4: a one-letter word cannot be played on a flower
   if (!words.length) { Promise.resolve().then(() => onFinish([])); return () => {}; }
   const keyPetals = mode === 'mini' ? 6 : 10;
@@ -32,9 +44,11 @@ export function runSession(main, opts) {
   let index = 0;
   let round = null;
   let w = null;
+  let raw = null;
   const setup = S.readSetup();
   const sbs = opts.sbs !== undefined ? !!opts.sbs : Su.wayOf(setup) === 'sbs'; // Step by step: no petal is ever lost on a slip
   let peeking = false;
+  let canto = { stop() {} };
   let peek = null;
   let peeked = false; // this round ended with a peek
   let slips = 0; // real misses this round (Step by step keeps the petals, but the slips still count)
@@ -55,7 +69,8 @@ export function runSession(main, opts) {
   document.addEventListener('keydown', onKey);
 
   function renderWord() {
-    w = words[index];
+    raw = words[index]; // the entry as the page gave it (Back again is told by identity)
+    w = enrich ? enrich(raw) : raw; // SB14: the page's own card for this word, read when its turn comes
     // SB4-WP4: level 1 to 4 replaces the 26 keys with the word's letters and a few more; the level's shown letters are already on.
     const { lv, pf } = S.helpNow(childYear());
     const seed = T.seedOf(w.word, W.localDay(Date.now()));
@@ -68,6 +83,7 @@ export function runSession(main, opts) {
     peeked = false;
     slips = 0;
     if (peek) { peek.destroy(); peek = null; }
+    canto.stop();
     const revealed = new Set();
     if (tiled) {
       const gapSet = new Set(spec.gaps);
@@ -79,7 +95,7 @@ export function runSession(main, opts) {
     main.innerHTML = '<section class="wrap page play">'
       + '<div class="pagehead"><span class="eyebrow">' + esc(eyebrow) + '</span><h1>' + esc(title) + '</h1></div>'
       + '<div class="status">' + (progress ? '<span class="progressline">Word ' + (index + 1) + ' of ' + words.length
-      + (backAgain.includes(w) ? ' <span class="pill">Back again</span>' : '') + '</span>' : '<span></span>')
+      + (backAgain.includes(raw) ? ' <span class="pill">Back again</span>' : '') + '</span>' : '<span></span>')
       + '<span class="lives" aria-label="Lives">' + '<i></i>'.repeat(maxWrong) + '</span></div>'
       + '<div class="play__top">' + picture(w, { blur: MAX_BLUR }) + flower(maxWrong) + '</div>'
       + '<div class="btnrow btnrow--center"><button type="button" class="btn btn--primary" data-hearmain>' + ICON.play + 'Hear the word</button>' + peekButtonHtml() + '</div>'
@@ -89,10 +105,12 @@ export function runSession(main, opts) {
         ? '<details class="hint"><summary>Show the meaning</summary><div class="hint__body">'
           + '<p><span class="pill">' + esc(w.meaning.partOfSpeech) + '</span> ' + esc(w.meaning.definition) + '</p>'
           + (shown(w).meaning.example ? '<p class="example">' + redact(w.meaning.example, w.word) + '</p>' : '')
+          + hintChinese(w)
           + '</div></details>' : '')
       + '<div data-slot>' + (tiled ? padHtml(letters, revealed) : keyboard()) + '</div>'
       + (sbs ? '' : '<p class="muted small" data-wrongtext></p>')
       + '</section>';
+    if (w.card) canto = mountCantonese(main, w.card); // SB14
     main.querySelectorAll('[data-hear], [data-hearmain]').forEach((b) => b.addEventListener('click', () => speak(w.word)));
     main.querySelectorAll('.key').forEach((k) => k.addEventListener('click', () => guess(k.dataset.letter)));
     setBlur(main, MAX_BLUR);
@@ -183,6 +201,7 @@ export function runSession(main, opts) {
 
   function cleanup() {
     document.removeEventListener('keydown', onKey);
+    canto.stop();
     if (peek) { peek.destroy(); peek = null; }
   }
 

@@ -124,5 +124,6 @@ export function wordInfo(word, entry, star) {
   }
   // derived (G9): the base word when the meaning was made from it ("frothier" -> "frothy").
   // src (G9c): 'wikt' for a meaning from Wiktionary (the panel credits it).
-  return { word, ipa: e.i || '', pos: e.p || '', meaning: e.m || '', example: e.e || '', lemma: e.l || '', audio: '', derived: e.d || '', src: e.src === 'wikt' ? 'wikt' : '' };
+  // SB14 (D52): never WordNet's or Wiktionary's example sentence (the shard's `e`): a dictionary sentence is not written for a child. Only a Star word's own example (ours, above) is shown.
+  return { word, ipa: e.i || '', pos: e.p || '', meaning: e.m || '', example: '', lemma: e.l || '', audio: '', derived: e.d || '', src: e.src === 'wikt' ? 'wikt' : '' };
 }

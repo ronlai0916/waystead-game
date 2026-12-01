@@ -309,8 +309,24 @@ function render() {
   // A test is due: no page shows its words, so the page goes to the test instead.
   const due = testGuard(found.pattern, found.params, S.readWords(), W.localDay(Date.now()), chapterWords);
   if (due) MW.testTodayPage(main, due); else cleanup = found.view(main, found.params) || null;
+  titleNow();
+}
+
+// The tab's title is the page's heading. A page that draws later than its route (a wait card "Just a moment" first, then the page, SB14) must not leave the wait's
+// title behind: whenever the title still reads the wait, it is set again from the heading now on screen.
+const WAIT_TITLE = 'Just a moment';
+function titleNow() {
   const h1 = main.querySelector('h1');
-  document.title = (path && h1 ? h1.textContent + ' · ' : '') + 'Spellbright by Waystead';
+  document.title = (currentPath() && h1 ? h1.textContent + ' · ' : '') + 'Spellbright by Waystead';
+}
+let titleQueued = false;
+function watchTitle() {
+  if (typeof MutationObserver !== 'function') return;
+  new MutationObserver(() => {
+    if (titleQueued || !document.title.startsWith(WAIT_TITLE)) return;
+    titleQueued = true;
+    Promise.resolve().then(() => { titleQueued = false; const h1 = main.querySelector('h1'); if (h1 && !h1.textContent.startsWith(WAIT_TITLE)) titleNow(); });
+  }).observe(main, { childList: true, subtree: true });
 }
 
 // SB5 (TR-5, TR-82): an adult with no role and no "Not now" goes to the role page first, then home. A new device has no
@@ -461,6 +477,7 @@ async function start() {
   });
   wireTopNav();
   wireChrome({ currentPath, parentOf: backOf });
+  watchTitle();
   wireTheme();
   wireAccount();
   try {
