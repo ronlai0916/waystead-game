@@ -99,14 +99,23 @@ test('test day, nothing yet, finished and done: the lines of 07b, 07f, 07j and 0
   assert.equal(done.sub, 'Today’s job is done. See you tomorrow!');
 });
 
-test('the Menu: Practice, Words to practise again and Games shut on a test day, with the reason', () => {
-  const open = CV.menuItems({ gid: 'g', wordsGid: 'g', hasGroup: true, gamesOpen: true, locked: false, tricky: 4 });
-  assert.deepEqual(open.map((r) => r.id), ['today', 'practice', 'words', 'tricky', 'progress', 'games', 'look', 'settings']);
-  assert.equal(open.find((r) => r.id === 'tricky').sub, '4 words');
-  const shut = CV.menuItems({ gid: 'g', hasGroup: true, gamesOpen: false, locked: true, tricky: 4 });
-  for (const id of ['practice', 'tricky', 'games']) { const r = shut.find((x) => x.id === id); assert.equal(r.closed, true, id); assert.equal(r.sub, 'Opens after your test', id); assert.equal(r.href, undefined, id); }
-  assert.ok(shut.find((r) => r.id === 'words').href, 'This week’s words stays open');
-  assert.equal(CV.menuItems({ hasGroup: false }).some((r) => r.id === 'games' || r.id === 'words'), false, 'no week, no week pages');
+test('the Menu: More practice shuts on a test day, with the reason; the other rows stay open (SB15)', async () => {
+  // a week whose test is due: every study job done, then the test day itself
+  let { d, g } = mk('2026-11-15', 5);
+  d = doneUpTo(d, g, ['hello', 'fix', 'games', 'story', 'practice'], '2026-11-19');
+  assert.equal(CV.menuLockedFor(d, '2026-11-20'), true, 'the test is due: locked');
+  assert.equal(CV.menuLockedFor(d, '2026-11-17'), false, 'before the test day: open');
+  assert.equal(CV.menuLockedFor(W.emptyDoc(), '2026-11-20'), false, 'no week: open');
+  const HV = await import('../site/js/home-views.js');
+  const html = (locked) => CV.menuRows({ locked, switchHref: 'https://acct.example/play?return=x' }).map((r) => HV.menuRowHtml({ href: r.href, title: r.title, ico: '', sub: r.sub, closed: r.closed, attr: ' data-row="' + r.id + '"' }));
+  const shut = html(CV.menuLockedFor(d, '2026-11-20'));
+  assert.deepEqual(CV.menuRows({ locked: true }).map((r) => r.id), ['switch', 'practice', 'games', 'settings']);
+  assert.match(shut[1], /^<div class="hm-mrow hm-mrow--shut" aria-disabled="true" data-row="practice">/);
+  assert.match(shut[1], /Opens after your test/);
+  assert.doesNotMatch(shut[1], /href=/, 'a closed row is not a link');
+  for (const i of [0, 2, 3]) { assert.match(shut[i], /^<a class="hm-mrow" href="/); assert.doesNotMatch(shut[i], /Opens after your test/); }
+  assert.match(html(false)[1], /^<a class="hm-mrow" href="#\/chapters"/, 'open: More practice is a link');
+  assert.equal(CV.menuLocked(), false, 'no saved week on this device: not locked');
 });
 
 test('My week: one row a day in a short week; the 7 jobs in order in a full one', () => {

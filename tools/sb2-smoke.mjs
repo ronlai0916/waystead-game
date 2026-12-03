@@ -52,8 +52,8 @@ let allowedLog = null; // H.allowLog(/regexp/): console lines a scene expects (t
 let storiesHidden = false; // the stories are approved in the repo: some scenes need them waiting
 const site = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, SITE).pathname);
-  const m = /^\/(spellbright|wordbright)\/(.*)$/.exec(path);
-  const base = m ? (m[1] === 'spellbright' ? 'site/' : 'wordbright/site/') : null;
+  const m = /^\/(spellbright|wordbright|home-assets)\/(.*)$/.exec(path);
+  const base = m ? (m[1] === 'spellbright' ? 'site/' : m[1] === 'home-assets' ? 'hub/site/home-assets/' : 'wordbright/site/') : null; // SB15: the one app manifest is the home page's
   let file = base ? ROOT + base + (m[2] || 'index.html') : null;
   if (file && existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (m && m[1] === 'spellbright' && overrides.has(m[2])) {
@@ -193,6 +193,8 @@ async function setClock(day, hour = 10) {
     globalThis.__said = [];
     globalThis.__lines = [];
     globalThis.Audio = class { constructor(u) { this.u = u; } play() { const m = /audio\\/(?:words|stories)\\/([^.?]+)/.exec(this.u); if (m) globalThis.__said.push(m[1]); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); } pause() {} };
+    // SB15 (D54b): the first-time guide would dim every home these scenes open; the players have had it, unless a scene sets sb.tourTest to see it
+    try { if (!localStorage.getItem('sb.tourTest')) for (const id of ['${CHILD}', '${CHILD2}', '${ADULT}']) if (!localStorage.getItem('sb.tour:' + id)) localStorage.setItem('sb.tour:' + id, '1'); } catch (e) { /* no storage */ }
     try { if (!${askRole} && !localStorage.getItem('sb.role:' + '${ADULT}')) localStorage.setItem('sb.role:' + '${ADULT}', JSON.stringify({ r: 'parent', at: 1 })); } catch (e) { /* no storage */ }
     try {
       const real = speechSynthesis.speak.bind(speechSynthesis);
@@ -647,8 +649,10 @@ scene('a missed week: the jobs catch up from the test date, then the test', asyn
   ok(/Do the next job/.test(await text('[data-job]')) && /5 jobs waiting/.test(await text('[data-job]')), 'the next job, not the test: ' + await text('[data-job]'));
   ok(/study\/hello$/.test(await ev('document.querySelector("[data-job]").getAttribute("href")')), 'Hello words first');
   ok(!/late|behind/i.test(await text()), 'kind words only');
-  ok(await ev('document.querySelectorAll("main .btn--primary").length') === 1, 'one main button on Today');
-  ok(await ev('document.querySelectorAll(".daystone--waiting, .daystone--todaywait").length') === 5, 'five waiting stones on the strip');
+  // D54: the Today tile's link is the one main action (the old green button became the tile)
+  ok(await ev('document.querySelectorAll("main .hm-today__link, main .btn--primary").length') === 1, 'one main action on Today');
+  // D54: the stones strip moved to My week (checked below); Today's progress bar says none of the five jobs is done
+  ok(await ev('document.querySelector("[data-pathcard]").getAttribute("aria-label")') === 'See my week: 0 of 5 jobs', 'the progress bar: none of five jobs done: ' + await ev('document.querySelector("[data-pathcard]").getAttribute("aria-label")'));
   await allViews('catchup-room');
   await go('#/words/g/g1/path');
   await until('document.querySelector(".pathrow2--waiting")', 'waiting jobs on My week');
@@ -970,17 +974,22 @@ scene('child home, path, Menu and Settings', async () => {
   await until('document.querySelector("[data-room=job]")', 'the home');
   step('the top bar: the mark and one labelled Menu');
   ok(/^Menu$/.test((await text('#child-menu')).trim()), 'a labelled Menu');
-  ok(await visible('.brand') && await visible('#child-menu'), 'the mark and Menu show');
+  // D54 (Main.dc.html): on Today the bar is the child's picture and "Hi, <name>", then Change user and Menu; the Waystead mark leaves it (it shows on inner pages)
+  ok(await visible('#child-who') && await visible('#child-switch') && await visible('#child-menu') && !await visible('.brand'), 'the picture and name, Change user and Menu show; the mark is on inner pages');
   for (const sel of ['.topbar__nav', '.allgames', '#player-slot', '#theme', '.foot']) ok(!await visible(sel), sel + ' is not shown to a child');
   ok((await rect('#child-menu')).h >= 48, 'Menu is at least 48 px high');
   step('home (SB5 Today): the day, the greeting, the day line, Read it to me, one button, the week stones link');
-  ok(/^Wednesday$/i.test((await text('.eyebrow')).trim()), 'the eyebrow: ' + await text('.eyebrow'));
+  ok(/^Today$/i.test((await text('.hm-today__label')).trim()), 'the Today tile label (D54): ' + await text('.hm-today__label'));
   ok(/Hello, Robin!/.test(await text('h1')) && /Day 3 of 7 · your test is on Monday/.test(await text('.today__sub')), 'the greeting and the day line: ' + await text('.today__sub'));
   ok(!await has('[data-pip]'), 'SB5: no Pip on Today');
   ok(/Game day/.test(await text('[data-job]')) && /6 games · about 15 minutes/.test(await text('[data-job]')), 'the button: ' + await text('[data-job]'));
-  ok(await has('[data-pathcard]') && /Game day: today, tap to start/.test(await ev('document.querySelector("[data-pathcard] .daystones").getAttribute("aria-label")')), 'the week stones link (SB5 Today): ' + await ev('document.querySelector("[data-pathcard]").outerHTML.slice(0, 200)'));
-  ok(await ev('document.querySelectorAll("[data-pathcard] .daystone").length') >= 3, 'the day stones');
-  ok(await ev('[...document.querySelectorAll("main a, main button")].every((e) => e.getBoundingClientRect().height >= 47)'), 'every tap target is 48 px high');
+  // D54: the stones moved to My week; Today carries a progress bar (jobs done of the week's jobs) that opens it
+  ok(await has('[data-pathcard]') && /^See my week: \d of \d jobs$/.test(await ev('document.querySelector("[data-pathcard]").getAttribute("aria-label")')), 'the progress bar links to My week: ' + await ev('document.querySelector("[data-pathcard]").getAttribute("aria-label")'));
+  ok(await has('[data-pathcard] .hm-prog__bar') && await ev('document.querySelectorAll("[data-tile]").length') === 6, 'the progress bar and the six tiles');
+  ok(await ev('[...document.querySelectorAll("main a, main button")].every((e) => e.getBoundingClientRect().height >= 43.5)'), 'every tap target is at least 44 px high (D54 boards)');
+  // the child's main actions keep the 48 px rule (47 allows for rounding): Start, the round tiles' circles, and the card's buttons when it shows
+  const bigOnes = await ev('(() => { const hs = []; for (const s of [".hm-today__start", "[data-taketest]", "[data-week-change]", ".hm-a2hs__no", ".hm-a2hs__yes", ".hm-tile__ico"]) for (const e of document.querySelectorAll(s)) hs.push(s + "=" + Math.round(e.getBoundingClientRect().height)); return hs; })()');
+  ok(bigOnes.some((x) => x.startsWith('.hm-today__start=')) && bigOnes.filter((x) => x.startsWith('.hm-tile__ico=')).length === 6 && bigOnes.every((x) => Number(x.split('=')[1]) >= 47), 'the main actions are at least 47 px high: ' + bigOnes.join(' '));
   await click('[data-hear]');
   const said1 = await ev('globalThis.__lines.at(-1)');
   ok(/Game day/.test(said1) || /Wednesday|Day 3 of 7/.test(said1), 'Read it to me reads the day: ' + said1);
@@ -1010,10 +1019,12 @@ scene('child home, path, Menu and Settings', async () => {
   ok(await ev('document.querySelector("[role=dialog]").getAttribute("aria-modal") === "true"'), 'aria-modal');
   ok(await ev('document.activeElement && document.activeElement.hasAttribute("data-close")'), 'focus moves in, to Close');
   ok(await ev('document.querySelector("main").hasAttribute("inert") && document.querySelector("header").hasAttribute("inert")'), 'the page behind is inert');
-  const rows = await ev('[...document.querySelectorAll("[role=dialog] .sheetrow")].map((e) => e.querySelector("b").textContent)');
-  ok(rows.join() === 'Today,Practice,This week’s words,Words to practise again,My progress,Games,Look and voice,Settings', 'the rows (SB5 Menu): ' + rows);
-  ok(/Extra words, any time/.test(await text('.sheetrow[data-row=practice]')) && await has('.sheetrow[data-row=practice][href="#/chapters"]'), 'Practice goes to the chapters');
-  ok(await has('.sheetrow[data-row=games][href$="/games"]'), 'Games is open');
+  // D54: picture header, four tiles (Day, Night, Voice, Help), then the rows, then Sign out
+  const rows = await ev('[...document.querySelectorAll("[role=dialog] [data-row] b")].map((e) => e.textContent)');
+  ok(rows.join() === 'Change user,More practice,All games,Settings', 'the Menu rows (D54): ' + rows);
+  ok(await ev('[...document.querySelectorAll("[role=dialog] .hm-mtile span")].map((e) => e.textContent).join()') === 'Day,Night,Voice,Help' && await has('[role=dialog] [data-signout]') && await has('[role=dialog] .hm-mhead .hm-face'), 'the picture, the four tiles and Sign out');
+  ok(/Year chapters and lists, any time/.test(await text('[data-row=practice]')) && await has('a[data-row=practice][href="#/chapters"]'), 'More practice goes to the chapters');
+  ok(await has('a[data-row=games][href="../"]') && /\/play\?return=/.test(await ev('document.querySelector("[data-row=switch]").getAttribute("href")')), 'All games is open; Change user goes to the account');
   await allViews('child-menu');
   await key('Escape');
   await until('!document.querySelector("[role=dialog]")', 'Escape closes it');
@@ -1027,7 +1038,7 @@ scene('child home, path, Menu and Settings', async () => {
   step('Settings');
   await click('#child-menu');
   await until('document.querySelector("[role=dialog]")', 'the sheet');
-  await click('.sheetrow[data-row=settings]');
+  await click('[data-row=settings]');
   await until('document.querySelector("[data-settings]")', 'Settings');
   ok(!await has('[role=dialog]'), 'the sheet closed on the way');
   ok(/Grown-ups/.test(await text()) && /My account/.test(await text()) && /Sign out/.test(await text()) && /About and licence/.test(await text()), 'the rows (SB5 Settings): ' + await text());
@@ -1039,7 +1050,7 @@ scene('child home, path, Menu and Settings', async () => {
   step('Look and voice (SB5: its own page, from the Menu)');
   await click('#child-menu');
   await until('document.querySelector("[role=dialog]")', 'the sheet');
-  await click('.sheetrow[data-row=look]');
+  await click('#child-sheet [data-voice-tile]'); // D54: Voice is a tile in the Menu; it opens the page with the looks and the voices
   await until('document.querySelector("[data-looksettings]")', 'Look and voice');
   ok(await ev('document.querySelectorAll("[data-looks] [data-choice]").length') === 4, 'the four looks');
   await click("[data-looks] [data-choice=night]");
@@ -1058,8 +1069,9 @@ scene('child menu while the test is due, and the test keyboard', async () => {
   await noWord('the home on test day');
   await click('#child-menu');
   await until('document.querySelector("[role=dialog]")', 'the sheet');
-  ok(/Opens after your test/.test(await text('[data-row=games]')), 'the closed line (SB5): ' + await text('[data-row=games]'));
-  ok(!await has('a[data-row=games]'), 'Games is not a link');
+  // D54 (SignOut.dc.html): the Menu is Change user, More practice, All games, Settings; All games is another site and stays open, More practice shuts while a test is due
+  ok(/Opens after your test/.test(await text('[data-row=practice]')), 'the closed line (SB5): ' + await ev('document.querySelector("[data-row=practice]").outerHTML'));
+  ok(!await has('a[data-row=practice]') && await has('a[data-row=games][href="../"]') && await has('a[data-row=switch]') && await has('a[data-row=settings]'), 'More practice is not a link; All games, Change user and Settings stay open');
   ok(/Hear it/.test(await text('[data-hear-line]')), 'Hear it');
   await click('[data-hear-line]');
   ok(await ev('globalThis.__lines.at(-1)') === 'Test first, then games.', 'the line is read');
@@ -1321,22 +1333,22 @@ scene('More practice: Chapters, Pick words, Tricky words, Progress, My word numb
   await open(plus(2), '#/');
   await click('#child-menu');
   await until('document.querySelector("[role=dialog]")', 'the sheet');
-  const rows = await ev('[...document.querySelectorAll("[role=dialog] .sheetrow")].map((e) => e.querySelector("b").textContent)');
-  ok(rows.join() === 'Today,Practice,This week’s words,Words to practise again,My progress,Games,Look and voice,Settings', 'the eight Menu rows (SB5): ' + rows);
-  ok((await rect('.sheetrow[data-row=practice]')).h >= 48, 'the row is 48 px high');
+  const rows = await ev('[...document.querySelectorAll("[role=dialog] [data-row] b")].map((e) => e.textContent)');
+  ok(rows.join() === 'Change user,More practice,All games,Settings', 'the Menu rows (D54): ' + rows);
+  ok((await rect('[data-row=practice]')).h >= 48, 'the row is 48 px high');
   await allViews('child-menu-8');
-  await click('.sheetrow[data-row=practice]');
+  await click('[data-row=practice]');
   await until('document.querySelector(".stonelink")', 'the chapters page (SB5: Practice, the year stones)');
   ok(/^Practice$/.test((await text('main h1')).trim()) || /Practice/.test(await text('.eyebrow, main h1, .pagehead')), 'its heading');
   ok(await visible('#child-menu') && await visible('[data-backlink]'), 'the Menu and the inline Today link');
   ok(await ev('[...document.querySelectorAll("main a")].filter((a) => a.getBoundingClientRect().width).every((a) => a.getBoundingClientRect().height >= 48 && a.getBoundingClientRect().width >= 48)'), 'the links are at least 48 px');
   await allViews('child-chapters');
   // SB5: Words to practise again and My progress are Menu rows (Practice has the year stones); each opens its page, and Today link / Back goes home
+  // D54: the Menu has no Tricky words or My progress rows; More practice carries them as its quiet rows, and My stars is a tile on the home
   for (const [row, href] of [['tricky', '#/tricky'], ['progress', '#/progress']]) {
-    await go('#/');
-    await click('#child-menu');
-    await until('document.querySelector("[role=dialog]")', 'the sheet');
-    await click('.sheetrow[data-row=' + row + ']');
+    await go('#/chapters');
+    await until('document.querySelector("a[href=\\"' + href + '\\"]")', 'the quiet row to ' + href);
+    await click('a[href="' + href + '"]');
     await until('location.hash === ' + q(href) + ' && document.querySelector("main h1")', href);
     await click('#child-back');
     await until('location.hash === "#/" || location.hash === ""', 'back home from ' + href);
@@ -2049,7 +2061,8 @@ scene('week choice: two weeks, Change, the sheet, and everything follows', async
   ok(/Hello, Robin!/.test(await text('h1')) && /Today: 3 jobs\./.test(await text('.today__sub')), 'Week one sentence (SB5 Today): ' + await text('.today__sub'));
   ok((await rect('[data-week-change]')).h >= 48 && /^Change$/.test((await text('[data-week-change]')).trim()), 'Change is a 48 px button');
   ok(await ev('document.querySelector("[data-week-change]").tagName') === 'BUTTON', 'a real button');
-  ok(await ev('document.querySelector(".weekline").getBoundingClientRect().bottom <= document.querySelector(".btn--hero").getBoundingClientRect().top'), 'the line is above the big button');
+  // D54: the Week line and Change sit under the Today tile (the tile is the big button now)
+  ok(await ev('document.querySelector(".weekline").getBoundingClientRect().top >= document.querySelector(".hm-today").getBoundingClientRect().bottom - 1'), 'the Week line is under the Today tile');
   await allViews('week-home');
   step('the sheet: a real dialog');
   await click('[data-week-change]');
@@ -2106,9 +2119,12 @@ scene('week choice: two weeks, Change, the sheet, and everything follows', async
   await until('document.querySelector("[data-room=job]")', 'home');
   await click('#child-menu');
   await until('document.querySelector("[role=dialog]")', 'the Menu');
-  ok(await has('.sheetrow[data-row=words][href="#/words/g/g2"]'), 'My words opens Week two');
-  ok(await has('.sheetrow[data-row=games][href^="#/words/g/g2/"]'), 'Games is Week two\'s');
-  await click('.sheetrow[data-row=words]');
+  // D54: My words and Meanings are tiles on the home; the Menu is Change user, More practice, All games
+  await click('[data-close]');
+  await until('!document.querySelector("[role=dialog]")', 'the Menu closed');
+  ok(await has('a[data-tile=words][href="#/words/g/g2"]'), 'the My words tile opens Week two');
+  ok(await has('a[data-tile=meanings][href^="#/words/g/g2/"]'), 'the Meanings tile is Week two\'s games');
+  await click('[data-tile=words]');
   await until('document.querySelector("[data-weekpage]")', 'My week');
   ok(/Week two/.test(await text('[data-weekpage]')) && /Game day/.test(await text('[data-job]')), 'the week page is Week two (SB5: its name is in Study this week): ' + (await text('[data-weekpage]')).slice(0, 200));
   ok(/Week one/.test(await text('[data-other-weeks]')) && /Other weeks/.test(await text('[data-other-weeks]')), 'the other week has an Other weeks tile');
@@ -2178,7 +2194,7 @@ scene('week choice: one test due while another week is chosen', async () => {
   await until('document.querySelector("[data-room]")', 'the home');
   ok(/Week:\s*Week two/.test(await text('.weekline')), 'Week two is shown');
   ok(/Your test for Week one is ready/.test(await text('[data-taketest]')), 'the line: ' + await text('[data-taketest]'));
-  ok(/Do it when you like/.test(await text('[data-taketest]')) && (await rect('[data-taketest]')).h >= 48, 'the test tile, 48 px');
+  ok(/Take the test/.test(await text('[data-taketest]')) && (await rect('[data-taketest]')).h >= 48, 'the test row on the Today tile (D54: "Take the test"), 48 px');
   ok((await ev('document.querySelector("[data-taketest]").getAttribute("href")')) === '#/words/g/g1/test', 'it goes to Week one\'s test');
   await noWordsOf(WORDS, 'the home');
   await allViews('week-home-due');
@@ -2200,9 +2216,7 @@ scene('week choice: one test due while another week is chosen', async () => {
   await noWordsOf(WORDS, 'the path');
   await click('#child-back');
   await until('document.querySelector("[data-room]")', 'home');
-  await click('#child-menu');
-  await until('document.querySelector("[role=dialog]")', 'the Menu');
-  await click('.sheetrow[data-row=words]');
+  await click('[data-tile=words]');
   await until('document.querySelector("[data-weekpage]")', 'My week');
   ok(/Week two/.test(await text('[data-weekpage]')), 'My week is Week two');
   await noWordsOf(WORDS, 'My week');
@@ -2553,7 +2567,8 @@ async function seedFront(docs, kids, day = plus(2), who = adultMe) {
   acct.who = who;
   setKids(kids);
   for (const [id, d] of docs) acct.put(id, 'spellbright', 'words', d);
-  await open(day, '#/');
+  // D54: a parent's #/ is the tile home (SB15 scenes); the full "This week at a glance" cards live on at #/grownups, unchanged, and these scenes keep checking their rules there
+  await open(day, '#/grownups');
   await until('document.querySelector("[data-child],[data-first]")', 'the front page');
 }
 const primaries = () => ev('[...document.querySelectorAll("main .btn--primary")].map((e) => e.textContent.replace(/\\s+/g, " ").trim())');
@@ -2565,7 +2580,7 @@ scene('front page (adult): two children, one green Set a week bar, stable order'
   storiesHidden = true;
   try {
     await seedFront([[CHILD, childWeek()], [CHILD2, wrenWeek()]], KIDS2);
-    ok(!await has('[data-room]') && /^#\/?$/.test(await ev('location.hash')), 'the adult\'s #/ is the week at a glance, not the chapters or a room');
+    ok(!await has('[data-room]') && !await has('[data-parent-home]') && await ev('location.hash') === '#/grownups', 'the adult\'s #/grownups is the full week at a glance (D54: #/ is the tile home), not a room');
     ok(/Wednesday 4 November/i.test(await text('[data-date]')), 'a date eyebrow: ' + await text('[data-date]'));
     ok(/^Your children$/.test((await text('main h1')).trim()), 'the page is Your children: ' + await text('main h1'));
     ok((await primaries()).join('|') === 'Set a week', 'one green button, Set a week: ' + await primaries());
@@ -2643,21 +2658,24 @@ scene('front page (adult): five children get one compact row each; no children s
 
 scene('adult bar: the mark with Grown-ups, Menu, the account chip; one row at 390; the old bar is gone', async () => {
   await seedFront([[CHILD, childWeek()], [CHILD2, wrenWeek()]], KIDS2);
+  await go('#/'); // the front page (the tile home), where the bar has no Back arrow
+  await until('document.querySelector("[data-parent-home]")', 'the tile home');
   await width(1280, 800);
   ok(await ev('document.body.classList.contains("is-adult") && !document.body.classList.contains("is-child")'), 'the adult chrome');
   ok(/Grown-ups/i.test(await text('.brand')) && await visible('.brand__tag'), 'the mark with a Grown-ups tag');
   ok(await ev('document.querySelector(".brand").getAttribute("href")') === '#/', 'one link to the front page');
   ok(await visible('#adult-menu-btn') && await visible('#adult-chip'), 'Menu and the chip');
-  ok(await ev('[...document.querySelectorAll(".topbar a, .topbar button")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; }).length') === 3, 'three controls in the bar');
+  ok(await ev('[...document.querySelectorAll(".topbar a, .topbar button")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; }).length') === 4, 'four controls in the bar (D54: the mark, Menu, Change user and the account chip): ' + await ev('[...document.querySelectorAll(".topbar a, .topbar button")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; }).map((e) => e.id || e.className).join()'));
+  ok(await visible('#adult-switch') && (await rect('#adult-switch')).w >= 44, 'Change user is in the bar and 44 px wide');
   for (const sel of ['#theme', '.allgames', '#player-slot', '.navmenu']) ok(!await visible(sel), sel + ' has left the adult bar');
   ok(await ev('getComputedStyle(document.querySelector(".topbar__nav")).display') !== 'none', 'the nav is never display: none');
   ok(await ev('document.querySelector("#adult-menu-btn").getAttribute("aria-controls")') === 'adult-menu-panel' && await ev('document.querySelector("#adult-chip").getAttribute("aria-controls")') === 'adult-account-panel', 'aria-controls');
   ok(/Sam/.test(await text('#adult-chip')) && await ev('document.querySelector("#adult-chip").getAttribute("aria-label")') === 'Sam. Account menu', 'the chip shows the name, labelled');
   for (const w of [390, 360]) {
     await width(w, 844);
-    const m = await ev('(() => { const i = document.querySelector(".topbar__inner"), ks = [...i.querySelectorAll(".brand, #adult-menu-btn, #adult-chip")].map((e) => e.getBoundingClientRect()); return { h: i.getBoundingClientRect().height, tops: ks.map((r) => Math.round(r.top)), right: Math.max(...ks.map((r) => r.right)), over: document.documentElement.scrollWidth - innerWidth, name: getComputedStyle(document.querySelector(".adultchip__name")).display, tag: getComputedStyle(document.querySelector(".brand__tag")).display, chipW: ks[2].width }; })()');
+    const m = await ev('(() => { const i = document.querySelector(".topbar__inner"), ks = [...i.querySelectorAll(".brand, #adult-menu-btn, #adult-switch, #adult-chip")].map((e) => e.getBoundingClientRect()); return { h: i.getBoundingClientRect().height, tops: ks.map((r) => Math.round(r.top)), right: Math.max(...ks.map((r) => r.right)), over: document.documentElement.scrollWidth - innerWidth, name: getComputedStyle(document.querySelector(".adultchip__name")).display, tag: getComputedStyle(document.querySelector(".brand__tag")).display, chipW: ks[3].width, switchW: ks[2].width }; })()');
     ok(m.h < 70 && new Set(m.tops).size <= 2 && m.right <= w && m.over <= 0, 'one row at ' + w + ': ' + JSON.stringify(m));
-    ok(m.name === 'none' && m.chipW >= 44, 'the chip is the avatar only on a phone: ' + JSON.stringify(m));
+    ok(m.name === 'none' && m.chipW >= 44 && m.switchW >= 44, 'the chip is the avatar only on a phone, and Change user is 44 px: ' + JSON.stringify(m));
   }
   step('an account with no name');
   await seedFront([], [], plus(2), { ...adultMe, displayName: '' });
@@ -3230,6 +3248,8 @@ if (existsSync(join(ROOT, 'tools/smoke-sb12'))) for (const f of readdirSync(join
 if (existsSync(join(ROOT, 'tools/smoke-sb13'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb13')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb13', f)))).default(H);
 // SB14: tools/smoke-sb14/*.mjs ('SB14 study: ...'): the old chapter pages use the new card; no dictionary sentence for a child.
 if (existsSync(join(ROOT, 'tools/smoke-sb14'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb14')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb14', f)))).default(H);
+// SB15: tools/smoke-sb15/*.mjs ('SB15 homes: ...'): the tile homes, Change user, the Menu, the first-time guide and Add to Home Screen.
+if (existsSync(join(ROOT, 'tools/smoke-sb15'))) for (const f of readdirSync(join(ROOT, 'tools/smoke-sb15')).filter((n) => n.endsWith('.mjs')).sort()) (await import(pathToFileURL(join(ROOT, 'tools/smoke-sb15', f)))).default(H);
 
 // ---- run ------------------------------------------------------------------------------------
 let failed = 0;

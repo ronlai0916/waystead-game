@@ -96,6 +96,12 @@ const UI = [['--sb', '--surface-2'], ['--stone-edge', '--surface'], ['--sb', '--
   ['--tile-edge', '--tray-bg'], ['--tile-edge', '--bg'], ['--gap-edge', '--gap-bg'], ['--gap-edge', '--surface'], ['--glow', '--tray-bg'],
   // SB4-WP13: a text field's edge and an unticked box's edge, on the page, the card and the pale surface (a control boundary, WCAG 1.4.11)
   ['--field-edge', '--bg'], ['--field-edge', '--surface'], ['--field-edge', '--surface-2']];
+// SB15 (D54), the tile homes: the tile colours with their label, the Today tile (title, detail, Start), the pills, the grown-up's soft cards
+const HOMES = ['spell', 'word', 'comp', 'mean', 'words', 'stars', 'help'].map((n) => ['--tn-fg', `--tn-${n}`]);
+const HOMES_TEXT = [...HOMES, ['--today-fg', '--today-bg'], ['--today-muted', '--today-bg'], ['--today-btn-fg', '--today-btn-bg'], ['--pill-fg', '--pill-bg'],
+  ['--text', '--soft-plum'], ['--text', '--soft-indigo'], ['--text', '--soft-terra'], ['--warn-fg', '--soft-terra'], ['--warn-fg', '--surface'], ['--warn-fg', '--bg'], ['--text', '--surface-2'],
+  ['--welcome-btn-fg', '--welcome-btn-bg'], ['--text', '--surface']];
+const HOMES_UI = [['--today-fill', '--today-track'], ['--streak-star', '--surface'], ['--field-edge', '--pill-bg']];
 // The "Best 7/11" pill: dark amber by day, Amber at night.
 const WARM = { garden: ['--amber-700', '--warm-soft'], paint: ['--amber-700', '--warm-soft'], night: ['--amber', '--warm-soft'] };
 
@@ -108,8 +114,8 @@ for (const [style, t] of Object.entries(STYLES)) {
         if (r < min) low.push(`${fg} on ${bg}: ${r.toFixed(2)}:1 (needs ${min})`);
       }
     };
-    check([...TEXT, ...CARD_TEXT, WARM[style]], 4.5);
-    check([...UI, ...CARD_UI], 3);
+    check([...TEXT, ...CARD_TEXT, ...HOMES_TEXT, WARM[style]], 4.5);
+    check([...UI, ...CARD_UI, ...HOMES_UI], 3);
     assert.deepEqual(low, []);
   });
 }

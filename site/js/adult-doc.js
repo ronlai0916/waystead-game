@@ -13,7 +13,7 @@ export function adultName(player) {
 /** What the chip shows: the name with its initial, or "Your account" with a person glyph. */
 export function chipView(player) {
   const n = adultName(player);
-  return { named: !!n, label: n || ACCOUNT_LABEL, initial: n ? n.slice(0, 1).toUpperCase() : '', aria: (n || ACCOUNT_LABEL) + '. Account menu' };
+  return { named: !!n, label: n || ACCOUNT_LABEL, initial: n ? n.slice(0, 1).toUpperCase() : '', aria: (n || ACCOUNT_LABEL) + '. Account menu', avatar: player && typeof player.avatar === 'string' ? player.avatar : '' };
 }
 
 /** More practice's helper line, from the years that are live (SB4-WP9): "Year 3 to Year 6 chapters", or "Year 1 to Year 6 chapters" once Year 1 is live. */

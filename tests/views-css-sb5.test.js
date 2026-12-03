@@ -11,7 +11,7 @@ const css = [...readdirSync(root('site/css')).filter((f) => f.endsWith('.css')).
 const inCss = new Set([...css.matchAll(/\.([A-Za-z_][\w-]*)/g)].map((m) => m[1]));
 const FILES = ['views.js', 'child-views.js', 'front-views.js', 'study-views.js', 'words-views.js', 'games-views.js', 'adult-chrome.js'];
 // markers and wrappers with nothing to style (the page or the list item is styled by its parent or by its modifiers)
-const HOOKS = new Set(['pathrow2', 'frontout', 'practice__one', 'weekpage', 'nopic', 'job--test', 'adultpanel--menu', 'adultpanel--account']);
+const HOOKS = new Set(['pathrow2', 'frontout', 'practice__one', 'weekpage', 'nopic', 'job--test', 'adultpanel--menu', 'adultpanel--account', 'hm--child']);
 
 test('every class in my views has a CSS rule (or is a listed hook)', () => {
   const missing = [];

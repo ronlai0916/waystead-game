@@ -56,6 +56,34 @@
   --star-dot: rgba(255, 255, 255, 0.7);
   --badge-fg: #1B1A20;
 
+  /* SB15 (D54), the tile homes at night: light tiles with dark labels, a light Today tile, dark soft cards */
+  --tn-fg: #11133A;
+  --tn-spell: #C9A6F2;
+  --tn-word: #94A3F2;
+  --tn-comp: #F0A07C;
+  --tn-mean: #7ED0A3;
+  --tn-words: #E8BC6A;
+  --tn-stars: #85BCE6;
+  --tn-help: #BDB8AE;
+  --today-bg: #CDB9F3;
+  --today-fg: #1B1340;
+  --today-muted: #2E2158;
+  --today-track: #A68DDA;
+  --today-fill: #1B1340;
+  --today-btn-bg: #1B1340;
+  --today-btn-fg: #FFFFFF;
+  --pill-bg: #1B1E52;
+  --pill-fg: #F3F1FF;
+  --pill-edge: #353A7A;
+  --soft-plum: #2A2050;
+  --soft-indigo: #1E2445;
+  --soft-terra: #3A2430;
+  --warn-fg: #F2B193;
+  --streak-star: #FFD45C;
+  --welcome-btn-bg: #F0A07C;
+  --welcome-btn-fg: #11133A;
+  --tour-ring: #FFD45C; /* the first-time guide's ring around what it is showing */
+
   /* Night versions of the other Waystead colours */
   --sb: #C9A6F2;
   --sb-soft: #2A2050;

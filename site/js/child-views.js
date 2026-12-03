@@ -14,10 +14,14 @@ import { CHOICES, currentChoice, choose } from './thememenu.js';
 import { announce } from './daystyle.js';
 import { getWeek, setWeek } from './week-choice.js';
 import { esc, ICON } from './ui.js';
-import { childYear, playerName } from './who.js';
+import { childYear, playerName, playerAvatar, kind as whoKind } from './who.js';
 import * as G from './games-doc.js';
 import * as SENT from './sentences-data.js';
-import { accountOrigin } from './account/config.js';
+import { accountOrigin, switchUrl, signOutUrl } from './account/config.js';
+import * as H from './home-doc.js'; // SB15 (D54): the tile home's rules
+import * as HV from './home-views.js';
+import { a2hsCardWanted, wireA2hs, a2hsRowWanted, openA2hs } from './a2hs.js'; // SB15 (D54b): Add to Home Screen
+import { startTourFor } from './tour.js'; // SB15 (D54b): the first-time guide
 import * as K from './sbs-week-doc.js';
 import * as Su from './setup-doc.js';
 import * as SD from './session-doc.js';
@@ -280,7 +284,6 @@ export function childHome(main) {
   const t = todayText({ g, st, day, year, jobs, testStarted, sbs: sbsWay, score: st && st.status === 'done' ? score : null, next: nextJob,
     finishedLine: sbsWay && SD.afterTime(setupNow, hhmmNow()) ? 'Spelling is finished for today.' : '' });
   const locked = St.dueGroups(d, day).length > 0; // a test is due: Practice, Words to practise again and Games stay shut until it is done
-  const tricky = S.trickyWords().length;
   const setBy = g ? C.setByLine(g.id, byCached(S.readSetup())) : '';
   const href = { job: g && r.step ? stepHref(d, g, r.step.id, day) : '#/chapters', next: g && t.next ? stepHref(d, g, t.next, day) : '#/', wordbright: '../wordbright/', practice: '#/chapters', tricky: '#/tricky' }[t.to];
   const attr = t.to === 'job' ? ' data-job' : t.to === 'wordbright' ? ' data-wordbright' : '';
@@ -291,7 +294,7 @@ export function childHome(main) {
   // Things waiting: another week's test, a job in another week, a Big test. One shows as a row; two or more behind one row and a sheet.
   const things = [];
   const due = pick.due[0];
-  if (due) things.push({ id: 'test', text: 'Your test for ' + due.name + ' is ready', sub: 'Do it when you like', href: groupHref(due.id) + '/test', attr: ' data-taketest' });
+  if (due) things.push({ id: 'test', text: 'Your test for ' + due.name + ' is ready.', sub: 'Take the test', href: groupHref(due.id) + '/test', attr: ' data-taketest' });
   else if (pick.next) things.push({ id: 'week', text: pick.next.name + ' has a job waiting', sub: 'Go to that week', week: pick.next.id, attr: ' data-nextweek' });
   // SB10 (D43): a sitting that stopped before its meaning game: the game is still owed, so Today says so and goes straight back to it (the stone may be done by now)
   const owedStep = g && sbsWay && !SD.afterTime(setupNow, hhmmNow()) ? ['hello', 'fix', 'practice'].find((step) => Owed.readOwed(deviceStorage(), S.currentPlayer() || '', g.id, step).length >= 2 && K.canOpen(d, g, step, day, setupNow)) : '';
@@ -304,7 +307,8 @@ export function childHome(main) {
   const thingsHtml = things.length === 1 ? '<div class="today__things">' + thing(things[0]) + '</div>'
     : things.length > 1 ? '<div class="today__things"><button type="button" class="sheetrow tile" data-things aria-haspopup="dialog"><span class="sheetrow__text"><b>' + things.length + ' things waiting</b></span><span class="sheetrow__go" aria-hidden="true">' + SVG.chevron + '</span></button></div>' : '';
   const back = r.hideWords ? '' : (r.comeBack || []).map((x) => '<a class="linkbtn" href="' + comeBackHref(g, x.word, x.flow) + '" data-comeback>Come back to this: ' + esc(x.word) + '</a>').join('');
-  const stones = g && st ? '<a class="seeweek" href="' + groupHref(g.id) + '/path" data-pathcard aria-label="See my week">' + stonesHtml(st.steps, day) + '</a>' : '';
+  const prog = g && st ? H.jobsProgress(st) : null; // SB15: the bar is jobs done of the week's jobs; it opens My week (the stones live there)
+  const stones = g && st ? (prog ? HV.progressHtml(prog, groupHref(g.id) + '/path') : '<a class="hm-prog hm-prog--plain" href="' + groupHref(g.id) + '/path" data-pathcard aria-label="See my week"><span class="hm-prog__text">See my week</span></a>') : '';
   const player = S.currentPlayer() || '';
   const sayChoices = [t.line, t.sub, t.ask, t.choices ? t.choices[0] + ', or ' + t.choices[1].replace(/^(Play|Start)/, (m) => m.toLowerCase()) + '.' : ''].filter(Boolean).join(' ');
   let say = t.ask ? sayChoices : [t.line, t.sub, t.big + '.', t.bigSub].filter(Boolean).join(' ');
@@ -320,21 +324,24 @@ export function childHome(main) {
       : '<a class="btn btn--ghost today__byelink" href="' + esc(href) + '" data-wordbright>' + esc(t.choices[1]) + '</a>') + '</div>';
   const byeNow = !!t.ask && byeSeen(deviceStorage(), player, day);
   if (byeNow) say = startNext ? t.bye + ' ' + t.choices[1] + '.' : t.bye;
-  const mainHtml = t.ask ? '<div class="today__ask-wrap" data-askwrap>' + (byeNow ? byeHtml() : choicesHtml()) + '</div>'
-    : '<a class="btn btn--primary btn--hero today__big" href="' + esc(href) + '"' + attr + '>' + SVG.play + '<span class="today__bigtext"><b>' + esc(t.big) + '</b><small>' + esc(t.bigSub) + '</small></span></a>';
-  const practiceTile = tileHtml({ href: '#/chapters', icon: SVG.practice, title: 'Practice', sub: g ? 'Year chapters and lists, any time' : 'Year chapters, one at a time', lock: locked && !!g, ...(locked && g ? { sub: 'Opens after your test' } : {}) });
-  const showTricky = !!g && st.status !== 'finished' && !(score && !t.big.startsWith('Practise the'));
-  const trickyTile = showTricky ? tileHtml({ href: '#/tricky', icon: SVG.again, title: 'Words to practise again', sub: locked ? 'Opens after your test' : tricky ? plural(tricky, 'word') : 'None yet', lock: locked }) : '';
-  main.innerHTML = '<section class="wrap page room childhome today" data-room="' + r.status + '">'
+  const head = H.todayHead(t);
+  const mainHtml = t.ask ? '<p class="hm-today__title today__sub" data-title>' + esc(head.title) + '</p><div class="today__ask-wrap" data-askwrap>' + (byeNow ? byeHtml() : choicesHtml()) + '</div>'
+    : '<a class="hm-today__link today__big" href="' + esc(href) + '"' + attr + '><span class="hm-today__title" data-title>' + esc(head.title) + '</span>' + (head.detail ? '<span class="hm-today__detail">' + esc(head.detail) + '</span>' : '') + '</a>'
+      + '<p class="today__sub"' + (st && st.catchUp ? ' data-catchup' : '') + '>' + esc(t.sub) + '</p>';
+  const tiles = H.childTiles({ gid: g ? g.id : '', wordsGid: pick.chosen && g ? g.id : '', locked });
+  const streak = HV.streakHtml(H.streakDays(d, day), g && day < g.test ? 'Test day is ' + testWhen(g, day) + '.' : '');
+  const a2 = a2hsCardWanted();
+  const startPill = t.ask ? '' : '<span class="hm-today__start" aria-hidden="true">' + H.startWord(t.to) + '</span>';
+  main.innerHTML = '<section class="wrap page room childhome hm hm--child" data-room="' + r.status + '">'
     + (takeSaved() ? '<p class="savedline" role="status" data-saved>' + C.SAVED_LINE + '</p>' : '')
-    + '<div class="today__l"><div class="today__head"><p class="eyebrow">' + esc(C.weekdayName(day) + (setBy ? ' · ' + setBy : '')) + '</p>'
-    + '<h1 class="today__hello">' + (name ? 'Hello, ' + esc(name) + '!' : 'Hello!') + '</h1></div>'
-    + (sbsWay && g ? '<p class="sbs-tag" data-sbs-tag>Step by step</p>' : '') + weekLine + shortLine + stones
-    + '<div class="today__subrow"' + (st && st.catchUp ? ' data-catchup' : '') + '><p class="today__sub">' + esc(t.sub) + '</p>'
+    + '<h1 class="hm-sr today__hello">' + (name ? 'Hello, ' + esc(name) + '!' : 'Hello!') + '</h1>'
+    + '<div class="hm__left">' + (sbsWay && g ? '<p class="sbs-tag" data-sbs-tag>Step by step</p>' : '')
+    + '<section class="hm-today" aria-label="Today" data-today data-tour="today"><div class="hm-today__top"><p class="hm-today__label">Today' + (setBy ? ' · ' + esc(setBy) : '') + '</p>'
     + '<button type="button" class="btn btn--ghost hearit hearit--icon" data-hear title="Read it to me" aria-label="Read it to me: ' + esc(t.sub) + '">' + SVG.say + '<span class="hearit__t">Read it to me</span></button></div>'
-    + thingsHtml + (back ? '<div class="comeback">' + back + '</div>' : '') + '</div>'
-    + '<div class="today__r">' + mainHtml
-    + practiceTile + trickyTile + '</div></section>' + todayFoot(startNext);
+    + mainHtml + shortLine
+    + '<div class="today__subrow"></div>' + stones + startPill + thingsHtml + '</section>'
+    + weekLine + (back ? '<div class="comeback">' + back + '</div>' : '') + streak + (a2 ? HV.a2hsCardHtml() : '') + '</div>'
+    + '<div class="hm__right">' + HV.homeTilesHtml(tiles, 'Games and my things') + '</div></section>' + todayFoot(startNext);
   main.querySelector('[data-hear]').addEventListener('click', () => sayLine(say));
   const byeBtn = main.querySelector('[data-bye-choice]');
   if (byeBtn) byeBtn.addEventListener('click', () => { // D34: "Come back tomorrow" -> the quiet goodbye, remembered for this player and this day only
@@ -355,11 +362,14 @@ export function childHome(main) {
     const w = el.closest('[data-go-week]');
     if (w) { setWeek(w.dataset.goWeek); childHome(main); const b = main.querySelector('[data-week-change]'); if (b) b.focus(); }
   } }));
+  const stopA2 = wireA2hs(main, (root) => root.querySelector('.hm__left'));
   const saved = main.querySelector('[data-saved]');
   if (saved) setTimeout(() => saved.remove(), 6000);
   if (g) onTheGo(g.id, g.words); // SB13 (D51): the week's missing cards and pictures, made in the background (a maker family only)
   if (g) warmStatements(g.words, { origin: accountOrigin(location), storage: (() => { try { return localStorage; } catch (e) { return null; } })(), playerId: S.currentPlayer() || '' });
-  return () => stop();
+  // only a known child gets Ottie: an adult before /api/me answers (kind 'unknown') must not use up their own guide
+  const tour = whoKind() === 'child' ? startTourFor(main, { kind: 'child' }) : null;
+  return () => { if (tour) tour.close(); stopA2(); stop(); };
 }
 
 /* ------------------------------------------------------------ My week --- */
@@ -577,13 +587,13 @@ export function closeMenu(returnFocus = true) {
 }
 
 /** The shared bottom sheet: a title, Close, rows; the page behind cannot be reached; Escape closes; Tab stays inside. onPick(el) sees every tap on a row. */
-export function openSheet(opener, { title, body, cls = '', onPick = null, hearLine = '' }) {
+export function openSheet(opener, { title, body, cls = '', onPick = null, hearLine = '', headHtml = '' }) {
   if (sheet) return;
   const root = document.createElement('div');
   root.className = 'sheetlayer';
   root.innerHTML = '<div class="sheetback" data-sheet-back></div>'
     + '<div class="sheet' + (cls ? ' ' + cls : '') + '" id="child-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><span class="sheet__grip" aria-hidden="true"></span>'
-    + '<div class="sheet__head"><h2 id="sheet-title">' + esc(title) + '</h2><button type="button" class="btn btn--ghost sheet__close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>'
+    + (headHtml || '<div class="sheet__head"><h2 id="sheet-title">' + esc(title) + '</h2><button type="button" class="btn btn--ghost sheet__close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>')
     + '<div class="sheet__rows">' + body + '</div></div>';
   document.body.append(root);
   // The page behind can't be reached: no tab, no tap, nothing read out.
@@ -613,35 +623,53 @@ export function openSheet(opener, { title, body, cls = '', onPick = null, hearLi
   root.querySelector('[data-close]').focus();
 }
 
-/**
- * The rows of the Menu (10, 10b): Today, Practice, This week's words, Words to practise again, My progress, Games, Settings.
- * While a test is due Practice, Words to practise again and Games are shut and say "Opens after your test".
- */
-export function menuItems({ gid = '', wordsGid = '', hasGroup = false, gamesOpen = true, locked = false, tricky = 0 }) {
-  const rows = [{ id: 'today', title: 'Today', sub: 'Your job for today', href: '#/', icon: SVG.home }];
-  rows.push(locked ? { id: 'practice', title: 'Practice', sub: SHUT, closed: true, icon: SVG.practice } : { id: 'practice', title: 'Practice', sub: 'Extra words, any time', href: '#/chapters', icon: SVG.practice });
-  if (hasGroup) rows.push({ id: 'words', title: 'This week’s words', sub: 'Job, results and quiz', href: wordsGid ? '#/words/g/' + encodeURIComponent(wordsGid) : '#/words', icon: SVG.list });
-  rows.push(locked ? { id: 'tricky', title: 'Words to practise again', sub: SHUT, closed: true, icon: SVG.again } : { id: 'tricky', title: 'Words to practise again', sub: tricky ? plural(tricky, 'word') : 'None yet', href: '#/tricky', icon: SVG.again });
-  rows.push({ id: 'progress', title: 'My progress', sub: 'Chapters you have passed', href: '#/progress', icon: SVG.eye });
-  if (hasGroup) rows.push(gamesOpen ? { id: 'games', title: 'Games', sub: 'Quick games with your words', href: '#/words/g/' + encodeURIComponent(gid) + '/games', icon: SVG.games } : { id: 'games', title: 'Games', sub: SHUT, closed: true, icon: SVG.games });
-  rows.push({ id: 'look', title: 'Look and voice', sub: 'Colours, reading aloud', href: '#/look', icon: SVG.look });
-  rows.push({ id: 'settings', title: 'Settings', sub: 'Switch player, account, sign out', href: '#/settings', icon: SVG.settings, quiet: true });
-  return rows;
-}
 const SHUT = 'Opens after your test';
+/** True while any week's test is due: the Menu's More practice row shuts, as the old Menu's Practice did (and the home's Spellbright tile). */
+export const menuLockedFor = (d, day) => St.dueGroups(d, day).length > 0;
+export const menuLocked = () => { try { return menuLockedFor(S.readWords(), today()); } catch (e) { return false; } };
+/** The Menu's rows (SignOut.dc.html): Change user, More practice (shut while a test is due), All games, Settings. -> [{ id, href, title, ico, sub, closed }] */
+export const menuRows = ({ locked = false, switchHref = '' } = {}) => [
+  { id: 'switch', href: switchHref, title: H.CHANGE_USER, ico: HV.ICO.swap, sub: 'Who is playing?', closed: false },
+  { id: 'practice', href: '#/chapters', title: 'More practice', ico: HV.ICO.star, sub: locked ? SHUT : 'Year chapters and lists, any time', closed: locked },
+  { id: 'games', href: '../', title: 'All games', ico: HV.ICO.tiles, sub: 'Waystead’s other games', closed: false },
+  { id: 'settings', href: '#/settings', title: 'Settings', ico: HV.ICO.settings, sub: 'Grown-ups, account, About this device', closed: false },
+];
 
+/** The day and night buttons' state: 'day' (a day style), 'night', or '' (Match device). */
+const lookState = () => { const c = currentChoice(); return c === 'night' ? 'night' : c === 'system' ? '' : 'day'; };
+/** The Menu's four tiles and the Match device row, as one block (drawn again when a look is chosen). */
+const lookBlock = () => HV.menuTilesHtml({ day: lookState(), voiceHref: '#/look', helpHref: '#/about' })
+  + '<button type="button" class="hm-mmatch" data-look="system" aria-pressed="' + (currentChoice() === 'system') + '">' + HV.ICO.sun + '<span>Match device</span></button>';
+
+/**
+ * SB15 (D54), the Menu (SignOut design): the picture and name, four small tiles (Day, Night, Voice, Help), then Change user, More practice and
+ * All games, Settings (quiet), and Sign out. The look tiles set the same choices as the look menu; Match device stays one tap away.
+ */
 export function openMenu(opener) {
   if (sheet) return;
-  const d = S.readWords();
-  const day = today();
-  const pick = C.weekChoice(d, day, getWeek());
-  const g = pick.group;
-  const rows = menuItems({ gid: g ? g.id : '', wordsGid: pick.chosen && g ? g.id : '', hasGroup: !!g, gamesOpen: g ? St.gamesOpen(d, g, day) : false, locked: St.dueGroups(d, day).length > 0, tricky: S.trickyWords().length });
-  const row = (x) => (x.closed
-    ? '<div class="sheetrow sheetrow--closed" data-row="' + x.id + '" aria-disabled="true"><span class="sheetrow__ico">' + x.icon + '</span><span class="sheetrow__text"><b>' + x.title + '</b><span>' + esc(x.sub) + '</span></span>'
-      + (x.id === 'games' ? '<button type="button" class="btn btn--quiet hearit" data-hear-line>' + SVG.hear + 'Hear it</button>' : '<span class="sheetrow__go" aria-hidden="true">' + ICON.lock + '</span>') + '</div>'
-    : '<a class="sheetrow' + (x.quiet ? ' sheetrow--quiet' : '') + '" href="' + x.href + '" data-row="' + x.id + '"><span class="sheetrow__ico">' + x.icon + '</span><span class="sheetrow__text"><b>' + x.title + '</b><span>' + esc(x.sub) + '</span></span><span class="sheetrow__go" aria-hidden="true">' + SVG.chevron + '</span></a>');
-  openSheet(opener, { title: 'Menu', cls: 'menusheet', body: rows.map(row).join(''), hearLine: C.GAMES_CLOSED });
+  const origin = accountOrigin(location);
+  const name = firstName(playerName());
+  const locked = menuLocked(); // a test is due: More practice is shut, as the home's Spellbright tile is
+  const rows = menuRows({ locked, switchHref: switchUrl(origin, location.href) });
+  // a test is due: the closed row says why, and a child who cannot read it yet can hear it (as the old Menu did)
+  const hear = locked ? '<button type="button" class="btn btn--ghost hearit" data-hear-line>' + SVG.say + '<span class="hearit__t">Hear it</span></button>' : '';
+  const body = '<div class="hm-mlooks" data-mlooks>' + lookBlock() + '</div>' + hear + '<div class="hm-mrows">'
+    + rows.map((r) => HV.menuRowHtml({ href: r.href, title: r.title, ico: r.ico, sub: r.sub, closed: r.closed, attr: ' data-row="' + r.id + '"' })).join('') + (a2hsRowWanted() ? HV.a2hsRowHtml() : '') + '</div>'
+    + HV.signOutHtml({ href: signOutUrl(origin, location.href), name: playerName(), avatar: playerAvatar() });
+  openSheet(opener, { title: 'Menu', cls: 'menusheet hm-menu', body, hearLine: locked ? C.GAMES_CLOSED : '', headHtml: HV.menuHeadHtml({ name: name || 'Menu', avatar: playerAvatar(), sub: H.familyLine('') }) });
+  const a2row = document.querySelector('#child-sheet [data-a2hs-row]');
+  if (a2row) a2row.addEventListener('click', () => { closeMenu(false); openA2hs(opener); });
+  const box = document.querySelector('#child-sheet [data-mlooks]');
+  if (box) box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-look]');
+    if (!b) return;
+    const id = b.dataset.look;
+    choose(id === 'day' ? S.getDayStyle() : id);
+    announce();
+    box.innerHTML = lookBlock();
+    const again = box.querySelector('[data-look="' + id + '"]');
+    if (again) again.focus();
+  });
 }
 
 /* ------------------------------------------------------- Which week? sheet --- */
@@ -671,6 +699,17 @@ export function applyChrome(child, path, pending = false) {
   body.classList.toggle('is-child', !!child);
   ['home', 'page', 'job'].forEach((m) => body.classList.toggle('chrome-' + m, mode === m));
   $('child-menu').hidden = !(mode === 'home' || mode === 'page');
+  // SB15 (D54): the picture and "Hi, <name>" on Today; Change user beside Menu on Today and on a page (the account's Who is playing? page, which comes back here)
+  const who = $('child-who');
+  const sw = $('child-switch');
+  if (who) {
+    who.hidden = mode !== 'home';
+    who.innerHTML = mode === 'home' ? HV.faceHtml({ avatar: playerAvatar(), name: playerName(), size: 'md' }) + '<span class="hm-who__hi">Hi, ' + esc(firstName(playerName()) || 'there') + '</span>' : '';
+  }
+  if (sw) {
+    sw.hidden = !(mode === 'home' || mode === 'page');
+    sw.setAttribute('href', H.changeUserHref(accountOrigin(location), location.href));
+  }
   $('child-back').hidden = mode !== 'page';
   $('child-stop').hidden = mode !== 'job';
   const brkBtn = $('child-break');

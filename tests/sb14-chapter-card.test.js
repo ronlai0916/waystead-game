@@ -159,6 +159,6 @@ test('the title: a route that draws after its wait card ("Just a moment") sets i
   assert.match(a, /watchTitle\(\);\n  wireTheme\(\);/);
 });
 
-test('VERSION spellbright-2026-12-01e', () => {
-  assert.match(src('site/sw.js'), /VERSION = 'spellbright-2026-12-01e'/);
+test('VERSION spellbright-2026-12-03a', () => {
+  assert.match(src('site/sw.js'), /VERSION = 'spellbright-2026-12-03a'/);
 });

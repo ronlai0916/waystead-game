@@ -54,7 +54,7 @@ body.is-adult .brand__tag {
   body.is-adult .brand__product { display: none; }
   body.is-adult .adultbtn--menu { padding: 0 12px; }
 }
-@media (max-width: 374.98px) {
+@media (max-width: 399.98px) { /* SB15: was 375; Change user now shares the row, so on an inner page (the back arrow shows) the mark stands alone up to 400 */
   body.is-adult .topbar__back:not([hidden]) ~ .brand .brand__words { display: none; }
 }
 

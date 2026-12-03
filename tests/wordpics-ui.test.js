@@ -133,7 +133,7 @@ test('sw: at most 1,500 pictures, the oldest out first; the cache is not in the 
   const src = readFileSync(fileURLToPath(new URL('../site/sw.js', import.meta.url)), 'utf8');
   const shell = src.slice(src.indexOf('const SHELL'), src.indexOf('];', src.indexOf('const SHELL')));
   assert.ok(!/wordpics\/image|'wordpics'/.test(shell));
-  assert.match(src, /VERSION = 'spellbright-2026-12-01e'/);
+  assert.match(src, /VERSION = 'spellbright-2026-12-03a'/);
   assert.match(src, /startsWith\('spellbright-'\) && k !== VERSION/, 'only spellbright-* caches are deleted');
 });
 

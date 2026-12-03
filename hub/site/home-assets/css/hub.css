@@ -263,3 +263,25 @@ a.game:hover { transform: translateY(-2px); border-color: var(--tone); }
 @media (max-width: 599.98px) { .playerchip--out { width: 40px; padding: 0; justify-content: center; } .playerchip__text { display: none; } }
 .importq__who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .playerchip__face--big { width: 56px; height: 56px; font-size: 1.4rem; }
+
+/* ---- SB15 (D54): signed in, the home page shows My home, the three game tiles and Change user. Tokens only; signed out none of it shows. ---- */
+.hub-switch[hidden], .myhome[hidden] { display: none; }
+.hub-switch { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 12px; border: 2px solid var(--pill-edge); border-radius: 999px; background: var(--pill-bg); color: var(--pill-fg); font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap; }
+.hub-switch svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hub-switch:hover { border-color: var(--muted); }
+.hub-switch:focus-visible, .myhome__tile:focus-visible, .myhome__game:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 479.98px) { .hub-switch { width: 44px; padding: 0; justify-content: center; } .hub-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; } }
+.myhome { display: grid; gap: 16px; padding-top: 16px; padding-bottom: 8px; }
+.myhome__tile { display: grid; gap: 6px; padding: 22px; border-radius: 28px; background: var(--today-bg); color: var(--today-fg); text-decoration: none; box-shadow: var(--shadow); }
+.myhome__label { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.myhome__title { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.15; }
+.myhome__go { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; margin-top: 6px; padding: 0 30px; border-radius: 999px; background: var(--today-btn-bg); color: var(--today-btn-fg); font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; }
+.myhome__games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.myhome__game { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; text-align: center; }
+.myhome__ico { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 24px; background: var(--tone); color: var(--tn-fg); box-shadow: var(--shadow); }
+.myhome__ico svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.myhome__name { font-weight: 700; font-size: 0.95rem; }
+.myhome__soon { font-size: 0.78rem; color: var(--muted); }
+.myhome__game--spell { --tone: var(--tn-spell); } .myhome__game--word { --tone: var(--tn-word); } .myhome__game--comp { --tone: var(--tn-comp); }
+@media (min-width: 700px) { .myhome { max-width: 640px; } }
+@media (min-width: 1100px) { .myhome { max-width: var(--wrap); grid-template-columns: minmax(0, 440px) minmax(0, 1fr); align-items: center; column-gap: 40px; } .myhome__ico { width: 112px; height: 112px; border-radius: 32px; } }

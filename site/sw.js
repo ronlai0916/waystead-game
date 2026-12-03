@@ -7,7 +7,7 @@
 // Waystead voice's MP3s (G8c, the "voice" cache) and the word pictures made on demand (SB11, the "wordpics" cache): see the fetch handler.
 // Fonts are not in the shell: each style's fonts are cached the first time
 // that style is used (cache-first below).
-const VERSION = 'spellbright-2026-12-01e';
+const VERSION = 'spellbright-2026-12-03a';
 
 const SHELL = [
   './',
@@ -19,6 +19,7 @@ const SHELL = [
   'css/child.css',
   'css/grownups.css',
   'css/adult.css',
+  'css/home.css',
   'css/front.css',
   'js/theme-boot.js',
   'js/device.js',
@@ -56,6 +57,10 @@ const SHELL = [
   'js/grownups-views.js',
   'js/adult-doc.js',
   'js/adult-chrome.js',
+  'js/home-doc.js',
+  'js/home-views.js',
+  'js/a2hs.js',
+  'js/tour.js',
   'js/spell-run.js',
   'js/wordcheck.js',
   'js/progress-doc.js',
@@ -282,7 +287,8 @@ self.addEventListener('fetch', (event) => {
   if (isWordPicRequest(url)) { event.respondWith(wordPicture(req)); return; }
   // Otherwise never the Waystead account (its API, its avatars): those go to the network,
   // and only the browser's own cache may keep a picture. Nor any /api path here.
-  if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  // SB15: nor the home page's own files (/home-assets/: the one manifest and its icons): they change with the home page, not with this game.
+  if (url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/home-assets/')) return;
 
   // Pages: network first so a new deploy shows straight away; cache when offline.
   if (req.mode === 'navigate') {

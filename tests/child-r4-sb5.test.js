@@ -26,12 +26,12 @@ test('11d: the Stop sheet says where you are and what happens', () => {
   assert.match(src, /Stop and go to Today/);
   assert.doesNotMatch(src, /window\.confirm/, 'the sheet replaces the browser confirm');
 });
-test('10: the Menu has Look and voice between Games and Settings, and Settings is the account rows', () => {
-  const ids = CV.menuItems({ gid: 'g', wordsGid: 'g', hasGroup: true, gamesOpen: true }).map((r) => r.id);
-  assert.deepEqual(ids.slice(-2), ['look', 'settings']);
-  assert.equal(CV.menuItems({ hasGroup: false }).find((r) => r.id === 'look').href, '#/look');
-  assert.equal(CV.menuItems({ hasGroup: false }).find((r) => r.id === 'settings').sub, 'Switch player, account, sign out');
+test('10: the Menu (SB15) has Change user, More practice, All games, Settings and Sign out; the look and voice are tiles above', () => {
   const src = read('site/js/child-views.js');
+  assert.doesNotMatch(src, /export function menuItems/, 'the old row list is gone');
+  assert.deepEqual(CV.menuRows({}).map((r) => r.id), ['switch', 'practice', 'games', 'settings']);
+  assert.match(src, /menuRows\(\{ locked, switchHref: switchUrl\(origin, location\.href\) \}\)/);
+  assert.match(src, /signOutUrl\(origin, location\.href\)/);
   assert.match(src, /export function lookVoicePage/);
   assert.match(src, /Hear a sample/);
 });

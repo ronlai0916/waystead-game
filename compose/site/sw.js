@@ -3,7 +3,7 @@
 // takes over at once and the page reloads itself then (update/update.js). Bump VERSION on
 // every release. Only "compose-…" caches are ever deleted. Account calls are never
 // cached, apart from the Waystead voice's MP3s (the shared "voice" cache).
-const VERSION = 'compose-2026-11-25a';
+const VERSION = 'compose-2026-12-03a';
 
 const SHELL = [
   './',
@@ -122,7 +122,8 @@ self.addEventListener('fetch', (event) => {
   if (isVoiceRequest(url)) { event.respondWith(voiceRecording(req)); return; }
   // Otherwise never the Waystead account (its API, its avatars): those go to the network,
   // and only the browser's own cache may keep a picture. Nor any /api path here.
-  if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  // SB15: nor the home page's own files (/home-assets/: the one manifest and its icons): they change with the home page, not with this game.
+  if (url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/home-assets/')) return;
 
   // Pages: network first so a new deploy shows straight away; cache when offline.
   if (req.mode === 'navigate') {

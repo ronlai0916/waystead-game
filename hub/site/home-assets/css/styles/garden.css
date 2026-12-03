@@ -34,6 +34,20 @@
   --f-body: "Andika", ui-sans-serif, system-ui, sans-serif;
   --display-weight: 600;
 
+  /* SB15 (D54), the signed-in home: the My home tile, the three round game tiles, the Change user pill */
+  --tn-fg: #FFFFFF;
+  --tn-spell: #6B3FA0;
+  --tn-word: #3F4FB0;
+  --tn-comp: #B4532A;
+  --today-bg: #5B3A8C;
+  --today-fg: #FFFFFF;
+  --today-muted: #EADFF8;
+  --today-btn-bg: #FFFFFF;
+  --today-btn-fg: #4A2B78;
+  --pill-bg: #FFFFFF;
+  --pill-fg: #1B1A20;
+  --pill-edge: #E4DED2;
+
   --sun: #FFC93C;
   --leaf: #2E7D32;
   --leaf-light: #93CF6E;

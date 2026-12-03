@@ -66,6 +66,9 @@ const TEXT = [
   ['--learning', '--learning-soft'], ['--text', '--learning-soft'], ['#FFFFFF', '--learning-btn'], ['#FFFFFF', '--learning-btn-hover'],
   // Text on the hero picture (wide screens): the same cream in every style
   ['--hero-text', '--hero-bg'], ['--hero-eyebrow', '--hero-bg'],
+  // SB15: the signed-in home: the My home tile, the three round tiles and their labels, the Change user pill
+  ['--today-fg', '--today-bg'], ['--today-muted', '--today-bg'], ['--today-btn-fg', '--today-btn-bg'], ['--tn-fg', '--tn-spell'], ['--tn-fg', '--tn-word'], ['--tn-fg', '--tn-comp'],
+  ['--pill-fg', '--pill-bg'], ['--text', '--bg'],
 ];
 // Icons and outlines: 3:1 (WCAG 1.4.11): focus rings, the open menu's ring,
 // the card colour rails.

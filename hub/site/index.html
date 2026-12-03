@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#11133A" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="home-assets/icons/favicon.svg">
   <link rel="apple-touch-icon" href="home-assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="home-assets/manifest.webmanifest">
   <!-- Fonts are not preloaded: each style's fonts load only when that style is in use. -->
   <link rel="stylesheet" href="home-assets/css/hub.css">
   <link rel="stylesheet" href="home-assets/css/styles/garden.css">
@@ -38,6 +39,7 @@
         <a href="#games">Games</a>
         <a href="#about">For parents</a>
       </nav>
+      <a class="hub-switch" id="hub-switch" href="#" data-changeuser hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><span>Change user</span></a>
       <div class="thememenu playermenu" id="player-slot"></div>
       <div class="thememenu">
         <button type="button" class="iconbtn themebtn" id="theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="Change the look">
@@ -58,6 +60,7 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <section class="wrap myhome" id="myhome" aria-label="My home" data-myhome hidden></section>
     <section class="wrap hero">
       <div class="hero__art" data-hero>
         <picture>

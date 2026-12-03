@@ -12,10 +12,14 @@ import * as D from './adult-doc.js';
 import * as RD from './role-doc.js'; // SB5 WP-C: the Menu rows and words per role
 import { createRoleStore } from './role-data.js';
 import { CHOICES, currentChoice, choose } from './thememenu.js';
+import { getDayStyle } from './store.js';
 import { announce } from './daystyle.js';
 import { voiceCardHtml, roving, childTools } from './child-views.js';
 import { MORE } from './voice/menu.js';
-import { accountOrigin } from './account/config.js';
+import { accountOrigin, switchUrl } from './account/config.js';
+import * as H from './home-doc.js'; // SB15 (D54): the Menu's tiles, Change user, Sign out
+import * as HV from './home-views.js';
+import { a2hsRowWanted, openA2hs } from './a2hs.js';
 
 const $ = (id) => document.getElementById(id);
 const svg = (inner) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
@@ -89,22 +93,37 @@ function kidsSub(role) {
   const n = children.map((c) => c.nickname).filter(Boolean);
   return n.length <= 3 ? (n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]) : n.slice(0, 3).join(', ') + ' and ' + (n.length - 3) + ' more';
 }
+/** The small round face in the bar and the account panel: the account's picture when it gives one, else the initial, else a person. alt is empty: the name is beside it. */
+const faceOf = (v) => (v.avatar ? '<img class="adultface adultface--pic" src="' + esc(v.avatar) + '" alt="" width="32" height="32" referrerpolicy="no-referrer">'
+  : v.named ? '<span class="adultface" aria-hidden="true">' + esc(v.initial) + '</span>' : '<span class="adultface adultface--plain" aria-hidden="true">' + I.person + '</span>');
 const hereHash = () => { const h = String(location.hash || '').split('?')[0]; return h === '' || h === '#' || h === '#/' ? '#/grownups' : h; };
 
 function menuHtml() {
   const role = currentRole();
-  return head('adult-menu-title', 'Menu') + '<nav aria-label="Menu"><ul class="adultlist">'
+  const p = tools.player();
+  const v = D.chipView(p);
+  const links = D.accountLinks(tools.origin(), here());
+  const rows = '<nav aria-label="Menu"><ul class="adultlist">'
     + RD.menuRows(role).map((r) => {
       const sub = r.id === 'children' ? (kidsSub(role) || r.sub) : r.id === 'set' ? SET_SUB[role] : (MENU_SUB[r.id] || r.sub);
       return '<li>' + row(r.href, I[r.id], r.title, sub, ' data-adultrow="' + r.id + '"' + (hereHash() === r.href ? ' aria-current="page"' : '')) + '</li>';
     }).join('') + '</ul></nav>';
+  const day = currentChoice() === 'night' ? 'night' : currentChoice() === 'system' ? '' : 'day';
+  return HV.menuHeadHtml({ name: v.label, avatar: v.avatar, titleId: 'adult-menu-title', closeAttr: 'data-adult-close' })
+    + '<div class="hm-mlooks" data-mlooks>' + HV.menuTilesHtml({ day, voiceButton: true, helpHref: '#/about' })
+    + '<button type="button" class="hm-mmatch" data-look="system" aria-pressed="' + (currentChoice() === 'system') + '">' + HV.ICO.sun + '<span>Match device</span></button></div>'
+    + rows + '<div class="hm-mrows">'
+    + HV.menuRowHtml({ href: links.switchHref, title: H.CHANGE_USER, ico: HV.ICO.swap, sub: 'Who is playing?', attr: ' data-changeuser data-menurow="changeuser"' })
+    + HV.menuRowHtml({ href: '#/chapters', title: 'More practice', ico: HV.ICO.star, sub: 'Chapters and word lists', attr: ' data-menurow="practice"' })
+    + (a2hsRowWanted() ? HV.a2hsRowHtml() : '') + '</div>'
+    + HV.signOutHtml({ href: links.outHref, name: v.named ? v.label : '', avatar: v.avatar });
 }
 
 function accountHtml() {
   const p = tools.player();
   const v = D.chipView(p);
   const links = D.accountLinks(tools.origin(), here());
-  const face = v.named ? '<span class="adultface" aria-hidden="true">' + esc(v.initial) + '</span>' : '<span class="adultface adultface--plain" aria-hidden="true">' + I.person + '</span>';
+  const face = faceOf(v);
   let kids = '';
   if (Array.isArray(children) && children.length) {
     kids = row(links.switchHref, I.swap, 'Play as a child', D.playAsLine(children), ' data-switch="any"');
@@ -130,6 +149,14 @@ function roleRowsHtml() {
   return '<h3 class="adultpanel__h" id="adult-role-h">Your role</h3><ul class="adultlist adultlist--tight" aria-labelledby="adult-role-h">'
     + '<li>' + row('#/grownups/role', I.person, 'I use Spellbright as: ' + ROLE_NAME[role], 'Change', ' data-role') + '</li>'
     + '<li>' + row('#/grownups/role', I.person, WHO[role] + ' see: ' + (name ? 'Set by ' + name : RD.WORDS[role].seen), 'Change', ' data-rolename') + '</li></ul>';
+}
+
+/** The Menu's look tiles after a choice: draw the panel again and keep focus on the tile that was pressed. */
+function redrawMenu(focus = '') {
+  if (!panels.menu || panels.menu.hidden) { if (panels.menu) panels.menu.innerHTML = menuHtml(); return; }
+  panels.menu.innerHTML = menuHtml();
+  const b = focus ? panels.menu.querySelector('[data-look="' + focus + '"]') : null;
+  if (b) b.focus();
 }
 
 function drawAccount() {
@@ -207,9 +234,9 @@ async function loadChildren() {
   drawAccount();
   if (openKind === 'menu') {
     const at = panels.menu.contains(document.activeElement) ? document.activeElement : null;
-    const key = at ? (at.getAttribute('data-adultrow') || (at.hasAttribute('data-adult-close') ? '+close' : '')) : '';
+    const key = at ? (at.getAttribute('data-adultrow') || at.getAttribute('data-menurow') || (at.hasAttribute('data-adult-close') ? '+close' : '')) : '';
     panels.menu.innerHTML = menuHtml();
-    const again = key === '+close' ? panels.menu.querySelector('[data-adult-close]') : key ? panels.menu.querySelector('[data-adultrow="' + key + '"]') : null;
+    const again = key === '+close' ? panels.menu.querySelector('[data-adult-close]') : key ? panels.menu.querySelector('[data-adultrow="' + key + '"], [data-menurow="' + key + '"]') : null;
     if (again) again.focus();
   }
 }
@@ -220,7 +247,7 @@ function wirePanels() {
   layer.id = 'adult-layer';
   layer.hidden = true;
   layer.innerHTML = '<div class="adultlayer__back" data-adult-back></div>'
-    + '<div class="adultpanel adultpanel--menu" id="adult-menu-panel" aria-labelledby="adult-menu-title" hidden></div>'
+    + '<div class="adultpanel adultpanel--menu" id="adult-menu-panel" aria-label="Menu" hidden></div>'
     + '<div class="adultpanel adultpanel--account" id="adult-account-panel" aria-labelledby="adult-account-title" hidden></div>';
   document.body.append(layer);
   panels = { menu: layer.querySelector('#adult-menu-panel'), account: layer.querySelector('#adult-account-panel') };
@@ -228,6 +255,11 @@ function wirePanels() {
   layer.addEventListener('click', (e) => {
     if (e.target.closest('[data-adult-close]') || e.target.matches('[data-adult-back]')) { closePanel(); return; }
     if (e.target.closest('a[href]')) { closePanel(false); chose = !!e.target.closest('a[href^="#/"]'); return; }
+    const lk = e.target.closest('[data-look]');
+    if (lk) { choose(lk.dataset.look === 'day' ? getDayStyle() : lk.dataset.look); announce(); redrawMenu(lk.dataset.look); return; }
+    if (e.target.closest('[data-open-account]')) { closePanel(false); openPanel('account', $('adult-chip')); return; }
+    const a2 = e.target.closest('[data-a2hs-row]');
+    if (a2) { const o = opener; closePanel(false); openA2hs(o || $('adult-menu-btn')); return; }
     const ch = e.target.closest('[data-choice]');
     if (ch) { choose(ch.dataset.choice); announce(); return; }
     const t = childTools();
@@ -237,7 +269,7 @@ function wirePanels() {
   });
   roving(panels.account, 'data-choice', (b) => { b.focus(); choose(b.dataset.choice); announce(); });
   roving(panels.account, 'data-voice', (b) => { b.focus(); b.click(); });
-  document.addEventListener('sb:look', drawAccount); // Match device, For parents, another tab: tick the saved look
+  document.addEventListener('sb:look', () => { drawAccount(); if (panels.menu && !panels.menu.hidden) { const at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.look : ''; redrawMenu(at); } }); // Match device, For parents, another tab: tick the saved look
   window.addEventListener('hashchange', () => {
     closePanel(false);
     if (!chose) return;
@@ -293,10 +325,12 @@ export function applyAdult(on) {
   const brand = document.querySelector('.brand');
   if (brand) brand.setAttribute('aria-label', on ? 'Spellbright Grown-ups home' : 'Spellbright home');
   if (!on) { closePanel(false); children = null; return; }
+  const sw = $('adult-switch');
+  if (sw) sw.setAttribute('href', switchUrl(accountOrigin(location), location.href));
   const v = D.chipView(tools.player());
   const chipBtn = $('adult-chip');
   chipBtn.setAttribute('aria-label', v.aria);
-  chipBtn.innerHTML = (v.named ? '<span class="adultface" aria-hidden="true">' + esc(v.initial) + '</span>' : '<span class="adultface adultface--plain" aria-hidden="true">' + I.person + '</span>')
+  chipBtn.innerHTML = faceOf(v)
     + '<span class="adultchip__name">' + esc(v.label) + '</span><span class="adultchip__chev" aria-hidden="true">' + I.down + '</span>';
   drawAccount();
 }

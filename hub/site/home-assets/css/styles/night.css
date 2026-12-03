@@ -32,6 +32,20 @@
   --f-body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
   --display-weight: 600;
 
+  /* SB15 (D54), the signed-in home at night: light tiles with dark labels */
+  --tn-fg: #11133A;
+  --tn-spell: #C9A6F2;
+  --tn-word: #94A3F2;
+  --tn-comp: #F0A07C;
+  --today-bg: #CDB9F3;
+  --today-fg: #1B1340;
+  --today-muted: #2E2158;
+  --today-btn-bg: #1B1340;
+  --today-btn-fg: #FFFFFF;
+  --pill-bg: #1B1E52;
+  --pill-fg: #F3F1FF;
+  --pill-edge: #353A7A;
+
   --gold: #FFD45C;
   --nebula: #FF9ACB;
 

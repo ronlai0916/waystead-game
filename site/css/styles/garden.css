@@ -48,6 +48,34 @@
   --hedge: var(--leaf-light);
   --badge-fg: #FFFFFF;
 
+  /* SB15 (D54), the tile homes: the six tile colours (white icon and label on each), the Today tile, the pills, the grown-up's soft cards */
+  --tn-fg: #FFFFFF;
+  --tn-spell: #6B3FA0;
+  --tn-word: #3F4FB0;
+  --tn-comp: #B4532A;
+  --tn-mean: #2F7D57;
+  --tn-words: #9A6A0C;
+  --tn-stars: #2F6E99;
+  --tn-help: #5A5650;
+  --today-bg: #5B3A8C;
+  --today-fg: #FFFFFF;
+  --today-muted: #EADFF8;
+  --today-track: #3F2766;
+  --today-fill: #F2A31D;
+  --today-btn-bg: #FFFFFF;
+  --today-btn-fg: #4A2B78;
+  --pill-bg: #FFFFFF;
+  --pill-fg: #1B1A20;
+  --pill-edge: #E4DED2;
+  --soft-plum: #F4EEFA;
+  --soft-indigo: #ECEEFA;
+  --soft-terra: #FCEFE6;
+  --warn-fg: #8A3E1E;
+  --streak-star: #B7740A;
+  --welcome-btn-bg: #B4532A;
+  --welcome-btn-fg: #FFFFFF;
+  --tour-ring: #F2A31D; /* the first-time guide's ring around what it is showing */
+
   --btn-r: 999px;
   --btn-shadow: 0 4px 0 #1F5A22;
   --btn-ghost-edge: #E3D2A0;

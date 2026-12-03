@@ -206,7 +206,7 @@ test('the service worker\'s shell has every script, the account client included'
 });
 
 test('the service worker answers for no account call or /api path, except the Waystead voice\'s MP3s (G8c)', () => {
-  assert.match(sw, /if \(url\.origin !== location\.origin \|\| url\.pathname\.startsWith\('\/api\/'\)\) return;/);
+  assert.match(sw, /if \(url\.origin !== location\.origin \|\| url\.pathname\.startsWith\('\/api\/'\) \|\| url\.pathname\.startsWith\('\/home-assets\/'\)\) return;/); // SB15: nor the home page's own files
   // The one account URL in the worker: the voice origins (tests/sw-voice.test.js drives the rule).
   const code = sw.replace(/^\s*\/\/.*$/gm, '');
   assert.deepEqual(code.match(/account\.waystead\.co\.uk/g), ['account.waystead.co.uk']);

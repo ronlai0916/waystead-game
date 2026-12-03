@@ -5,6 +5,7 @@ import { BRAND, WORDBRIGHT_LIVE } from './config.js';
 import { wireThemeMenu } from './thememenu.js';
 import { wireTopNav } from './nav/nav.js';
 import { startAccount } from './account/boot.js';
+import { mountMyHome } from './myhome.js';
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -56,7 +57,7 @@ wireBrand();
 wireTopNav();
 let unwireTheme = wireTheme();
 // The Waystead account: the player chip, and a signed-in player's look.
-startAccount({
+const account = startAccount({
   slot: document.getElementById('player-slot'),
   applyLook: () => {
     if (window.sbTheme) window.sbTheme.apply();
@@ -64,5 +65,6 @@ startAccount({
     unwireTheme = wireTheme(); // the menu ticks the new choice
   },
 });
+mountMyHome({ session: account.session, origin: account.origin }); // SB15: signed in, the My home tile, the game tiles and Change user
 wireWordbright();
 wireVideo();

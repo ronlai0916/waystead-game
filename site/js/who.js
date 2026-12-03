@@ -23,6 +23,8 @@ const cachedAdult = (p) => !!p && p.id && reach() === 'offline' && markedAdult(p
 export const recheckWho = () => ask();
 const player = () => read();
 export const playerName = () => (player() ? player().name : '');
+/** The player's picture URL (the account's, drawn characters), or '' when there is none (an adult has none: the bar shows an initial). */
+export const playerAvatar = () => (player() && typeof player().avatar === 'string' ? player().avatar : '');
 /** 'adult', 'child', or 'unknown' before the account has answered. */
 export function kind() {
   const p = player();

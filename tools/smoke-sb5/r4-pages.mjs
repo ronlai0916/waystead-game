@@ -37,10 +37,10 @@ export default function (H) {
     }
     await phone(390, 844);
     ok(/Waystead Learning papers[\s\S]*Spellbright is part of Waystead[\s\S]*For parents[\s\S]*More games/.test(await text('[data-todayfoot]')), 'the four links in order');
-    // Menu: Look and voice row between Games and Settings
+    // D54: the Menu has the Voice tile (it opens Look and voice) and Settings with its account line
     await click('#child-menu');
-    await until('document.querySelector("[data-row=look]")', 'the Look and voice row');
-    ok(/Look and voice/.test(await text('[data-row=look]')) && /Switch player, account, sign out/.test(await text('[data-row=settings]')), 'the two rows');
+    await until('document.querySelector("#child-sheet [data-voice-tile]")', 'the Voice tile');
+    ok(/Voice/.test(await text('#child-sheet [data-voice-tile]')) && (await ev('document.querySelector("#child-sheet [data-voice-tile]").getAttribute("href")')) === '#/look' && /Grown-ups, account, About this device/.test(await text('#child-sheet [data-row=settings]')), 'the Voice tile and Settings');
     await shot('r4-menu');
     await click('[data-close]');
     // Stop for now? on a job

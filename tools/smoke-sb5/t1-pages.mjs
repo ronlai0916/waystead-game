@@ -39,17 +39,17 @@ export default function (H) {
   scene('SB5 T1 item 2: child Today has no empty band', async () => {
     await H.seedChild(H.gameDayDoc(), H.plus(2));
     await H.open(H.plus(2), '#/');
-    await until('document.querySelector(".today__big")', 'Today');
+    await until('document.querySelector(".hm-today__link")', 'Today');
+    // D54 (Main.dc.html): Today is one tile (label and Read it to me, the job, the progress bar, Start) over six round tiles; no band of empty space inside it
     const dump = () => ev(`(() => { const q = (s) => document.querySelector(s); const r = (e) => e && e.getBoundingClientRect(); const o = {};
-      for (const [n, s] of [['l', '.today__l'], ['stones', '.seeweek'], ['subrow', '.today__subrow'], ['r', '.today__r'], ['big', '.today__big'], ['foot', '.today__foot'], ['section', '.today']]) { const b = r(q(s)); o[n] = b ? Math.round(b.top) + '..' + Math.round(b.bottom) : '-'; }
-      const cs = getComputedStyle(q('.today')); o.sec = cs.minHeight + ' ' + cs.display + ' ' + cs.justifyContent + ' ' + cs.alignContent; o.pageh = getComputedStyle(document.documentElement).getPropertyValue('--page-h');
-      o.reserve = getComputedStyle(document.documentElement).getPropertyValue('--bottom-reserve'); o.ih = innerHeight; return JSON.stringify(o); })()`);
+      for (const [n, s] of [['top', '.hm-today__top'], ['link', '.hm-today__link'], ['prog', '.hm-prog'], ['start', '.hm-today__start'], ['tile', '.hm-today'], ['tiles', '.hm-tiles']]) { const b = r(q(s)); o[n] = b ? Math.round(b.top) + '..' + Math.round(b.bottom) : '-'; }
+      o.pageh = getComputedStyle(document.documentElement).getPropertyValue('--page-h'); o.reserve = getComputedStyle(document.documentElement).getPropertyValue('--bottom-reserve'); o.ih = innerHeight; return JSON.stringify(o); })()`);
     for (const [w, h] of [[390, 844], [390, 760], [360, 800], [412, 915], [430, 932]]) {
       await phone(w, h);
       console.log('  · today ' + w + 'x' + h + ' ' + await dump());
-      const g = await ev(`(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { gap: r('.today__big').top - r('.today__subrow').bottom, bigBottom: r('.today__big').bottom }; })()`);
-      ok(g.gap >= 0 && g.gap <= 24, 'no empty band between the day row and the main button at ' + w + 'x' + h + ': ' + g.gap);
-      ok(g.bigBottom <= h - 112, 'the main button ends above the bottom reserve: ' + g.bigBottom);
+      const g = await ev(`(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { gap: r('.hm-today__link').top - r('.hm-today__top').bottom, pill: r('.hm-today__start').bottom, tiles: r('.hm-tiles').bottom }; })()`);
+      ok(g.gap >= 0 && g.gap <= 24, 'no empty band between the label row and the job at ' + w + 'x' + h + ': ' + g.gap);
+      ok(g.pill <= h - 112, 'Start ends above the bottom reserve: ' + g.pill);
       if (w === 390 && h === 844) await shot('t1-today-390');
     }
     await reset();

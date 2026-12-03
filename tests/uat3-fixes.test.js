@@ -48,9 +48,10 @@ test('c: Today has no two near-identical practise/practice labels', () => {
   const t = CV.todayText({ g: null });
   assert.equal(t.big, 'Pick words');
   assert.equal(t.bigSub, 'Choose words to practise');
-  const m = /title: 'Practice', sub: g \? '([^']+)' : '([^']+)'/.exec(src('js/child-views.js'));
-  assert.ok(m, 'the Practice tile');
-  for (const s of [m[1], m[2]]) assert.notEqual(s, t.bigSub);
+  // SB15: the Practice tile became the Spellbright tile and the Menu's "More practice" row; its helper line must not echo Today's "Choose words to practise"
+  const m = /title: 'More practice'[^}]*sub: (?:locked \? SHUT : )?'([^']+)'/.exec(src('js/child-views.js'));
+  assert.ok(m, 'the More practice row');
+  assert.notEqual(m[1], t.bigSub);
   assert.doesNotMatch(src('js/child-views.js'), /Pick any words|Year chapters and your own words|Practise a little/);
 });
 test('c: the read-it-to-me speech button has an accessible name and a tooltip', () => {

@@ -22,9 +22,14 @@ import { mountSetupCard, mountReport, mountWayCard, handOffWords } from './setup
 import * as SD from './set-doc.js';
 import { findEntry, hasMeaning, meaningsFor } from './word-info.js';
 import { loadStories } from './stories.js';
-import { isAdult, kind, playingAsChild, playerName, recheckWho, unknownCard } from './who.js';
+import { isAdult, kind, playingAsChild, playerName, playerAvatar, recheckWho, unknownCard } from './who.js';
 import { esc, ICON, toast, dotsHtml } from './ui.js';
-import { accountOrigin } from './account/config.js';
+import { accountOrigin, switchUrl } from './account/config.js';
+import { avatarUrl } from './account/player.js';
+import * as H from './home-doc.js'; // SB15 (D54): the tile home
+import * as HV from './home-views.js';
+import { a2hsCardWanted, wireA2hs } from './a2hs.js';
+import { startTourFor } from './tour.js';
 import { safeDecode } from './chapters-doc.js'; // SB4-WP13: a bad address piece is '' (never throws)
 
 const today = () => W.localDay(Date.now());
@@ -263,9 +268,34 @@ function classTable(models) {
 
 // 'ask' only when the role store says so: it waits for the account's prefs to be read first (the same rule as app.js landing(), checker S1),
 // so a second device whose account already has a role never sees the role page flash. While it waits the normal home draws.
+/** The grown-up's tile home (SB15, D54): "This week" with each child's picture and one line (the child who needs you first), six tiles, three game buttons. */
+function parentHome(main, { list, models, day, notice }) {
+  const origin = accountOrigin(location);
+  const items = models.map((m) => {
+    const c = m.c;
+    const base = { id: c.id, name: c.nickname, avatar: avatarUrl(origin, c.avatar) || '', href: childHref(c.id), planHref: setHref(c.id) };
+    if (m.problem) return { ...base, key: 'problem', ...H.kidStatus(null, 'problem'), planLabel: '' };
+    const key = P.glanceKey({ current: m.k }).key;
+    return { ...base, key, ...H.kidStatus(m.k, key), planLabel: H.planLabel(c.nickname, key) };
+  });
+  const ordered = H.orderKids(items);
+  const tiles = H.adultTiles({ origin, children: list, here: location.href });
+  const name = AD.adultName({ name: playerName() });
+  const addChild = switchUrl(origin, location.href); // the account's /play?return=...: it has the add-child form (WP-A1)
+  const html = HV.parentHomeHtml({ kids: ordered, tiles, progress: H.progressHref(list), addChildHref: addChild });
+  main.innerHTML = '<div class="wrap hm-adulthead" data-adulthead>' + HV.faceHtml({ avatar: playerAvatar(), name, size: 'lg' })
+    + '<div><p class="hm-adulthead__eyebrow">Grown-ups</p><h1 class="hm-adulthead__h">Hello' + (name ? ', ' + esc(name) : '') + '</h1></div></div>' + notice
+    + html + (a2hsCardWanted() ? '<div class="wrap">' + HV.a2hsCardHtml() + '</div>' : '');
+  main.__a2 = wireA2hs(main, (root) => { const w = document.createElement('div'); w.className = 'wrap'; root.appendChild(w); return w; });
+  main.__tour = startTourFor(main, { kind: 'adult', children: list.length, addChildHref: addChild });
+}
+
 export function needsRole() { const s = AC.roleStore(); return !!s && s.askState() === 'ask'; }
 
-export function grownups(main) {
+/** The adult's home at #/ (SB15): the tile home for a parent; a tutor or a teacher keeps today's page. #/grownups is always the full page. */
+export const grownupsHome = (main) => grownups(main, { home: true });
+
+export function grownups(main, opts = {}) {
   if (!adultOnly(main)) return undefined;
   const role = roleNow();
   if (needsRole()) { location.replace('#/grownups/role'); return undefined; } // TR-5: the first use asks once (Not now = Parent, again in 7 days)
@@ -297,6 +327,7 @@ export function grownups(main) {
     const unread = stories.filter((s) => !s.reviewed).length;
     const notice = unread
       ? '<a class="card gu-notice" href="#/grownups/stories" data-stories><span class="gu-notice__icon">' + I.chat + '</span><span class="gu-notice__text"><b>' + plural(unread, 'story', 'stories') + ' to read first</b><span>Children see their Story day story after you have read it.</span></span><span class="gu-notice__go">' + I.chevron + '</span></a>' : '';
+    if (opts.home === true && role === 'parent') { parentHome(main, { list, models: list.map((c, i) => (data[i].problem ? { c, problem: data[i].problem } : kidModel(c, data[i].words, day))), day, notice }); return; }
     if (!n) {
       const e = EMPTY[role];
       main.innerHTML = '<section class="wrap page grownups gu gh-page" data-first><div class="gh-page__head"><p class="gh-eyebrow">' + esc(e.eyebrow) + '</p><h1 class="gh-h1">' + esc(e.title) + '</h1></div>'
@@ -372,7 +403,7 @@ export function grownups(main) {
     const three = main.querySelector('[data-step="3"]');
     if (three) three.addEventListener('click', () => { const s = AC.roleStore(); if (s) s.markOpenedResults(); });
   });
-  return () => { stopped = true; };
+  return () => { stopped = true; if (main.__tour) { main.__tour.close(); main.__tour = null; } if (main.__a2) { main.__a2(); main.__a2 = null; } };
 }
 
 // The child, checked against this adult's own list first.

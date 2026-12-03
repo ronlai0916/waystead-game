@@ -404,5 +404,5 @@ test('SB14 (D52): a dictionary example (WordNet or Wiktionary) is never in a wor
   const html = wordRowHtml({ word: 'harvest', points: 9 }, wordInfo('harvest', dict, null), {});
   assert.ok(!/Harvest the grapes/.test(html) && !/class="example"/.test(html));
   assert.ok(/class="example"/.test(wordRowHtml({ word: 'build', points: 9 }, wordInfo('build', dict, star), {})), 'our own Star example still shows');
-  assert.match(readFileSync(new URL('../site/sw.js', import.meta.url), 'utf8'), /VERSION = 'wordbright-2026-12-01a'/);
+  assert.match(readFileSync(new URL('../site/sw.js', import.meta.url), 'utf8'), /VERSION = 'wordbright-2026-12-03a'/);
 });
