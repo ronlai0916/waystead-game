@@ -1,0 +1,2260 @@
+[
+ {
+  "set": "famous",
+  "id": "fam-01",
+  "title": "The Titanic",
+  "sentences": [
+   "In 1912, the Titanic was the biggest ship in the world.",
+   "Workers built her in a big shipyard in Belfast.",
+   "She set off from Southampton on her first trip, heading for New York.",
+   "On the night of 14 April, the ship hit an iceberg in the dark sea.",
+   "The night was very cold and very dark.",
+   "There were not enough lifeboats for everyone on board.",
+   "Many people did not survive, but hundreds were saved in the lifeboats.",
+   "The ship Carpathia came early the next morning and rescued the people in the lifeboats.",
+   "After that, new rules said that every ship must carry enough lifeboats for everyone.",
+   "In 1985, explorers found the wreck deep under the sea, where it still rests."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "words": 120,
+  "yue": [
+   "1912年，鐵達尼號係當時全世界最大嘅船。",
+   "工人喺貝爾法斯特一個大船廠度造好佢。",
+   "佢第一次出海，由修咸頓出發，目的地係紐約。",
+   "4月14日夜晚，船喺漆黑嘅海上撞到一座冰山。",
+   "嗰晚好凍，又好黑。",
+   "船上嘅救生艇唔夠所有人用。",
+   "好多人冇生還，不過有幾百人坐救生艇得救。",
+   "第二日一早，卡柏菲亞號到達，救起救生艇上嘅人。",
+   "之後有新規定，話每艘船都一定要有足夠所有人用嘅救生艇。",
+   "1985年，探險隊喺深深嘅海底搵到沉船，沉船到而家仲喺嗰度。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A great four-funnelled ocean liner glowing with warm lit portholes on a calm, black sea at night, a pale iceberg looming ahead under a sky full of stars, cold blue and silver tones.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A huge unfinished steel ship hull towering over a Belfast shipyard, held on a giant slipway among tall yellow gantry cranes and wooden scaffolding, tiny workers in flat caps far below, soft morning light, early 1900s.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A great four-funnelled ocean liner glowing with warm lit portholes on a calm, black sea at night, a pale iceberg looming ahead under a sky full of stars, cold blue and silver tones.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Small wooden lifeboats rowing together on perfectly still dark water under a vast starry sky, tiny silhouettes of people wrapped in blankets, no faces visible, quiet and calm mood.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A single-funnelled steamship, the rescue ship Carpathia, arriving at dawn on a pink and gold sea, small lifeboats gathered beside her, pale icebergs in the far distance, hopeful mood."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#14213D\"/><circle cx=\"30\" cy=\"20\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"90\" cy=\"40\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"15\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"210\" cy=\"35\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"270\" cy=\"18\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"55\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"55\" cy=\"65\" r=\"1.5\" fill=\"#FFFFFF\"/><rect y=\"120\" width=\"320\" height=\"60\" fill=\"#1F4E79\"/><polygon points=\"215,122 240,70 258,90 275,55 305,122\" fill=\"#EAF6FB\"/><polygon points=\"240,70 258,90 250,122 232,122\" fill=\"#C5E3F0\"/><rect x=\"40\" y=\"95\" width=\"130\" height=\"24\" fill=\"#2B2B33\" rx=\"4\"/><rect x=\"40\" y=\"110\" width=\"130\" height=\"5\" fill=\"#B5342A\"/><rect x=\"60\" y=\"78\" width=\"90\" height=\"17\" fill=\"#F2EDE0\"/><rect x=\"70\" y=\"58\" width=\"12\" height=\"20\" fill=\"#E8B04A\"/><rect x=\"90\" y=\"58\" width=\"12\" height=\"20\" fill=\"#E8B04A\"/><rect x=\"110\" y=\"58\" width=\"12\" height=\"20\" fill=\"#E8B04A\"/><rect x=\"130\" y=\"58\" width=\"12\" height=\"20\" fill=\"#E8B04A\"/><circle cx=\"70\" cy=\"104\" r=\"2\" fill=\"#FFE9A8\"/><circle cx=\"90\" cy=\"104\" r=\"2\" fill=\"#FFE9A8\"/><circle cx=\"110\" cy=\"104\" r=\"2\" fill=\"#FFE9A8\"/><circle cx=\"130\" cy=\"104\" r=\"2\" fill=\"#FFE9A8\"/><circle cx=\"150\" cy=\"104\" r=\"2\" fill=\"#FFE9A8\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where did workers build the Titanic?",
+    "answer": "Workers built the Titanic in a shipyard in {Belfast}.",
+    "distractors": [
+     "Southampton",
+     "London",
+     "Liverpool",
+     "Dublin"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "Workers built the Titanic",
+     "in a shipyard",
+     "in Belfast."
+    ],
+    "chunk_decoys": [
+     "in a factory",
+     "in Southampton."
+    ],
+    "sentence_decoys": [
+     "Workers built the Titanic in a shipyard in Southampton.",
+     "Workers built the Titanic in a factory in London.",
+     "Workers built the Titanic in a small village in Wales."
+    ],
+    "build_decoys": [
+     "factory",
+     "London",
+     "village",
+     "castle"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What did the ship hit in the dark sea?",
+    "answer": "The ship hit an {iceberg} on the night of 14 April.",
+    "distractors": [
+     "island",
+     "orca",
+     "anchor",
+     "eel"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "The ship hit an iceberg",
+     "on the night",
+     "of 14 April."
+    ],
+    "chunk_decoys": [
+     "in the middle of the day",
+     "of 15 June."
+    ],
+    "sentence_decoys": [
+     "The ship hit a rock on the night of 14 April.",
+     "The ship hit an iceberg in the middle of the afternoon.",
+     "The ship hit a whale on the night of 14 April."
+    ],
+    "build_decoys": [
+     "morning",
+     "rock",
+     "storm",
+     "bridge"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Which ship rescued the people from the lifeboats, and when did it arrive?",
+    "answer": "The {Carpathia} arrived early the next {morning}.",
+    "distractors": [
+     "Olympic",
+     "Lusitania",
+     "evening",
+     "afternoon"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "The Carpathia",
+     "arrived",
+     "early the next morning."
+    ],
+    "chunk_decoys": [
+     "late that night.",
+     "three days later."
+    ],
+    "sentence_decoys": [
+     "The Olympic arrived early the next morning.",
+     "The Carpathia arrived late the next evening.",
+     "The Lusitania arrived three days later."
+    ],
+    "build_decoys": [
+     "Olympic",
+     "late",
+     "evening",
+     "slowly"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What new rule was made after the Titanic?",
+    "answer": "Every ship must carry enough {lifeboats} for {everyone}.",
+    "distractors": [
+     "sailors",
+     "lights",
+     "flags",
+     "engines"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "Every ship must carry",
+     "enough lifeboats",
+     "for everyone."
+    ],
+    "chunk_decoys": [
+     "enough flags",
+     "for the crew only."
+    ],
+    "sentence_decoys": [
+     "Every ship must carry enough lifeboats for the crew only.",
+     "Every ship must carry enough lights for everyone.",
+     "Every ship must sail much more slowly."
+    ],
+    "build_decoys": [
+     "slowly",
+     "flags",
+     "crew",
+     "small"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Who found the wreck, and in which year?",
+    "answer": "{Explorers} found the wreck in {1985}.",
+    "distractors": [
+     "Fishermen",
+     "Soldiers",
+     "1912",
+     "1995"
+    ],
+    "hint": "Look at sentence 10.",
+    "chunks": [
+     "Explorers found",
+     "the wreck",
+     "in 1985."
+    ],
+    "chunk_decoys": [
+     "the lifeboats",
+     "in 1912."
+    ],
+    "sentence_decoys": [
+     "Fishermen found the wreck in 1912.",
+     "Explorers found the wreck in 1995.",
+     "Explorers found the lifeboats in 1985."
+    ],
+    "build_decoys": [
+     "Fishermen",
+     "1912",
+     "ship",
+     "bridge"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-02",
+  "title": "The Great Fire of London",
+  "sentences": [
+   "Early on 2 September 1666, a fire began in a baker's shop on Pudding Lane.",
+   "The houses nearby were made of wood, so the flames spread fast.",
+   "A strong wind blew sparks from street to street.",
+   "The fire burned for several days, and more than 13,000 houses were lost.",
+   "A man named Samuel Pepys wrote about it in his diary.",
+   "He buried his best cheese in a hole in his garden to keep it safe.",
+   "Many people escaped from the city by boat on the River Thames.",
+   "Afterwards, new houses were built from brick and stone instead of wood.",
+   "A tall stone column, the Monument, now stands near where the fire began.",
+   "Sir Christopher Wren also designed a new St Paul's Cathedral."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "words": 122,
+  "yue": [
+   "1666年9月2日凌晨，布丁巷一間麵包舖著火。",
+   "附近嘅屋都係用木建成，所以火勢好快蔓延。",
+   "一陣強風將火星由一條街吹到另一條街。",
+   "場火燒咗好幾日，有超過一萬三千間屋燒毀。",
+   "有個叫佩皮斯嘅人，喺佢嘅日記入面記低咗件事。",
+   "佢將自己最好嘅芝士埋咗喺花園一個洞度，唔俾火燒到。",
+   "好多人坐船沿泰晤士河離開呢個城市。",
+   "之後，新屋改用磚同石建造，唔再用木。",
+   "而家喺大火開始嘅地方附近，企住一條好高嘅石柱，叫做紀念碑。",
+   "克里斯多福·雷恩爵士亦都設計咗新嘅聖保羅大教堂。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Rows of wooden Tudor and Stuart houses with leaping orange flames, a strong wind blowing sparks and smoke across rooftops, a glowing red-orange sky over old London, a church spire in the distance.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A narrow 1666 London lane of crooked timber-framed houses at night, an orange glow and first flames in a baker's shop window, sparks drifting up, the River Thames faintly visible at the end of the lane.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Rows of wooden Tudor and Stuart houses with leaping orange flames, a strong wind blowing sparks and smoke across rooftops, a glowing red-orange sky over old London, a church spire in the distance.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Londoners in 17th-century clothes, seen from behind and far away, rowing and sailing small boats on the River Thames at night, the burning city glowing orange behind them.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A rebuilt London of red-brick and pale stone houses in sunshine, the tall stone Monument column and the great domed St Paul's Cathedral rising above the rooftops, blue sky."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#F28C38\"/><circle cx=\"260\" cy=\"50\" r=\"28\" fill=\"#FFD27A\"/><rect y=\"150\" width=\"320\" height=\"30\" fill=\"#3E6FA0\"/><rect x=\"20\" y=\"95\" width=\"60\" height=\"55\" fill=\"#6B4226\"/><polygon points=\"14,95 50,60 86,95\" fill=\"#4A2C17\"/><rect x=\"100\" y=\"80\" width=\"70\" height=\"70\" fill=\"#7A4B2B\"/><polygon points=\"94,80 135,42 176,80\" fill=\"#4A2C17\"/><rect x=\"195\" y=\"100\" width=\"55\" height=\"50\" fill=\"#6B4226\"/><polygon points=\"189,100 222,68 255,100\" fill=\"#4A2C17\"/><polygon points=\"120,80 135,30 150,80\" fill=\"#E8412A\"/><polygon points=\"128,80 135,50 142,80\" fill=\"#FFD84A\"/><polygon points=\"40,95 50,55 60,95\" fill=\"#E8412A\"/><polygon points=\"212,100 222,62 232,100\" fill=\"#E8412A\"/><rect x=\"50\" y=\"105\" width=\"10\" height=\"14\" fill=\"#FFD84A\"/><rect x=\"125\" y=\"110\" width=\"10\" height=\"14\" fill=\"#FFD84A\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What kind of shop did the fire start in?",
+    "answer": "The fire started in a {baker}'s shop.",
+    "distractors": [
+     "butcher",
+     "tailor",
+     "farmer",
+     "grocer"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The fire started",
+     "in a baker's shop."
+    ],
+    "chunk_decoys": [
+     "in a big church.",
+     "on a ship."
+    ],
+    "sentence_decoys": [
+     "The fire started in a butcher's shop.",
+     "The fire started in a church.",
+     "The fire started on a boat on the river."
+    ],
+    "build_decoys": [
+     "butcher",
+     "farm",
+     "church",
+     "little"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Why did the flames spread so fast?",
+    "answer": "The flames spread fast because the houses were made of {wood}.",
+    "distractors": [
+     "brick",
+     "stone",
+     "metal",
+     "glass"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The flames spread fast",
+     "because the houses",
+     "were made of wood."
+    ],
+    "chunk_decoys": [
+     "were made of brick.",
+     "had no doors."
+    ],
+    "sentence_decoys": [
+     "The flames spread fast because the houses were made of stone.",
+     "The flames spread fast because the river was dry.",
+     "The flames spread fast because nobody lived in the houses."
+    ],
+    "build_decoys": [
+     "stone",
+     "metal",
+     "glass",
+     "tall"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Who wrote about the fire, and what did he write in?",
+    "answer": "{Pepys} wrote about the fire in his {diary}.",
+    "distractors": [
+     "Wren",
+     "Charles",
+     "letter",
+     "newspaper"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "Pepys wrote",
+     "about the fire",
+     "in his diary."
+    ],
+    "chunk_decoys": [
+     "on a map.",
+     "for a newspaper."
+    ],
+    "sentence_decoys": [
+     "Wren wrote about the fire in his diary.",
+     "Pepys wrote about the fire in a newspaper.",
+     "Pepys wrote about the fire on a map."
+    ],
+    "build_decoys": [
+     "Wren",
+     "play",
+     "poem",
+     "song"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What were the new houses built from?",
+    "answer": "New houses were built from {brick} and {stone}.",
+    "distractors": [
+     "wood",
+     "straw",
+     "paper",
+     "mud"
+    ],
+    "hint": "Look at sentence 8.",
+    "anyOrder": true,
+    "chunks": [
+     "New houses were built",
+     "from brick",
+     "and stone."
+    ],
+    "chunk_decoys": [
+     "from wood",
+     "and straw."
+    ],
+    "sentence_decoys": [
+     "New houses were built from wood and straw.",
+     "New houses were built from brick and wood.",
+     "New houses were built from mud and paper."
+    ],
+    "build_decoys": [
+     "straw",
+     "paper",
+     "mud",
+     "clay"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What tall thing now stands near where the fire began?",
+    "answer": "A tall stone column called the {Monument} stands there.",
+    "distractors": [
+     "Tower",
+     "Palace",
+     "Bridge",
+     "Wheel"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "A tall stone column",
+     "called the Monument",
+     "stands there."
+    ],
+    "chunk_decoys": [
+     "called the Tower",
+     "stands in Paris."
+    ],
+    "sentence_decoys": [
+     "A tall stone column called the Tower stands there.",
+     "A tall glass tower called the Monument stands there.",
+     "A tall wooden bridge called the Monument stands there."
+    ],
+    "build_decoys": [
+     "glass",
+     "wooden",
+     "bridge",
+     "small"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-03",
+  "title": "The First Steps on the Moon",
+  "sentences": [
+   "In July 1969, three astronauts flew to the Moon in a spacecraft called Apollo 11.",
+   "They were Neil Armstrong, Buzz Aldrin and Michael Collins.",
+   "On 20 July, the landing craft Eagle took Armstrong and Aldrin to the Moon.",
+   "Collins stayed in the spacecraft and kept flying around the Moon.",
+   "Millions of people watched on their televisions back on Earth.",
+   "Armstrong climbed down a ladder and became the first person on the dusty grey ground.",
+   "He called it one small step for a man, and one giant leap for mankind.",
+   "The two astronauts collected Moon rocks to bring home.",
+   "They walked on the Moon for about two and a half hours.",
+   "On 24 July, the spacecraft splashed down safely in the Pacific Ocean."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "words": 122,
+  "yue": [
+   "1969年7月，三位太空人坐一艘叫阿波羅11號嘅太空船飛去月球。",
+   "佢哋係尼爾·岩士唐、巴茲·奧爾德林同邁克爾·柯林斯。",
+   "7月20日，登月艇鷹號載住岩士唐同奧爾德林去月球。",
+   "柯林斯就留喺太空船度，繼續圍住月球飛。",
+   "地球上有幾百萬人喺電視機前面睇住。",
+   "岩士唐沿住梯級爬落去，成為第一個踏上灰色塵土地面嘅人。",
+   "佢話呢個係一個人嘅一小步，但係全人類嘅一大步。",
+   "兩位太空人採集咗月球嘅石頭帶返嚟。",
+   "佢哋喺月球上面行咗大約兩個半鐘頭。",
+   "7月24日，太空船安全降落喺太平洋。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. An astronaut in a white spacesuit with a gold visor, seen from behind and at a distance, standing on dusty grey Moon ground near the lunar module, long shadows, black sky, footprints in the dust, no face visible.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A tall white and silver Saturn V rocket on its launch pad in Florida at sunrise, billowing white steam, blue sky, green marshland in the foreground, 1969.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A small gold and silver Apollo lunar module with four spindly legs descending toward a grey cratered Moon surface, the blue and white Earth hanging in the black sky.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. An astronaut in a white spacesuit with a gold visor, seen from behind and at a distance, standing on dusty grey Moon ground near the lunar module, long shadows, black sky, footprints in the dust, no face visible.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. An Apollo command module hanging under three orange and white parachutes above a calm blue Pacific Ocean, a navy recovery ship and a small helicopter in the distance, bright daylight."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#0B0B1E\"/><circle cx=\"30\" cy=\"20\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"90\" cy=\"40\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"15\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"210\" cy=\"35\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"270\" cy=\"18\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"55\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"55\" cy=\"65\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"260\" cy=\"45\" r=\"22\" fill=\"#3C7DD9\"/><path d=\"M245 40 q10 -8 20 2 q-6 8 -16 10z\" fill=\"#58B368\"/><ellipse cx=\"160\" cy=\"205\" rx=\"260\" ry=\"80\" fill=\"#B8B8BE\"/><ellipse cx=\"60\" cy=\"150\" rx=\"20\" ry=\"6\" fill=\"#9A9AA2\"/><ellipse cx=\"250\" cy=\"158\" rx=\"26\" ry=\"7\" fill=\"#9A9AA2\"/><rect x=\"130\" y=\"95\" width=\"46\" height=\"30\" fill=\"#D9B84A\" rx=\"5\"/><rect x=\"138\" y=\"82\" width=\"30\" height=\"16\" fill=\"#E8E8EE\" rx=\"4\"/><line x1=\"134\" y1=\"125\" x2=\"118\" y2=\"150\" stroke=\"#E8E8EE\" stroke-width=\"4\"/><line x1=\"172\" y1=\"125\" x2=\"188\" y2=\"150\" stroke=\"#E8E8EE\" stroke-width=\"4\"/><line x1=\"146\" y1=\"125\" x2=\"140\" y2=\"150\" stroke=\"#E8E8EE\" stroke-width=\"4\"/><line x1=\"160\" y1=\"125\" x2=\"166\" y2=\"150\" stroke=\"#E8E8EE\" stroke-width=\"4\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Who were the three astronauts?",
+    "answer": "The three astronauts were Neil {Armstrong}, Buzz {Aldrin} and Michael {Collins}.",
+    "distractors": [
+     "Hillary",
+     "Glenn",
+     "Gagarin",
+     "Shepard"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The three astronauts were",
+     "Neil Armstrong,",
+     "Buzz Aldrin",
+     "and Michael Collins."
+    ],
+    "chunk_decoys": [
+     "Yuri Gagarin,",
+     "and John Glenn."
+    ],
+    "sentence_decoys": [
+     "The three astronauts were Neil Armstrong, Buzz Aldrin and John Glenn.",
+     "The three astronauts were Yuri Gagarin, Buzz Aldrin and Michael Collins.",
+     "The three astronauts were Edmund Hillary, Neil Armstrong and Michael Collins."
+    ],
+    "build_decoys": [
+     "Gagarin",
+     "Glenn",
+     "Shepard",
+     "Yuri"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What was the landing craft called?",
+    "answer": "The landing craft was called {Eagle}.",
+    "distractors": [
+     "Apollo",
+     "Falcon",
+     "Rocket",
+     "Star"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The landing craft",
+     "was called",
+     "Eagle."
+    ],
+    "chunk_decoys": [
+     "Falcon.",
+     "Apollo."
+    ],
+    "sentence_decoys": [
+     "The landing craft was called Falcon.",
+     "The landing craft was called Apollo.",
+     "The landing craft was called Star."
+    ],
+    "build_decoys": [
+     "Falcon",
+     "Star",
+     "Rocket",
+     "huge"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Which astronaut stayed in the spacecraft, and what did he fly around?",
+    "answer": "{Collins} stayed in the spacecraft and flew around the {Moon}.",
+    "distractors": [
+     "Armstrong",
+     "Aldrin",
+     "Earth",
+     "Sun"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "Collins stayed",
+     "in the spacecraft",
+     "and flew around the Moon."
+    ],
+    "chunk_decoys": [
+     "on the Moon",
+     "and flew around the Sun."
+    ],
+    "sentence_decoys": [
+     "Aldrin stayed in the spacecraft and flew around the Moon.",
+     "Collins stayed in the spacecraft and flew around the Earth.",
+     "Armstrong stayed in the spacecraft and flew around the Sun."
+    ],
+    "build_decoys": [
+     "Earth",
+     "Sun",
+     "Aldrin",
+     "landed"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What did the astronauts collect to bring home?",
+    "answer": "They collected Moon {rocks} to bring home.",
+    "distractors": [
+     "flowers",
+     "shells",
+     "plants",
+     "water"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "They collected",
+     "Moon rocks",
+     "to bring home."
+    ],
+    "chunk_decoys": [
+     "Moon flowers",
+     "to leave behind."
+    ],
+    "sentence_decoys": [
+     "They collected Moon flowers to bring home.",
+     "They collected Moon water to bring home.",
+     "They collected Moon shells to leave behind."
+    ],
+    "build_decoys": [
+     "flowers",
+     "shells",
+     "toys",
+     "tiny"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Where did the spacecraft land safely at the end?",
+    "answer": "The spacecraft splashed down in the {Pacific} Ocean.",
+    "distractors": [
+     "Atlantic",
+     "Indian",
+     "Arctic",
+     "Southern"
+    ],
+    "hint": "Look at sentence 10.",
+    "chunks": [
+     "The spacecraft splashed down",
+     "in the Pacific Ocean."
+    ],
+    "chunk_decoys": [
+     "in the Atlantic Ocean.",
+     "on the Moon."
+    ],
+    "sentence_decoys": [
+     "The spacecraft splashed down in the Atlantic Ocean.",
+     "The spacecraft splashed down on the Moon.",
+     "The spacecraft splashed down in the Indian Ocean."
+    ],
+    "build_decoys": [
+     "Atlantic",
+     "Indian",
+     "desert",
+     "slowly"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-04",
+  "title": "Tutankhamun's Tomb",
+  "sentences": [
+   "Howard Carter was a British archaeologist who searched for a lost tomb in Egypt.",
+   "He wanted to find the tomb of Tutankhamun, a young pharaoh who ruled long ago.",
+   "For years, he dug in the Valley of the Kings, where many pharaohs were buried.",
+   "A rich man called Lord Carnarvon paid for the work.",
+   "Then, in November 1922, his team found a step cut into the rock.",
+   "More steps led down to a door that was sealed shut.",
+   "Carter made a small hole in the door and held up a candle.",
+   "Lord Carnarvon asked if he could see anything, and Carter replied, 'Yes, wonderful things.'",
+   "The tomb was full of treasures, including a beautiful gold mask.",
+   "It had stayed hidden for more than 3,000 years."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "words": 125,
+  "yue": [
+   "霍華德·卡特係一位英國考古學家，佢喺埃及搜尋一座失落咗嘅古墓。",
+   "佢想搵到圖坦卡門嘅墓，圖坦卡門係好耐以前一位年輕嘅法老。",
+   "多年嚟，佢喺帝王谷挖掘，好多法老都葬喺嗰度。",
+   "一個有錢人，卡那封勳爵，出錢支持呢項工作。",
+   "1922年11月，佢嘅隊伍喺岩石入面發現咗一級石階。",
+   "更多石階向下通去一道封死咗嘅門。",
+   "卡特喺扇門鑿咗一個細洞，舉起一支蠟燭。",
+   "卡那封勳爵問佢睇唔睇到啲乜嘢，卡特答：「睇到，好多奇妙嘅嘢！」",
+   "古墓入面放滿寶物，包括一個好靚嘅黃金面具。",
+   "呢座古墓收埋咗超過三千年。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A dazzling ancient Egyptian treasure chamber lit by lamps, a golden burial mask with blue and gold stripes, gilded statues, chests and jars, rich warm gold tones, painted wall in the background.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A British archaeologist in 1920s khaki clothes and a pith helmet, seen from behind and small in the frame, looking across a golden rocky desert valley in Egypt at sunrise, workers' tents and baskets in the distance.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Workers with brushes and baskets clearing sand from the top of a newly found stone staircase cut into pale desert rock in the Valley of the Kings, bright blue sky, warm dusty light, 1922.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Stone steps leading down to a plaster-sealed doorway in a rock wall, a small hole in the plaster with a flickering candle held up to it, golden light spilling out, hands only, no faces.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A dazzling ancient Egyptian treasure chamber lit by lamps, a golden burial mask with blue and gold stripes, gilded statues, chests and jars, rich warm gold tones, painted wall in the background."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#F3D9A0\"/><circle cx=\"270\" cy=\"38\" r=\"22\" fill=\"#FFE9A8\"/><polygon points=\"60,130 120,60 180,130\" fill=\"#D9A95A\"/><polygon points=\"150,130 215,75 280,130\" fill=\"#C99647\"/><rect y=\"130\" width=\"320\" height=\"50\" fill=\"#E2BE75\"/><polygon points=\"60,180 100,150 140,150 180,180\" fill=\"#8A6A3A\"/><polygon points=\"80,170 105,152 135,152 160,170\" fill=\"#B88A4A\"/><polygon points=\"95,165 108,154 130,154 145,165\" fill=\"#6E4F2A\"/><ellipse cx=\"250\" cy=\"150\" rx=\"22\" ry=\"26\" fill=\"#E8B930\"/><rect x=\"236\" y=\"150\" width=\"28\" height=\"6\" fill=\"#2F5FA8\"/><rect x=\"236\" y=\"160\" width=\"28\" height=\"4\" fill=\"#2F5FA8\"/><circle cx=\"244\" cy=\"144\" r=\"2.5\" fill=\"#1B1A20\"/><circle cx=\"256\" cy=\"144\" r=\"2.5\" fill=\"#1B1A20\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Which country was Howard Carter searching in?",
+    "answer": "Howard Carter searched for a lost tomb in {Egypt}.",
+    "distractors": [
+     "Greece",
+     "Italy",
+     "Peru",
+     "India"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Howard Carter searched",
+     "for a lost tomb",
+     "in Egypt."
+    ],
+    "chunk_decoys": [
+     "for a lost ship",
+     "in Greece."
+    ],
+    "sentence_decoys": [
+     "Howard Carter searched for a lost tomb in Greece.",
+     "Howard Carter searched for a lost tomb in India.",
+     "Howard Carter searched for a lost ship in Egypt."
+    ],
+    "build_decoys": [
+     "Peru",
+     "city",
+     "found",
+     "castle"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Whose tomb did Carter want to find?",
+    "answer": "He wanted to find the tomb of {Tutankhamun}.",
+    "distractors": [
+     "Cleopatra",
+     "Ramesses",
+     "Nefertiti",
+     "Caesar"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "He wanted to find",
+     "the tomb",
+     "of Tutankhamun."
+    ],
+    "chunk_decoys": [
+     "the temple",
+     "of Cleopatra."
+    ],
+    "sentence_decoys": [
+     "He wanted to find the tomb of Cleopatra.",
+     "He wanted to find the pyramid of Tutankhamun.",
+     "He wanted to find the tomb of Julius Caesar."
+    ],
+    "build_decoys": [
+     "Cleopatra",
+     "pyramid",
+     "Caesar",
+     "palace"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Who paid for the work?",
+    "answer": "A rich man called Lord {Carnarvon} paid for the work.",
+    "distractors": [
+     "Carter",
+     "Howard",
+     "Hunt",
+     "Wren"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "A rich man",
+     "called Lord Carnarvon",
+     "paid for the work."
+    ],
+    "chunk_decoys": [
+     "called Lord Carter",
+     "paid for the tomb."
+    ],
+    "sentence_decoys": [
+     "Howard Carter paid for the work himself.",
+     "A rich man called Lord Hunt paid for the work.",
+     "The King of Egypt paid for the work."
+    ],
+    "build_decoys": [
+     "Hunt",
+     "king",
+     "himself",
+     "gold"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What did Carter's team find in November 1922?",
+    "answer": "They found a {step} cut into the {rock}.",
+    "distractors": [
+     "coin",
+     "statue",
+     "river",
+     "sand"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "They found",
+     "a step",
+     "cut into the rock."
+    ],
+    "chunk_decoys": [
+     "a coin",
+     "hidden in the sand."
+    ],
+    "sentence_decoys": [
+     "They found a coin cut into the rock.",
+     "They found a statue hidden in the sand.",
+     "They found a river cut into the rock."
+    ],
+    "build_decoys": [
+     "statue",
+     "sand",
+     "river",
+     "lost"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What was inside the tomb?",
+    "answer": "The tomb was full of {treasures}, including a gold {mask}.",
+    "distractors": [
+     "maps",
+     "clock",
+     "hat",
+     "kite"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "The tomb",
+     "was full of treasures,",
+     "including a gold mask."
+    ],
+    "chunk_decoys": [
+     "was empty,",
+     "including a gold clock."
+    ],
+    "sentence_decoys": [
+     "The tomb was empty, except for a gold mask.",
+     "The tomb was full of books, including a gold clock.",
+     "The tomb was full of treasures, including a silver bicycle."
+    ],
+    "build_decoys": [
+     "empty",
+     "bicycle",
+     "only",
+     "tiny"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-05",
+  "title": "The First Flight",
+  "sentences": [
+   "Wilbur and Orville Wright were brothers who ran a bicycle shop in Ohio.",
+   "They dreamed of building a machine that could fly like a bird.",
+   "They watched how birds twist their wings in the air.",
+   "They built gliders first, and then a flying machine with an engine and two propellers.",
+   "They tested it in a windy place near Kitty Hawk, in North Carolina.",
+   "On 17 December 1903, Orville lay on the lower wing of the Wright Flyer.",
+   "The Flyer rose into the air and flew for twelve seconds.",
+   "It only travelled about 37 metres, but it was a great start.",
+   "The brothers flew three more times that day, taking turns.",
+   "The longest flight lasted 59 seconds.",
+   "Soon, aeroplanes began to change the world."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10
+   ]
+  ],
+  "words": 123,
+  "yue": [
+   "威爾伯同奧維爾·萊特係兩兄弟，佢哋喺俄亥俄州開咗一間單車舖。",
+   "佢哋夢想造一部可以好似鳥咁飛嘅機器。",
+   "佢哋觀察鳥仔點樣喺空中扭動翅膀。",
+   "佢哋先造滑翔機，之後再造一部有引擎同兩個螺旋槳嘅飛行機器。",
+   "佢哋喺北卡羅來納州小鷹鎮附近一個多風嘅地方試飛。",
+   "1903年12月17日，奧維爾伏喺萊特飛行者號嘅下層機翼上面。",
+   "飛行者號升上空中，飛咗十二秒。",
+   "佢只係飛咗大約三十七米，但係已經係一個好嘅開始。",
+   "當日兩兄弟輪流再飛咗三次。",
+   "最長嗰次飛咗五十九秒。",
+   "好快，飛機就開始改變全世界。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The wooden biplane Wright Flyer just leaving a wooden launch rail on windswept sand dunes at Kitty Hawk, the pilot lying flat on the lower wing, helpers running beside it, small and far away, no faces, grey-blue ocean behind.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. An early-1900s American bicycle workshop interior, wooden benches, tools and bicycle wheels, two men in waistcoats and flat caps seen from behind working on a wooden-framed wing, warm window light.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Large wooden-and-cloth glider wings being tested on a windy, grassy sand dune, a kite-like glider lifting off the slope, two small figures far away, pale blue sky with seagulls.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The wooden biplane Wright Flyer just leaving a wooden launch rail on windswept sand dunes at Kitty Hawk, the pilot lying flat on the lower wing, helpers running beside it, small and far away, no faces, grey-blue ocean behind.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The Wright Flyer flying low above sandy ground on a cold bright December morning, its shadow beneath it, a few tiny onlookers and a wooden hut in the distance, soft golden light."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#BFE1F5\"/><ellipse cx=\"60\" cy=\"38\" rx=\"28\" ry=\"10\" fill=\"#FFFFFF\"/><ellipse cx=\"82\" cy=\"32\" rx=\"20\" ry=\"9\" fill=\"#FFFFFF\"/><path d=\"M0 150 Q80 120 160 148 T320 140 V180 H0Z\" fill=\"#E6CF93\"/><rect x=\"95\" y=\"62\" width=\"130\" height=\"10\" fill=\"#8A5A2B\" rx=\"3\"/><rect x=\"95\" y=\"88\" width=\"130\" height=\"10\" fill=\"#8A5A2B\" rx=\"3\"/><line x1=\"115\" y1=\"72\" x2=\"115\" y2=\"88\" stroke=\"#5E3A1A\" stroke-width=\"3\"/><line x1=\"160\" y1=\"72\" x2=\"160\" y2=\"88\" stroke=\"#5E3A1A\" stroke-width=\"3\"/><line x1=\"205\" y1=\"72\" x2=\"205\" y2=\"88\" stroke=\"#5E3A1A\" stroke-width=\"3\"/><circle cx=\"95\" cy=\"80\" r=\"9\" fill=\"#E8E1CF\"/><rect x=\"225\" y=\"76\" width=\"22\" height=\"8\" fill=\"#5E3A1A\" rx=\"2\"/><ellipse cx=\"160\" cy=\"154\" rx=\"50\" ry=\"6\" fill=\"#C5AE74\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What kind of shop did the Wright brothers run?",
+    "answer": "The Wright brothers ran a {bicycle} shop.",
+    "distractors": [
+     "toy",
+     "sweet",
+     "book",
+     "flower"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The Wright brothers ran",
+     "a bicycle shop."
+    ],
+    "chunk_decoys": [
+     "a toy shop.",
+     "a school."
+    ],
+    "sentence_decoys": [
+     "The Wright brothers ran a toy shop.",
+     "The Wright brothers ran a flower shop.",
+     "The Wright brothers ran a school in Ohio."
+    ],
+    "build_decoys": [
+     "toy",
+     "sweet",
+     "book",
+     "big"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Where did they test their flying machine?",
+    "answer": "They tested it near {Kitty} {Hawk}.",
+    "distractors": [
+     "Dayton",
+     "Boston",
+     "London",
+     "Chicago"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "They tested it",
+     "near Kitty Hawk."
+    ],
+    "chunk_decoys": [
+     "near Dayton.",
+     "in London."
+    ],
+    "sentence_decoys": [
+     "They tested it near Dayton.",
+     "They tested it near Boston.",
+     "They tested it in a quiet garden in London."
+    ],
+    "build_decoys": [
+     "Dayton",
+     "Boston",
+     "garden",
+     "quiet"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "When was the first flight?",
+    "answer": "The first flight was on 17 {December} {1903}.",
+    "distractors": [
+     "November",
+     "July",
+     "1902",
+     "1913"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "The first flight",
+     "was on 17 December",
+     "1903."
+    ],
+    "chunk_decoys": [
+     "was on 17 July",
+     "1913."
+    ],
+    "sentence_decoys": [
+     "The first flight was on 17 July 1903.",
+     "The first flight was on 17 December 1913.",
+     "The first flight was on 7 December 1903."
+    ],
+    "build_decoys": [
+     "July",
+     "1913",
+     "1902",
+     "March"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "How long did the first flight last?",
+    "answer": "The first flight lasted {twelve} seconds.",
+    "distractors": [
+     "two",
+     "five",
+     "twenty",
+     "fifty"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "The first flight lasted",
+     "twelve seconds."
+    ],
+    "chunk_decoys": [
+     "fifty seconds.",
+     "two hours."
+    ],
+    "sentence_decoys": [
+     "The first flight lasted fifty seconds.",
+     "The first flight lasted two hours.",
+     "The first flight lasted twenty minutes."
+    ],
+    "build_decoys": [
+     "fifty",
+     "minutes",
+     "hours",
+     "short"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How long did the longest flight of the day last?",
+    "answer": "The longest flight lasted {59} seconds.",
+    "distractors": [
+     "12",
+     "30",
+     "90",
+     "120"
+    ],
+    "hint": "Look at sentence 10.",
+    "chunks": [
+     "The longest flight",
+     "lasted 59 seconds."
+    ],
+    "chunk_decoys": [
+     "lasted 12 seconds.",
+     "lasted two minutes."
+    ],
+    "sentence_decoys": [
+     "The longest flight lasted 12 seconds.",
+     "The longest flight lasted 90 seconds.",
+     "The longest flight lasted 59 minutes."
+    ],
+    "build_decoys": [
+     "12",
+     "90",
+     "minutes",
+     "hours"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-06",
+  "title": "Climbing Everest",
+  "sentences": [
+   "Mount Everest is the highest mountain on Earth.",
+   "In 1953, a team of climbers tried to reach the top for the first time.",
+   "The team was led by a British man called John Hunt.",
+   "Hillary came from New Zealand, and Tenzing Norgay was a Sherpa climber from the Himalayas.",
+   "Many Sherpas live in the mountains and are very good at climbing them.",
+   "High up, the air is thin and hard to breathe, and it is freezing cold.",
+   "The climbers carried bottles of oxygen to help them breathe.",
+   "Step by step, Hillary and Tenzing climbed higher than anyone had ever been before.",
+   "On 29 May 1953, they reached the top of Everest.",
+   "They stayed for only a short time, taking photos and looking at the view.",
+   "Soon the whole world heard the exciting news."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10
+   ]
+  ],
+  "words": 133,
+  "yue": [
+   "珠穆朗瑪峰係地球上最高嘅山。",
+   "1953年，一隊登山隊嘗試第一次登上山頂。",
+   "呢隊人由一位叫約翰·亨特嘅英國人帶領。",
+   "希拉里嚟自新西蘭，丹增·諾蓋係一位嚟自喜馬拉雅山嘅夏爾巴登山者。",
+   "好多夏爾巴人住喺山區，好擅長爬山。",
+   "喺高處，空氣好稀薄，好難呼吸，而且凍到極點。",
+   "登山者帶住氧氣樽，幫佢哋呼吸。",
+   "希拉里同丹增一步一步爬到從來冇人去過咁高嘅地方。",
+   "1953年5月29日，佢哋登上咗珠穆朗瑪峰頂。",
+   "佢哋只係喺上面停留咗一陣，影相同睇風景。",
+   "好快，全世界都聽到呢個令人興奮嘅消息。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Two small climbers standing together at the very top of a snowy peak, flags tied to an ice axe fluttering, the whole Himalayan range spread out far below in golden light, seen from a distance, no faces.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The towering snow-capped peak of Mount Everest at sunrise, pink and gold light on the summit, a plume of snow blowing from the top, deep blue sky, Himalayan ridges below.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A line of mountaineers in 1950s down jackets and woollen hats, seen from behind and small, roped together and climbing a steep snowy ridge, a Sherpa carrying a heavy pack, huge white mountains around them, no faces visible.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Two climbers in 1950s orange and green jackets with oxygen bottles on their backs, seen from behind on a narrow white summit ridge, thin clouds below, deep blue sky, strong wind blowing snow.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Two small climbers standing together at the very top of a snowy peak, flags tied to an ice axe fluttering, the whole Himalayan range spread out far below in golden light, seen from a distance, no faces."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#9CC8EA\"/><circle cx=\"60\" cy=\"40\" r=\"18\" fill=\"#FFF3B0\"/><polygon points=\"20,180 120,80 190,180\" fill=\"#6F8FA8\"/><polygon points=\"120,180 215,25 310,180\" fill=\"#8CA9BF\"/><polygon points=\"215,25 184,78 202,70 215,88 230,70 250,78\" fill=\"#FFFFFF\"/><polygon points=\"190,180 240,110 290,180\" fill=\"#FFFFFF\"/><line x1=\"215\" y1=\"25\" x2=\"215\" y2=\"8\" stroke=\"#5E3A1A\" stroke-width=\"2\"/><polygon points=\"215,8 232,13 215,18\" fill=\"#D9382B\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Which mountain is the highest on Earth?",
+    "answer": "Mount {Everest} is the highest mountain on Earth.",
+    "distractors": [
+     "Snowdon",
+     "Etna",
+     "Fuji",
+     "Kilimanjaro"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Mount Everest",
+     "is the highest",
+     "mountain on Earth."
+    ],
+    "chunk_decoys": [
+     "is the lowest",
+     "hill in Wales."
+    ],
+    "sentence_decoys": [
+     "Mount Snowdon is the highest mountain on Earth.",
+     "Mount Everest is the lowest mountain on Earth.",
+     "Mount Fuji is the highest mountain on Earth."
+    ],
+    "build_decoys": [
+     "Snowdon",
+     "lowest",
+     "Fuji",
+     "little"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Which country did Edmund Hillary come from?",
+    "answer": "Edmund Hillary came from {New} {Zealand}.",
+    "distractors": [
+     "Australia",
+     "Canada",
+     "Wales",
+     "Nepal"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "Edmund Hillary",
+     "came from",
+     "New Zealand."
+    ],
+    "chunk_decoys": [
+     "came from Nepal.",
+     "came from Wales."
+    ],
+    "sentence_decoys": [
+     "Edmund Hillary came from Nepal.",
+     "Edmund Hillary came from Australia.",
+     "Edmund Hillary came from Wales."
+    ],
+    "build_decoys": [
+     "Australia",
+     "Canada",
+     "Wales",
+     "England"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Why did the climbers carry bottles of oxygen?",
+    "answer": "They carried oxygen to help them {breathe}.",
+    "distractors": [
+     "sleep",
+     "eat",
+     "see",
+     "hear"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "They carried oxygen",
+     "to help them breathe."
+    ],
+    "chunk_decoys": [
+     "to help them sleep.",
+     "to make fires."
+    ],
+    "sentence_decoys": [
+     "They carried oxygen to help them sleep.",
+     "They carried oxygen to keep them warm.",
+     "They carried oxygen to light their way."
+    ],
+    "build_decoys": [
+     "warm",
+     "sleep",
+     "cook",
+     "light"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "What does the text tell us about Sherpas?",
+    "answer": "Many Sherpas live in the {mountains} and are good at {climbing}.",
+    "distractors": [
+     "cities",
+     "swimming",
+     "deserts",
+     "farming"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "Many Sherpas live",
+     "in the mountains",
+     "and are good at climbing."
+    ],
+    "chunk_decoys": [
+     "in the desert",
+     "and are good at swimming."
+    ],
+    "sentence_decoys": [
+     "Many Sherpas live in the cities and are good at swimming.",
+     "Many Sherpas live in the desert and are good at climbing.",
+     "Many Sherpas live by the sea and are good at fishing."
+    ],
+    "build_decoys": [
+     "sea",
+     "fishing",
+     "swimming",
+     "cities"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "When did Hillary and Tenzing reach the top of Everest?",
+    "answer": "They reached the top on 29 {May} {1953}.",
+    "distractors": [
+     "June",
+     "April",
+     "1952",
+     "1955"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "They reached the top",
+     "on 29 May",
+     "1953."
+    ],
+    "chunk_decoys": [
+     "on 29 June",
+     "1955."
+    ],
+    "sentence_decoys": [
+     "They reached the top on 29 June 1953.",
+     "They reached the top on 29 May 1952.",
+     "They reached the top on 9 April 1953."
+    ],
+    "build_decoys": [
+     "June",
+     "1955",
+     "April",
+     "March"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-07",
+  "title": "Mary Anning's Fossils",
+  "sentences": [
+   "Mary Anning lived in Lyme Regis, a small town on the south coast of England.",
+   "She was born in 1799, and she grew up beside steep cliffs full of fossils.",
+   "Fossils are the stony remains of animals that lived millions of years ago.",
+   "Mary's father taught her how to look for them on the beach.",
+   "The family sold the fossils to visitors to earn money.",
+   "When Mary was about twelve, her brother Joseph found a strange skull in the cliffs.",
+   "Mary dug out the skeleton of a large sea creature called an ichthyosaur.",
+   "Later, she found the bones of a plesiosaur, another sea reptile with a long neck.",
+   "Scientists asked Mary for help, but women were not allowed to join their society then.",
+   "Today, people remember Mary as one of the greatest fossil hunters ever."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "words": 135,
+  "yue": [
+   "瑪麗·安寧住喺萊姆里吉斯，一個喺英格蘭南岸嘅細小市鎮。",
+   "佢1799年出世，喺一啲佈滿化石嘅陡峭懸崖旁邊長大。",
+   "化石係幾百萬年前嘅動物變成石頭之後留低嘅遺骸。",
+   "瑪麗嘅爸爸教佢點樣喺沙灘上面搵化石。",
+   "佢哋一家將化石賣俾遊客賺錢。",
+   "瑪麗大約十二歲嗰時，佢哥哥約瑟夫喺懸崖入面發現咗一個奇怪嘅頭骨。",
+   "瑪麗挖出一副大型海洋生物嘅骨骼，叫做魚龍。",
+   "後來，佢又發現一隻蛇頸龍嘅骨頭，蛇頸龍係另一種有長頸嘅海洋爬行動物。",
+   "科學家會請瑪麗幫手，但係當時女人唔准加入佢哋嘅學會。",
+   "今日，人哋記住瑪麗係最出色嘅化石獵人之一。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A girl in a long 1800s dress and bonnet, seen from behind and small, searching the pebbly beach below steep fossil-rich cliffs, a small hammer and a basket beside her, a little brown dog, waves rolling in.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The small seaside town of Lyme Regis in the early 1800s, pastel cottages and a stone harbour wall, tall grey-brown crumbling cliffs behind, grey-green sea, a cloudy sky with a break of sunshine.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A girl in a long 1800s dress and bonnet, seen from behind and small, searching the pebbly beach below steep fossil-rich cliffs, a small hammer and a basket beside her, a little brown dog, waves rolling in.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A huge fossil skeleton of a dolphin-like ichthyosaur with a long snout and round eye sockets half-uncovered in grey rock on a cliff ledge, small hammers and brushes beside it, soft grey light.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A museum scene of a long-necked plesiosaur skeleton on display beside a painted sea-reptile picture, a few Victorian visitors in dark coats seen from behind, warm lamp light."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#CFE2EE\"/><rect y=\"120\" width=\"320\" height=\"60\" fill=\"#5C93B3\"/><polygon points=\"0,180 0,40 90,30 130,60 120,180\" fill=\"#A58B6A\"/><polygon points=\"0,40 90,30 70,60 0,70\" fill=\"#8A7254\"/><rect y=\"150\" width=\"320\" height=\"30\" fill=\"#D9C99C\"/><circle cx=\"215\" cy=\"150\" r=\"22\" fill=\"#B7A57A\"/><path d=\"M215 150 m0 0 a4 4 0 1 1 4 4 a9 9 0 1 1 -9 -9 a14 14 0 1 1 -14 14\" fill=\"none\" stroke=\"#7A6644\" stroke-width=\"3\"/><rect x=\"262\" y=\"140\" width=\"6\" height=\"22\" fill=\"#6E4F2A\"/><rect x=\"254\" y=\"136\" width=\"22\" height=\"9\" fill=\"#8C8F96\" rx=\"2\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Which town did Mary Anning live in?",
+    "answer": "Mary Anning lived in {Lyme} {Regis}.",
+    "distractors": [
+     "Dover",
+     "Bath",
+     "Brighton",
+     "Whitby"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Mary Anning lived",
+     "in Lyme Regis."
+    ],
+    "chunk_decoys": [
+     "in Dover.",
+     "in London."
+    ],
+    "sentence_decoys": [
+     "Mary Anning lived in Dover.",
+     "Mary Anning lived in Brighton.",
+     "Mary Anning lived in Bath."
+    ],
+    "build_decoys": [
+     "Dover",
+     "Bath",
+     "Brighton",
+     "village"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "What are fossils?",
+    "answer": "Fossils are the {stony} {remains} of animals that lived long ago.",
+    "distractors": [
+     "fresh",
+     "living",
+     "toys",
+     "paintings"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Fossils are",
+     "the stony remains",
+     "of animals that lived long ago."
+    ],
+    "chunk_decoys": [
+     "the fresh meat",
+     "of animals that live today."
+    ],
+    "sentence_decoys": [
+     "Fossils are the fresh bones of animals that live today.",
+     "Fossils are the toys of animals that lived long ago.",
+     "Fossils are stones that fall from the sky."
+    ],
+    "build_decoys": [
+     "fresh",
+     "toys",
+     "living",
+     "pictures"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Who taught Mary to look for fossils, and where did they look?",
+    "answer": "Mary's {father} taught her to look on the {beach}.",
+    "distractors": [
+     "teacher",
+     "brother",
+     "garden",
+     "museum"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "Mary's father",
+     "taught her to look",
+     "on the beach."
+    ],
+    "chunk_decoys": [
+     "Mary's teacher",
+     "in the garden."
+    ],
+    "sentence_decoys": [
+     "Mary's teacher taught her to look in the garden.",
+     "Mary's father taught her to look in a museum.",
+     "Mary's brother taught her to look on the beach."
+    ],
+    "build_decoys": [
+     "teacher",
+     "museum",
+     "garden",
+     "school"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "Who found the strange skull in the cliffs?",
+    "answer": "Mary's brother {Joseph} found the skull.",
+    "distractors": [
+     "Richard",
+     "George",
+     "Henry",
+     "Charles"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Mary's brother",
+     "Joseph",
+     "found the skull."
+    ],
+    "chunk_decoys": [
+     "Richard",
+     "found a shell."
+    ],
+    "sentence_decoys": [
+     "Mary's brother Richard found the skull.",
+     "Mary's father found the skull.",
+     "Mary's mother found the skull."
+    ],
+    "build_decoys": [
+     "Richard",
+     "George",
+     "shell",
+     "fish"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What kind of creature was the skeleton?",
+    "answer": "It was a large sea creature called an {ichthyosaur}.",
+    "distractors": [
+     "octopus",
+     "eel",
+     "orca",
+     "alligator"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "It was",
+     "a large sea creature",
+     "called an ichthyosaur."
+    ],
+    "chunk_decoys": [
+     "a large bird",
+     "called a dinosaur."
+    ],
+    "sentence_decoys": [
+     "It was a large sea creature called a dinosaur.",
+     "It was a large bird called an ichthyosaur.",
+     "It was a large sea creature called a dolphin."
+    ],
+    "build_decoys": [
+     "dinosaur",
+     "shark",
+     "bird",
+     "small"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-08",
+  "title": "Grace Darling's Rescue",
+  "sentences": [
+   "Grace Darling lived in a lighthouse on a small island off the coast of Northumberland.",
+   "Her father, William, was the lighthouse keeper.",
+   "In a big storm on 7 September 1838, the steamship Forfarshire hit some rocks.",
+   "From a window, Grace saw the broken ship in the storm.",
+   "The sea was very rough, but Grace and her father decided to help.",
+   "They rowed about a mile through the waves in a small boat called a coble.",
+   "The people were holding on to the rocks, waiting for help.",
+   "Grace and William helped to rescue nine people and take them back to the lighthouse.",
+   "Everyone stayed warm and safe there until the storm calmed down.",
+   "Soon, newspapers told the story, and Grace became famous across the country.",
+   "She was given a medal for her bravery."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10
+   ]
+  ],
+  "words": 132,
+  "yue": [
+   "格雷絲·達林住喺一座燈塔入面，燈塔喺諾森伯蘭海岸對開一個細小嘅島上面。",
+   "佢爸爸威廉係燈塔管理員。",
+   "1838年9月7日，喺一場大風暴入面，蒸汽船福法郡號撞到幾塊岩石。",
+   "格雷絲喺窗口見到風暴入面嗰艘破咗嘅船。",
+   "海面好大浪，但係格雷絲同佢爸爸決定去幫手。",
+   "佢哋喺一隻叫科布爾嘅細小船度，喺浪入面划咗大約一英里。",
+   "啲人緊緊抓住岩石，等人嚟救。",
+   "格雷絲同威廉幫手救咗九個人，帶佢哋返去燈塔。",
+   "大家留喺燈塔度，又暖又安全，一直等到風暴平息。",
+   "好快，報紙就報道咗呢個故事，格雷絲喺全國都出咗名。",
+   "佢因為勇敢，獲頒一個獎章。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A small wooden rowing boat with two rowers in 1830s clothes, seen from behind and far away, pulling hard across big grey-green waves towards dark rocks, wind-blown spray, no faces.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A tall plain red lighthouse tower standing on a small rocky island off the Northumberland coast, grey-green sea, seabirds, pale cloudy sky, 1830s.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Dark storm clouds and huge grey waves around a lonely rocky island, the broken paddle steamer Forfarshire tilted on the rocks in the distance, a lighthouse window glowing yellow in the foreground, dramatic but not frightening.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A small wooden rowing boat with two rowers in 1830s clothes, seen from behind and far away, pulling hard across big grey-green waves towards dark rocks, wind-blown spray, no faces.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A cosy lighthouse kitchen with a coal fire, wrapped blankets and mugs, a few rescued people sitting warmly beside it, a young woman in a long dress and shawl seen from behind pouring tea, stormy window behind, warm lamp light."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#6C7A89\"/><ellipse cx=\"80\" cy=\"30\" rx=\"50\" ry=\"16\" fill=\"#4F5B68\"/><ellipse cx=\"250\" cy=\"22\" rx=\"46\" ry=\"14\" fill=\"#4F5B68\"/><rect y=\"120\" width=\"320\" height=\"60\" fill=\"#2F5E7E\"/><path d=\"M0 125 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0\" fill=\"none\" stroke=\"#DDEBF3\" stroke-width=\"3\"/><ellipse cx=\"85\" cy=\"125\" rx=\"40\" ry=\"14\" fill=\"#5A5A5E\"/><polygon points=\"72,125 78,55 92,55 98,125\" fill=\"#C33A2E\"/><rect x=\"76\" y=\"42\" width=\"18\" height=\"13\" fill=\"#FFD84A\"/><polygon points=\"74,42 85,30 96,42\" fill=\"#3A3A40\"/><path d=\"M200 140 q30 12 60 0 l-8 12 h-44z\" fill=\"#8A5A2B\"/><line x1=\"230\" y1=\"140\" x2=\"230\" y2=\"112\" stroke=\"#5E3A1A\" stroke-width=\"3\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What kind of building did Grace live in?",
+    "answer": "Grace lived in a {lighthouse}.",
+    "distractors": [
+     "castle",
+     "farm",
+     "shop",
+     "church"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Grace lived",
+     "in a lighthouse."
+    ],
+    "chunk_decoys": [
+     "in a castle.",
+     "on a farm."
+    ],
+    "sentence_decoys": [
+     "Grace lived in a castle.",
+     "Grace lived on a farm.",
+     "Grace lived in a church."
+    ],
+    "build_decoys": [
+     "castle",
+     "farm",
+     "church",
+     "big"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What was Grace's father's job?",
+    "answer": "Her father was the lighthouse {keeper}.",
+    "distractors": [
+     "sailor",
+     "fisherman",
+     "captain",
+     "doctor"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "Her father",
+     "was the lighthouse keeper."
+    ],
+    "chunk_decoys": [
+     "was a fisherman.",
+     "was a doctor."
+    ],
+    "sentence_decoys": [
+     "Her father was the ship's captain.",
+     "Her father was a fisherman.",
+     "Her father was a doctor."
+    ],
+    "build_decoys": [
+     "captain",
+     "fisherman",
+     "doctor",
+     "sailor"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What was the name of the steamship?",
+    "answer": "The steamship was called the {Forfarshire}.",
+    "distractors": [
+     "Carpathia",
+     "Endurance",
+     "Mayflower",
+     "Victory"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The steamship",
+     "was called",
+     "the Forfarshire."
+    ],
+    "chunk_decoys": [
+     "the Mayflower.",
+     "the Victory."
+    ],
+    "sentence_decoys": [
+     "The steamship was called the Mayflower.",
+     "The steamship was called the Victory.",
+     "The steamship was called the Endurance."
+    ],
+    "build_decoys": [
+     "Mayflower",
+     "Victory",
+     "Endurance",
+     "Comet"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What was the small boat called?",
+    "answer": "The small boat was called a {coble}.",
+    "distractors": [
+     "yacht",
+     "ferry",
+     "canoe",
+     "raft"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "The small boat",
+     "was called",
+     "a coble."
+    ],
+    "chunk_decoys": [
+     "a canoe.",
+     "a raft."
+    ],
+    "sentence_decoys": [
+     "The small boat was called a canoe.",
+     "The small boat was called a ferry.",
+     "The small boat was called a raft."
+    ],
+    "build_decoys": [
+     "canoe",
+     "ferry",
+     "raft",
+     "yacht"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How many people did Grace and William rescue?",
+    "answer": "Grace and William helped to rescue {nine} people.",
+    "distractors": [
+     "three",
+     "five",
+     "twelve",
+     "twenty"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Grace and William",
+     "helped to rescue",
+     "nine people."
+    ],
+    "chunk_decoys": [
+     "three people.",
+     "twenty people."
+    ],
+    "sentence_decoys": [
+     "Grace and William helped to rescue three people.",
+     "Grace and William helped to rescue twenty people.",
+     "Grace and William helped to rescue twelve people."
+    ],
+    "build_decoys": [
+     "three",
+     "twenty",
+     "twelve",
+     "fifty"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-09",
+  "title": "The Great Engine Contest",
+  "sentences": [
+   "In the 1820s, people wanted a faster way to carry goods between Liverpool and Manchester.",
+   "A railway was being built, but the owners could not decide which engine to use.",
+   "So in October 1829, they held a big contest at a place called Rainhill.",
+   "Each engine had to pull a heavy load along the track, again and again.",
+   "One engine was called Rocket.",
+   "It was designed by Robert Stephenson, with help from his father, George.",
+   "Rocket had a tall chimney and a boiler full of tubes to make steam quickly.",
+   "It was the only engine that finished the whole contest.",
+   "Rocket's top speed was about 30 miles an hour.",
+   "That was faster than most people had ever travelled.",
+   "Rocket won the prize, and the railway opened in 1830."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10
+   ]
+  ],
+  "words": 128,
+  "yue": [
+   "1820年代，大家想有一個更快嘅方法，喺利物浦同曼徹斯特之間運貨。",
+   "當時正興建一條鐵路，不過鐵路嘅老闆決定唔到用邊一種引擎。",
+   "所以1829年10月，佢哋喺一個叫雨山嘅地方舉行一場大比賽。",
+   "每部引擎都要拉住一車重貨，喺軌道上面行過一次又一次。",
+   "其中一部引擎叫火箭號。",
+   "佢由羅伯特·史蒂文森設計，爸爸喬治幫手。",
+   "火箭號有一個高高嘅煙囪，同一個裝滿管嘅鍋爐，可以好快煲出蒸汽。",
+   "佢係唯一一部跑完成場比賽嘅引擎。",
+   "火箭號最高時速大約三十英里。",
+   "大部分人從來未試過咁快。",
+   "火箭號贏咗獎金，而鐵路喺1830年通車。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The steam locomotive Rocket painted yellow and black, like a stagecoach, with a tall thin chimney, two big front wheels and a small boiler, on a stone-sleeper track, clouds of white steam, green fields behind.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A busy 1820s English scene of horse-drawn carts and canal barges carrying goods, brick mills and chimneys of an early industrial town in the background, smoky blue-grey sky, warm light.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A crowd of people in 1829 clothes, top hats and bonnets, seen from far away, lining a long straight railway track in open fields at Rainhill, flags and a wooden grandstand, bright autumn day.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The steam locomotive Rocket painted yellow and black, like a stagecoach, with a tall thin chimney, two big front wheels and a small boiler, on a stone-sleeper track, clouds of white steam, green fields behind.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. Rocket speeding along the track with white steam streaming behind it, cheering crowds waving hats on the embankment, a bright sunny sky, sense of speed."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#C7E3F0\"/><ellipse cx=\"70\" cy=\"40\" rx=\"30\" ry=\"10\" fill=\"#FFFFFF\"/><rect y=\"120\" width=\"320\" height=\"60\" fill=\"#8DBF7A\"/><rect y=\"146\" width=\"320\" height=\"6\" fill=\"#6E4F2A\"/><rect y=\"160\" width=\"320\" height=\"4\" fill=\"#4A4A50\"/><rect x=\"100\" y=\"104\" width=\"100\" height=\"26\" fill=\"#E8B930\" rx=\"6\"/><rect x=\"190\" y=\"82\" width=\"22\" height=\"48\" fill=\"#2B2B33\" rx=\"3\"/><rect x=\"104\" y=\"70\" width=\"12\" height=\"38\" fill=\"#2B2B33\"/><circle cx=\"130\" cy=\"140\" r=\"16\" fill=\"#E8E1CF\" stroke=\"#2B2B33\" stroke-width=\"3\"/><circle cx=\"180\" cy=\"144\" r=\"12\" fill=\"#E8E1CF\" stroke=\"#2B2B33\" stroke-width=\"3\"/><circle cx=\"108\" cy=\"58\" r=\"10\" fill=\"#FFFFFF\"/><circle cx=\"96\" cy=\"44\" r=\"12\" fill=\"#FFFFFF\"/><circle cx=\"82\" cy=\"30\" r=\"10\" fill=\"#FFFFFF\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Which two cities was the new railway between?",
+    "answer": "The railway was between {Liverpool} and {Manchester}.",
+    "distractors": [
+     "London",
+     "Leeds",
+     "Bristol",
+     "York"
+    ],
+    "hint": "Look at sentence 1.",
+    "anyOrder": true,
+    "chunks": [
+     "The railway was",
+     "between Liverpool",
+     "and Manchester."
+    ],
+    "chunk_decoys": [
+     "between London",
+     "and Leeds."
+    ],
+    "sentence_decoys": [
+     "The railway was between London and Leeds.",
+     "The railway was between Liverpool and London.",
+     "The railway was between York and Manchester."
+    ],
+    "build_decoys": [
+     "London",
+     "Leeds",
+     "Bristol",
+     "York"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Where was the big contest held?",
+    "answer": "The big contest was held at {Rainhill}.",
+    "distractors": [
+     "Crewe",
+     "Derby",
+     "Bolton",
+     "Stockport"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The big contest",
+     "was held",
+     "at Rainhill."
+    ],
+    "chunk_decoys": [
+     "at Crewe.",
+     "at Derby."
+    ],
+    "sentence_decoys": [
+     "The big contest was held at Crewe.",
+     "The big contest was held at Derby.",
+     "The big contest was held in Manchester."
+    ],
+    "build_decoys": [
+     "Crewe",
+     "Derby",
+     "Bolton",
+     "Preston"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What was one of the engines called?",
+    "answer": "One engine was called {Rocket}.",
+    "distractors": [
+     "Comet",
+     "Arrow",
+     "Flash",
+     "Spark"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "One engine",
+     "was called",
+     "Rocket."
+    ],
+    "chunk_decoys": [
+     "Comet.",
+     "Arrow."
+    ],
+    "sentence_decoys": [
+     "One engine was called Comet.",
+     "One engine was called Arrow.",
+     "One engine was called Flash."
+    ],
+    "build_decoys": [
+     "Comet",
+     "Arrow",
+     "Flash",
+     "Spark"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What was the first name of the son who designed Rocket?",
+    "answer": "Rocket was designed by {Robert} Stephenson.",
+    "distractors": [
+     "William",
+     "James",
+     "Thomas",
+     "Henry"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Rocket was designed",
+     "by Robert",
+     "Stephenson."
+    ],
+    "chunk_decoys": [
+     "by Thomas",
+     "Brunel."
+    ],
+    "sentence_decoys": [
+     "Rocket was designed by Thomas Stephenson.",
+     "Rocket was designed by Robert Brunel.",
+     "Rocket was designed by James Watt."
+    ],
+    "build_decoys": [
+     "Thomas",
+     "Brunel",
+     "Watt",
+     "James"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How fast was Rocket's top speed, in miles an hour?",
+    "answer": "Rocket's top speed was about {30} miles an hour.",
+    "distractors": [
+     "10",
+     "50",
+     "100",
+     "3"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "Rocket's top speed",
+     "was about",
+     "30 miles an hour."
+    ],
+    "chunk_decoys": [
+     "was nearly",
+     "100 miles an hour."
+    ],
+    "sentence_decoys": [
+     "Rocket's top speed was about 3 miles an hour.",
+     "Rocket's top speed was about 100 miles an hour.",
+     "Rocket's top speed was about 50 miles an hour."
+    ],
+    "build_decoys": [
+     "100",
+     "50",
+     "slow",
+     "fast"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "famous",
+  "id": "fam-10",
+  "title": "Shackleton's Endurance",
+  "sentences": [
+   "In 1914, an explorer called Ernest Shackleton set sail for Antarctica in the ship Endurance.",
+   "He planned to lead a team across the frozen land on foot.",
+   "Before they could land, thick ice closed in around the ship.",
+   "The Endurance was stuck for months, and the men lived on board all winter.",
+   "In the end, the moving ice crushed the ship, and she sank in 1915.",
+   "All 28 men climbed out onto the ice and made a camp.",
+   "Later they sailed their lifeboats to a rocky place called Elephant Island.",
+   "Shackleton and five others then sailed on to South Georgia to fetch help.",
+   "Months later, a rescue ship arrived, and every man was brought home safely.",
+   "In 2022, scientists used an underwater robot to find the wreck of the Endurance.",
+   "It lay about three kilometres down in the icy sea."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10
+   ]
+  ],
+  "words": 140,
+  "yue": [
+   "1914年，探險家歐內斯特·沙克爾頓坐一艘叫堅忍號嘅船出發去南極洲。",
+   "佢計劃帶領一隊人，步行橫過冰封嘅陸地。",
+   "佢哋未登陸之前，厚厚嘅冰已經將船圍住。",
+   "堅忍號被困咗幾個月，啲人成個冬天都住喺船上面。",
+   "最後，移動嘅冰壓壞咗條船，佢喺1915年沉咗。",
+   "二十八個人全部爬落冰面，搭起營地。",
+   "之後佢哋划救生艇去一個岩石島，叫象島。",
+   "沙克爾頓同另外五個人再航行去南喬治亞島搵人幫手。",
+   "幾個月之後，一艘救援船到達，每個人都安全咁返到屋企。",
+   "2022年，科學家用一部水底機械人搵到堅忍號嘅沉船。",
+   "沉船喺冰冷嘅海入面大約三公里深嘅地方。"
+  ],
+  "picture_prompt": "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The wooden ship Endurance stuck fast among huge blue-white ice blocks in the Weddell Sea, low golden polar sun, long shadows, ice stretching to the horizon, calm and majestic.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A three-masted wooden polar ship, Endurance, with steam funnel and furled sails, leaving a grey English harbour in 1914, small crowd waving from the quay far away, pale morning sky.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. The wooden ship Endurance stuck fast among huge blue-white ice blocks in the Weddell Sea, low golden polar sun, long shadows, ice stretching to the horizon, calm and majestic.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A small camp of orange-brown tents and upturned wooden lifeboats on a wide flat ice field, tiny figures in thick fur and wool clothes seen from behind, sled dogs resting, huge icebergs behind, cold pink light.",
+   "Realistic painted children's-encyclopaedia illustration, warm natural light, rich detail, 16:9 landscape. No text, letters or numbers anywhere in the image, no close-up of any real person's face, nothing frightening. A small underwater robot with bright lights hovering above the dark wooden wreck of Endurance on the deep sea floor, the ship's rail and stern visible, cold blue-green water, particles floating."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#D5ECF7\"/><circle cx=\"50\" cy=\"35\" r=\"16\" fill=\"#FFF3B0\"/><rect y=\"130\" width=\"320\" height=\"50\" fill=\"#EEF8FC\"/><polygon points=\"0,130 40,95 90,130\" fill=\"#FFFFFF\"/><polygon points=\"230,130 270,80 320,130\" fill=\"#FFFFFF\"/><polygon points=\"270,80 255,100 280,100\" fill=\"#BFE0F0\"/><rect x=\"100\" y=\"104\" width=\"100\" height=\"22\" fill=\"#6E4F2A\" rx=\"5\"/><rect x=\"100\" y=\"108\" width=\"100\" height=\"5\" fill=\"#B5342A\"/><line x1=\"125\" y1=\"104\" x2=\"125\" y2=\"55\" stroke=\"#4A2C17\" stroke-width=\"3\"/><line x1=\"150\" y1=\"104\" x2=\"150\" y2=\"45\" stroke=\"#4A2C17\" stroke-width=\"3\"/><line x1=\"175\" y1=\"104\" x2=\"175\" y2=\"58\" stroke=\"#4A2C17\" stroke-width=\"3\"/><polygon points=\"126,60 126,98 144,98 144,66\" fill=\"#F2EDE0\"/><polygon points=\"151,52 151,98 169,98 169,60\" fill=\"#F2EDE0\"/><ellipse cx=\"150\" cy=\"130\" rx=\"70\" ry=\"8\" fill=\"#DCEFF7\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Which explorer led the team on the Endurance?",
+    "answer": "An explorer called Ernest {Shackleton} led the team.",
+    "distractors": [
+     "Scott",
+     "Hillary",
+     "Carter",
+     "Cook"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "An explorer",
+     "called Ernest Shackleton",
+     "led the team."
+    ],
+    "chunk_decoys": [
+     "called Captain Scott",
+     "led the ship."
+    ],
+    "sentence_decoys": [
+     "An explorer called Ernest Scott led the team.",
+     "An explorer called Ernest Hillary led the team.",
+     "An explorer called Howard Carter led the team."
+    ],
+    "build_decoys": [
+     "Scott",
+     "Hillary",
+     "Carter",
+     "Cook"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What did the moving ice do to the ship?",
+    "answer": "The moving ice {crushed} the ship.",
+    "distractors": [
+     "lifted",
+     "saved",
+     "painted",
+     "warmed"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "The moving ice",
+     "crushed",
+     "the ship."
+    ],
+    "chunk_decoys": [
+     "lifted",
+     "the ice."
+    ],
+    "sentence_decoys": [
+     "The moving ice lifted the ship.",
+     "The moving ice saved the ship.",
+     "The moving ice painted the ship."
+    ],
+    "build_decoys": [
+     "lifted",
+     "saved",
+     "painted",
+     "warmed"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Where did they sail their lifeboats to?",
+    "answer": "They sailed to a rocky place called {Elephant} {Island}.",
+    "distractors": [
+     "Easter",
+     "Treasure",
+     "Greenland",
+     "Iceland"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "They sailed",
+     "to a rocky place",
+     "called Elephant Island."
+    ],
+    "chunk_decoys": [
+     "to a sandy beach",
+     "called Treasure Island."
+    ],
+    "sentence_decoys": [
+     "They sailed to a rocky place called Treasure Island.",
+     "They sailed to a rocky place called Easter Island.",
+     "They sailed to a sandy beach called Elephant Island."
+    ],
+    "build_decoys": [
+     "Treasure",
+     "Easter",
+     "Greenland",
+     "sandy"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What happened to the men in the end?",
+    "answer": "Every man was brought home {safely}.",
+    "distractors": [
+     "quickly",
+     "sadly",
+     "alone",
+     "yesterday"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "Every man",
+     "was brought home",
+     "safely."
+    ],
+    "chunk_decoys": [
+     "was left behind",
+     "alone."
+    ],
+    "sentence_decoys": [
+     "Every man was left behind.",
+     "Only five men were brought home.",
+     "Every man was left on Elephant Island."
+    ],
+    "build_decoys": [
+     "quickly",
+     "alone",
+     "sadly",
+     "never"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What did scientists use to find the wreck in 2022?",
+    "answer": "Scientists used an underwater {robot} to find it.",
+    "distractors": [
+     "diver",
+     "plane",
+     "whale",
+     "net"
+    ],
+    "hint": "Look at sentence 10.",
+    "chunks": [
+     "Scientists used",
+     "an underwater robot",
+     "to find it."
+    ],
+    "chunk_decoys": [
+     "an underwater plane",
+     "to catch fish."
+    ],
+    "sentence_decoys": [
+     "Scientists used an underwater plane to find it.",
+     "Scientists used a fishing net to find it.",
+     "Scientists used a hot air balloon to find it."
+    ],
+    "build_decoys": [
+     "diver",
+     "whale",
+     "net",
+     "plane"
+    ]
+   }
+  ]
+ }
+]

@@ -14,3 +14,6 @@ graphify-out/
 
 # image tool call ledger (local)
 tools/.image-calls.json
+
+# game voices live outside the repo (tools/audio/RUN.md)
+/audio/

@@ -1,0 +1,3376 @@
+[
+ {
+  "set": "general",
+  "id": "gen-01",
+  "title": "The Colour-Changing Octopus",
+  "sentences": [
+   "An octopus can change its colour very quickly.",
+   "Tiny bags of colour in its skin can grow bigger or smaller.",
+   "This helps the octopus to hide from danger in the sea.",
+   "It can look like a rock, some seaweed or the sandy sea floor.",
+   "Its skin can also change from smooth to bumpy.",
+   "An octopus has eight arms and three hearts.",
+   "Its blood is blue, not red.",
+   "It has no bones, so it can squeeze into tiny gaps.",
+   "Each arm can taste and feel things all by itself.",
+   "Look very closely, or you might still miss it!"
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "八爪魚可以好快咁變色。",
+   "佢皮膚入面啲細細個嘅色素袋，可以變大或者變細。",
+   "咁樣可以幫八爪魚喺海入面匿埋，避開危險。",
+   "佢可以變得好似一嚿石頭、一啲海草，或者沙質嘅海底。",
+   "佢塊皮仲可以由滑滑哋變到凹凹凸凸。",
+   "八爪魚有八條觸手同三個心臟。",
+   "佢嘅血係藍色，唔係紅色。",
+   "佢冇骨，所以可以鑽入好窄嘅罅度。",
+   "每條觸手都可以自己嚐到味道，又摸到嘢。",
+   "睇得仔細啲啦，唔係你可能都會睇漏佢！"
+  ],
+  "words": 97,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A cheerful orange octopus resting beside a grey rock on a sandy sea floor, its skin colours slightly matching the rock, with green seaweed and a few bubbles, clear blue water.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. An orange octopus resting on a sandy sea floor in clear, sunlit blue water, its skin showing soft shifting colours.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A close view of an octopus's skin showing tiny patches of colour blending from orange to brown, with a rock and seaweed softly out of focus behind it.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. An octopus with eight soft arms and no bones squeezing through a narrow gap in a rocky reef, calm blue light.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. An octopus touching a shell with the suckers on one curling arm, its body half-hidden against a speckled rock."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#BFE3EE\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"40\" fill=\"#EBD7A4\"/><ellipse cx=\"250\" cy=\"142\" rx=\"58\" ry=\"40\" fill=\"#8A8476\"/><ellipse cx=\"262\" cy=\"128\" rx=\"34\" ry=\"22\" fill=\"#9D9686\"/><path d=\"M290 150 Q280 120 292 95 Q300 75 288 55\" fill=\"none\" stroke=\"#3E8E5A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M305 150 Q312 125 304 105\" fill=\"none\" stroke=\"#3E8E5A\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M82 98 Q55 130 80 152\" fill=\"none\" stroke=\"#E8845A\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 106 Q88 145 108 158\" fill=\"none\" stroke=\"#E8845A\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M112 108 Q120 150 142 154\" fill=\"none\" stroke=\"#E8845A\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M126 104 Q155 125 170 150\" fill=\"none\" stroke=\"#E8845A\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M138 92 Q175 98 192 118\" fill=\"none\" stroke=\"#E8845A\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"110\" cy=\"72\" rx=\"40\" ry=\"36\" fill=\"#E8845A\"/><circle cx=\"98\" cy=\"56\" r=\"5\" fill=\"#F2A98A\"/><circle cx=\"120\" cy=\"52\" r=\"4\" fill=\"#F2A98A\"/><circle cx=\"128\" cy=\"66\" r=\"3\" fill=\"#F2A98A\"/><circle cx=\"97\" cy=\"78\" r=\"8\" fill=\"#FFFFFF\"/><circle cx=\"123\" cy=\"78\" r=\"8\" fill=\"#FFFFFF\"/><circle cx=\"99\" cy=\"80\" r=\"4\" fill=\"#1B1A20\"/><circle cx=\"125\" cy=\"80\" r=\"4\" fill=\"#1B1A20\"/><circle cx=\"165\" cy=\"40\" r=\"5\" fill=\"#E4F5FA\"/><circle cx=\"178\" cy=\"25\" r=\"3\" fill=\"#E4F5FA\"/><circle cx=\"40\" cy=\"60\" r=\"4\" fill=\"#E4F5FA\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What can an octopus change very quickly?",
+    "answer": "An octopus can change its {colour} very quickly.",
+    "distractors": [
+     "name",
+     "bones",
+     "voice",
+     "arms"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "An octopus can change",
+     "its colour",
+     "very quickly."
+    ],
+    "chunk_decoys": [
+     "its name",
+     "very slowly."
+    ],
+    "sentence_decoys": [
+     "An octopus can change its bones very quickly.",
+     "An octopus can change its colour very slowly.",
+     "An octopus can change its voice very quickly."
+    ],
+    "build_decoys": [
+     "name",
+     "bones",
+     "voice",
+     "slowly"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Why does an octopus change colour?",
+    "answer": "An octopus changes colour to {hide} from {danger}.",
+    "distractors": [
+     "play",
+     "swim",
+     "food",
+     "friends"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "An octopus changes colour",
+     "to hide",
+     "from danger."
+    ],
+    "chunk_decoys": [
+     "to sing",
+     "from food."
+    ],
+    "sentence_decoys": [
+     "An octopus changes colour to play with its friends.",
+     "An octopus changes colour to look like the sky.",
+     "An octopus changes colour to dance with its friends."
+    ],
+    "build_decoys": [
+     "play",
+     "swim",
+     "food",
+     "friends"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "inference",
+    "q": "Why is an octopus hard to spot?",
+    "answer": "An octopus is hard to spot because its colour can {copy} the rocks and sea floor.",
+    "distractors": [
+     "break",
+     "lose",
+     "wash",
+     "hurt"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "An octopus is hard to spot",
+     "because its colour can copy",
+     "the rocks and sea floor."
+    ],
+    "chunk_decoys": [
+     "because it is very big",
+     "the sky and clouds."
+    ],
+    "sentence_decoys": [
+     "An octopus is hard to spot because its colour never changes in the sea.",
+     "An octopus is hard to spot because it cannot squeeze into any gaps.",
+     "An octopus is hard to spot because it stays on dry land all day."
+    ],
+    "build_decoys": [
+     "melt",
+     "bright",
+     "noisy",
+     "sky",
+     "lunchtime"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "How many hearts does an octopus have?",
+    "answer": "An octopus has {three} hearts.",
+    "distractors": [
+     "two",
+     "four",
+     "eight",
+     "ten"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "An octopus has",
+     "three hearts."
+    ],
+    "chunk_decoys": [
+     "eight hearts.",
+     "one heart."
+    ],
+    "sentence_decoys": [
+     "An octopus has eight hearts.",
+     "An octopus has ten hearts.",
+     "An octopus has one heart."
+    ],
+    "build_decoys": [
+     "two",
+     "four",
+     "eight",
+     "ten"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "vocab",
+    "q": "Which word in sentence 8 means \"small spaces between things\"?",
+    "answer": "The word {gaps} means small spaces between things.",
+    "distractors": [
+     "bones",
+     "squeeze",
+     "tiny",
+     "no"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "The word gaps",
+     "means small spaces",
+     "between things."
+    ],
+    "chunk_decoys": [
+     "means loud noises",
+     "means hot water."
+    ],
+    "sentence_decoys": [
+     "The word gaps means big rooms inside a house.",
+     "The word gaps means long arms with many hearts.",
+     "The word gaps means loud noises under the water."
+    ],
+    "build_decoys": [
+     "bones",
+     "loud",
+     "huge",
+     "rocks"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-02",
+  "title": "The Honeybee Dance",
+  "sentences": [
+   "A honeybee finds some flowers full of sweet nectar.",
+   "She flies back to the hive, which is the bees' home.",
+   "There, she does a waggle dance for the other bees.",
+   "She wiggles her body as she walks in a straight line.",
+   "The direction of her dance shows the way to the flowers.",
+   "A longer dance means the flowers are further away.",
+   "The other bees watch closely, then fly off to find the food.",
+   "It is like a little map made by dancing!",
+   "All the worker bees are female, and they do many jobs in the hive.",
+   "The queen bee lays the eggs that grow into new bees.",
+   "In winter, the bees stay inside and eat the honey they saved."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10
+   ]
+  ],
+  "yue": [
+   "蜜蜂搵到一啲有好多甜花蜜嘅花。",
+   "佢飛返蜂巢，蜂巢就係蜜蜂嘅屋企。",
+   "喺度，佢會跳搖擺舞畀其他蜜蜂睇。",
+   "佢一邊喺一條直線上面行，一邊搖擺身體。",
+   "佢跳舞嘅方向，話畀大家知去花嗰度點行。",
+   "跳得越耐，就代表啲花越遠。",
+   "其他蜜蜂仔細咁睇，然後就飛出去搵嘢食。",
+   "就好似跳舞畫出嚟嘅一張小地圖咁！",
+   "所有工蜂都係雌性，佢哋喺蜂巢入面有好多工作要做。",
+   "蜂后會生蛋，啲蛋會變成新嘅蜜蜂。",
+   "冬天嘅時候，蜜蜂會留喺入面，食返佢哋儲起嘅蜜糖。"
+  ],
+  "words": 119,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A friendly honeybee doing a little wiggle dance on a honeycomb inside a cosy beehive, with two other bees watching, and a sunny meadow of colourful flowers visible through the hive entrance.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A honeybee landing on a purple flower in a sunny summer meadow, drops of nectar glistening, soft green background.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. Inside a golden beehive, one bee doing a waggle dance on the honeycomb while other bees gather around and watch, warm amber light.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A wooden beehive in a flowery meadow, with bees flying out of its entrance towards bright flowers in the far distance, blue sky.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A cutaway view of a wooden beehive standing in a snowy garden, bees clustered tightly together on golden honeycomb inside, one larger queen bee among them."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#DDF1FA\"/><rect x=\"0\" y=\"142\" width=\"320\" height=\"38\" fill=\"#9BCB7A\"/><circle cx=\"285\" cy=\"35\" r=\"16\" fill=\"#FFE27A\"/><ellipse cx=\"68\" cy=\"112\" rx=\"40\" ry=\"46\" fill=\"#E3AE43\"/><path d=\"M30 100 Q68 116 106 100\" fill=\"none\" stroke=\"#B98425\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 122 Q68 138 108 122\" fill=\"none\" stroke=\"#B98425\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"68\" cy=\"148\" rx=\"11\" ry=\"9\" fill=\"#5B3A1E\"/><rect x=\"40\" y=\"156\" width=\"56\" height=\"6\" fill=\"#C9962F\" rx=\"3\"/><path d=\"M105 100 Q160 60 215 100\" fill=\"none\" stroke=\"#F2A53A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2 8\"/><rect x=\"236\" y=\"108\" width=\"4\" height=\"40\" fill=\"#4F9A52\"/><circle cx=\"238\" cy=\"88\" r=\"9\" fill=\"#F27BA5\"/><circle cx=\"250\" cy=\"100\" r=\"9\" fill=\"#F27BA5\"/><circle cx=\"238\" cy=\"112\" r=\"9\" fill=\"#F27BA5\"/><circle cx=\"226\" cy=\"100\" r=\"9\" fill=\"#F27BA5\"/><circle cx=\"238\" cy=\"100\" r=\"7\" fill=\"#F7D44A\"/><rect x=\"272\" y=\"122\" width=\"4\" height=\"26\" fill=\"#4F9A52\"/><circle cx=\"274\" cy=\"114\" r=\"9\" fill=\"#9B7BE0\"/><circle cx=\"274\" cy=\"114\" r=\"4\" fill=\"#F7D44A\"/><ellipse cx=\"150\" cy=\"60\" rx=\"11\" ry=\"7\" fill=\"#E8F6FB\" transform=\"rotate(-25 150 60)\"/><ellipse cx=\"168\" cy=\"58\" rx=\"11\" ry=\"7\" fill=\"#E8F6FB\" transform=\"rotate(25 168 58)\"/><ellipse cx=\"160\" cy=\"72\" rx=\"20\" ry=\"13\" fill=\"#F5C842\"/><path d=\"M152 62 L152 82\" fill=\"none\" stroke=\"#1B1A20\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M163 60 L163 84\" fill=\"none\" stroke=\"#1B1A20\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><circle cx=\"181\" cy=\"72\" r=\"8\" fill=\"#1B1A20\"/><circle cx=\"184\" cy=\"70\" r=\"2\" fill=\"#FFFFFF\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where does the bee fly back to?",
+    "answer": "The bee flies back to her {hive}.",
+    "distractors": [
+     "garden",
+     "field",
+     "shop",
+     "shed"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The bee flies back",
+     "to her hive."
+    ],
+    "chunk_decoys": [
+     "to her garden.",
+     "to the field."
+    ],
+    "sentence_decoys": [
+     "The bee flies back to her garden.",
+     "The bee flies back to her shop.",
+     "The bee flies back to her school."
+    ],
+    "build_decoys": [
+     "garden",
+     "field",
+     "shop",
+     "shed"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What kind of dance does she do?",
+    "answer": "She does a {waggle} dance for the other bees.",
+    "distractors": [
+     "sleepy",
+     "noisy",
+     "tiny",
+     "jumping"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "She does",
+     "a waggle dance",
+     "for the other bees."
+    ],
+    "chunk_decoys": [
+     "a sleepy dance",
+     "for the farmers."
+    ],
+    "sentence_decoys": [
+     "She does a sleepy dance for the other bees.",
+     "She does a noisy song for the other bees.",
+     "She does a jumping dance for the farmers."
+    ],
+    "build_decoys": [
+     "sleepy",
+     "noisy",
+     "tiny",
+     "jumping"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "vocab",
+    "q": "Which word in sentence 4 means \"moves in quick little shakes\"?",
+    "answer": "The word {wiggles} means moves in quick little shakes.",
+    "distractors": [
+     "walks",
+     "body",
+     "straight",
+     "line"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "The word wiggles",
+     "means moves",
+     "in quick little shakes."
+    ],
+    "chunk_decoys": [
+     "means sleeps",
+     "in a big circle."
+    ],
+    "sentence_decoys": [
+     "The word wiggles means sleeps for a very long time.",
+     "The word wiggles means flies far away to the sea.",
+     "The word wiggles means sits still in the cold."
+    ],
+    "build_decoys": [
+     "walks",
+     "body",
+     "straight",
+     "line"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What does a longer dance tell the other bees?",
+    "answer": "A longer dance means the flowers are {further} away.",
+    "distractors": [
+     "closer",
+     "smaller",
+     "sweeter",
+     "bigger"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "A longer dance means",
+     "the flowers are",
+     "further away."
+    ],
+    "chunk_decoys": [
+     "closer to home.",
+     "right next door."
+    ],
+    "sentence_decoys": [
+     "A longer dance means the flowers are nearer to the hive.",
+     "A longer dance means the flowers are right next door.",
+     "A longer dance means there are no flowers at all."
+    ],
+    "build_decoys": [
+     "closer",
+     "smaller",
+     "sweeter",
+     "bigger"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What do the other bees go to find?",
+    "answer": "The other bees fly off to find the {food}.",
+    "distractors": [
+     "queen",
+     "hive",
+     "rain",
+     "map"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "The other bees",
+     "fly off",
+     "to find the food."
+    ],
+    "chunk_decoys": [
+     "stay in bed",
+     "to find a shop."
+    ],
+    "sentence_decoys": [
+     "The other bees fly off to find the rain.",
+     "The other bees stay in bed to find the food.",
+     "The other bees fly off to find a shop."
+    ],
+    "build_decoys": [
+     "queen",
+     "hive",
+     "rain",
+     "map"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-03",
+  "title": "Emperor Penguins",
+  "sentences": [
+   "Emperor penguins are the tallest penguins in the world.",
+   "They live in Antarctica, a frozen land at the bottom of the world.",
+   "Thick feathers and a layer of fat keep out the cold.",
+   "In winter, the mother lays one egg.",
+   "Then the father keeps the egg warm on top of his feet.",
+   "He keeps it warm for about two months and does not eat.",
+   "Many fathers huddle close together to stay warm.",
+   "They take turns to stand on the cold outside edge.",
+   "When the chick hatches, the mother comes back from the sea to feed it.",
+   "Penguins cannot fly, but they are brilliant swimmers."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "帝企鵝係世界上最高嘅企鵝。",
+   "佢哋住喺南極洲，嗰度係世界最底嗰頭，成片地都結晒冰。",
+   "厚厚嘅羽毛同一層脂肪，可以擋住寒冷。",
+   "冬天嘅時候，企鵝媽媽會生一隻蛋。",
+   "跟住企鵝爸爸會將隻蛋放喺自己對腳上面保暖。",
+   "佢幫隻蛋保暖大約兩個月，期間唔食嘢。",
+   "好多企鵝爸爸會擠埋一齊取暖。",
+   "佢哋會輪流企喺最出面、最凍嗰邊。",
+   "小企鵝孵出嚟嗰陣，企鵝媽媽就會由海入面返嚟餵佢。",
+   "企鵝唔識飛，但係佢哋游水好叻。"
+  ],
+  "words": 104,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A tall emperor penguin dad standing on the snow with a fluffy grey chick on top of his feet, a few other penguins huddled together behind him, pale blue icy sky.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A group of tall emperor penguins standing on pale blue Antarctic ice under a soft pink and blue sky, distant icy mountains.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A father emperor penguin standing on the ice with a single egg resting on top of his feet, tucked under a fold of belly feathers, gentle snow in the air.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A big huddle of emperor penguins packed closely together on the ice seen from slightly above, the birds at the outer edge facing the wind, a light snow flurry.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A mother emperor penguin walking across the ice from the sea towards a fluffy grey chick, and in the background another penguin diving into clear blue water."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#D6ECF7\"/><polygon points=\"0,120 70,70 130,110 200,60 270,105 320,85 320,130 0,130\" fill=\"#E3F0F6\"/><rect x=\"0\" y=\"120\" width=\"320\" height=\"60\" fill=\"#F7FBFD\"/><ellipse cx=\"120\" cy=\"112\" rx=\"10\" ry=\"34\" fill=\"#1F2430\" transform=\"rotate(15 120 112)\"/><ellipse cx=\"180\" cy=\"112\" rx=\"10\" ry=\"34\" fill=\"#1F2430\" transform=\"rotate(-15 180 112)\"/><ellipse cx=\"150\" cy=\"108\" rx=\"32\" ry=\"56\" fill=\"#1F2430\"/><ellipse cx=\"150\" cy=\"118\" rx=\"22\" ry=\"44\" fill=\"#FFFFFF\"/><ellipse cx=\"150\" cy=\"72\" rx=\"16\" ry=\"8\" fill=\"#F5C95A\"/><circle cx=\"150\" cy=\"56\" r=\"17\" fill=\"#1F2430\"/><polygon points=\"164,56 180,60 164,65\" fill=\"#F08A2C\"/><circle cx=\"158\" cy=\"52\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"159\" cy=\"52\" r=\"1.5\" fill=\"#1B1A20\"/><ellipse cx=\"138\" cy=\"162\" rx=\"12\" ry=\"5\" fill=\"#F08A2C\"/><ellipse cx=\"163\" cy=\"162\" rx=\"12\" ry=\"5\" fill=\"#F08A2C\"/><ellipse cx=\"238\" cy=\"150\" rx=\"15\" ry=\"19\" fill=\"#B8BDC6\"/><circle cx=\"238\" cy=\"128\" r=\"10\" fill=\"#6B7280\"/><circle cx=\"241\" cy=\"126\" r=\"2\" fill=\"#FFFFFF\"/><polygon points=\"247,128 255,131 247,134\" fill=\"#F08A2C\"/><ellipse cx=\"238\" cy=\"168\" rx=\"9\" ry=\"3.5\" fill=\"#F08A2C\"/><circle cx=\"40\" cy=\"40\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"90\" cy=\"25\" r=\"2.5\" fill=\"#FFFFFF\"/><circle cx=\"260\" cy=\"40\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"60\" r=\"2.5\" fill=\"#FFFFFF\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where do emperor penguins live?",
+    "answer": "Emperor penguins live in {Antarctica}.",
+    "distractors": [
+     "Iceland",
+     "Scotland",
+     "Canada",
+     "Brazil"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "Emperor penguins",
+     "live in Antarctica."
+    ],
+    "chunk_decoys": [
+     "live in Iceland.",
+     "live in Scotland."
+    ],
+    "sentence_decoys": [
+     "Emperor penguins live in Iceland.",
+     "Emperor penguins live in Canada.",
+     "Emperor penguins live in Brazil."
+    ],
+    "build_decoys": [
+     "Iceland",
+     "Scotland",
+     "Canada",
+     "Brazil"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Who keeps the egg warm?",
+    "answer": "The {father} keeps the egg warm.",
+    "distractors": [
+     "mother",
+     "chick",
+     "seal",
+     "whale"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "The father",
+     "keeps the egg warm."
+    ],
+    "chunk_decoys": [
+     "The mother",
+     "The chick"
+    ],
+    "sentence_decoys": [
+     "The mother keeps the egg warm.",
+     "The chick keeps the egg warm.",
+     "The seal keeps the egg warm."
+    ],
+    "build_decoys": [
+     "mother",
+     "chick",
+     "seal",
+     "whale"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "How long does he keep the egg warm?",
+    "answer": "He keeps it warm for about {two} months.",
+    "distractors": [
+     "one",
+     "five",
+     "ten",
+     "twelve"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "He keeps it warm",
+     "for about two months."
+    ],
+    "chunk_decoys": [
+     "for about ten months.",
+     "for about five months."
+    ],
+    "sentence_decoys": [
+     "He keeps it warm for about ten months.",
+     "He keeps it warm for about five months.",
+     "He keeps it warm for about twelve months."
+    ],
+    "build_decoys": [
+     "one",
+     "five",
+     "ten",
+     "twelve"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "Which word in sentence 7 means \"stand close together\"?",
+    "answer": "The word {huddle} means to stand close together.",
+    "distractors": [
+     "fathers",
+     "close",
+     "together",
+     "warm"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "The word huddle",
+     "means to stand",
+     "close together."
+    ],
+    "chunk_decoys": [
+     "means to swim",
+     "far apart."
+    ],
+    "sentence_decoys": [
+     "The word huddle means to swim far away alone.",
+     "The word huddle means to jump high in the air.",
+     "The word huddle means to sleep in a tall tree."
+    ],
+    "build_decoys": [
+     "fathers",
+     "warm",
+     "alone",
+     "apart",
+     "away"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Who comes back from the sea when the chick hatches?",
+    "answer": "When the chick hatches, the {mother} comes back from the sea.",
+    "distractors": [
+     "father",
+     "chick",
+     "seal",
+     "whale"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "When the chick hatches,",
+     "the mother comes back",
+     "from the sea."
+    ],
+    "chunk_decoys": [
+     "the father flies off",
+     "from the cave."
+    ],
+    "sentence_decoys": [
+     "When the chick hatches, the mother never comes back from the sea.",
+     "When the chick hatches, the father flies off into the sky.",
+     "When the chick hatches, the mother runs far away from the sea."
+    ],
+    "build_decoys": [
+     "father",
+     "seal",
+     "whale",
+     "ship"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-04",
+  "title": "Dinosaur Footprints on Skye",
+  "sentences": [
+   "The Isle of Skye is a beautiful island in Scotland.",
+   "About 170 million years ago, dinosaurs walked on its shores.",
+   "Back then, the edge of a shallow lagoon was soft and muddy.",
+   "The dinosaurs left footprints in the mud.",
+   "Over time, the mud turned into hard rock.",
+   "This kept the footprints safe for millions of years.",
+   "At Staffin, you can see them when the sea goes out at low tide.",
+   "Scientists have found hundreds more prints at other places on Skye.",
+   "Some were made by huge, long-necked dinosaurs.",
+   "Other prints were made by stegosaurs, which had bony plates along their backs."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "斯凱島係蘇格蘭一個好靚嘅島。",
+   "大約一億七千萬年前，恐龍曾經喺佢嘅海岸行過。",
+   "嗰陣時，淺水湖嘅岸邊又軟又多泥。",
+   "啲恐龍喺泥度留低咗腳印。",
+   "過咗好耐，啲泥變成咗堅硬嘅石頭。",
+   "咁樣令啲腳印安全咁保存咗幾百萬年。",
+   "喺斯塔芬，退潮嗰陣，你就睇得到佢哋。",
+   "科學家喺斯凱島其他地方，仲發現咗幾百個腳印。",
+   "有啲係由好大隻、頸好長嘅恐龍留低嘅。",
+   "其他腳印係劍龍留低嘅，劍龍嘅背上面有一塊塊嘅骨板。"
+  ],
+  "words": 101,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A rocky Scottish beach on the Isle of Skye at low tide with big three-toed dinosaur footprints in the wet rock, a friendly long-necked dinosaur in the misty green hills behind, and calm grey-blue sea.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. The green hills and dramatic sea cliffs of the Isle of Skye in Scotland, soft morning mist over the water, no people.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. The soft muddy edge of a shallow lagoon about 170 million years ago, a line of large dinosaur footprints pressed into the wet mud, gentle sunlight, calm.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A modern rocky shore on Skye at low tide, the sea drawn far back, with large footprint-shaped hollows in the grey rock, no people.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A long-necked sauropod dinosaur and a stegosaurus with bony back plates walking slowly beside a shallow prehistoric lagoon, ferns and soft light."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#E9F1F5\"/><circle cx=\"60\" cy=\"35\" r=\"15\" fill=\"#FFE27A\"/><polygon points=\"0,100 50,78 110,98 170,70 240,96 320,80 320,105 0,105\" fill=\"#5E8C61\"/><rect x=\"0\" y=\"100\" width=\"320\" height=\"26\" fill=\"#6FB2C9\"/><rect x=\"0\" y=\"126\" width=\"320\" height=\"54\" fill=\"#E3CFA0\"/><ellipse cx=\"250\" cy=\"106\" rx=\"28\" ry=\"15\" fill=\"#7BAF6E\"/><path d=\"M268 98 Q290 76 284 56\" fill=\"none\" stroke=\"#7BAF6E\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"286\" cy=\"53\" rx=\"9\" ry=\"6\" fill=\"#7BAF6E\"/><path d=\"M226 108 Q205 114 193 106\" fill=\"none\" stroke=\"#7BAF6E\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"236\" y=\"114\" width=\"6\" height=\"16\" fill=\"#6A9C5E\"/><rect x=\"258\" y=\"114\" width=\"6\" height=\"16\" fill=\"#6A9C5E\"/><circle cx=\"289\" cy=\"52\" r=\"1.5\" fill=\"#1B1A20\"/><ellipse cx=\"90\" cy=\"152\" rx=\"12\" ry=\"9\" fill=\"#C9B07A\"/><ellipse cx=\"78\" cy=\"140\" rx=\"4\" ry=\"7\" fill=\"#C9B07A\" transform=\"rotate(-25 78 140)\"/><ellipse cx=\"90\" cy=\"136\" rx=\"4\" ry=\"8\" fill=\"#C9B07A\"/><ellipse cx=\"102\" cy=\"140\" rx=\"4\" ry=\"7\" fill=\"#C9B07A\" transform=\"rotate(25 102 140)\"/><ellipse cx=\"170\" cy=\"164\" rx=\"12\" ry=\"9\" fill=\"#C9B07A\"/><ellipse cx=\"158\" cy=\"152\" rx=\"4\" ry=\"7\" fill=\"#C9B07A\" transform=\"rotate(-25 158 152)\"/><ellipse cx=\"170\" cy=\"148\" rx=\"4\" ry=\"8\" fill=\"#C9B07A\"/><ellipse cx=\"182\" cy=\"152\" rx=\"4\" ry=\"7\" fill=\"#C9B07A\" transform=\"rotate(25 182 152)\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where is the Isle of Skye?",
+    "answer": "The Isle of Skye is in {Scotland}.",
+    "distractors": [
+     "Wales",
+     "England",
+     "Ireland",
+     "France"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The Isle of Skye",
+     "is in Scotland."
+    ],
+    "chunk_decoys": [
+     "is in Wales.",
+     "is in France."
+    ],
+    "sentence_decoys": [
+     "The Isle of Skye is in Wales.",
+     "The Isle of Skye is in Ireland.",
+     "The Isle of Skye is in France."
+    ],
+    "build_decoys": [
+     "Wales",
+     "England",
+     "Ireland",
+     "France"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "How long ago did the dinosaurs walk there?",
+    "answer": "The dinosaurs walked there about 170 {million} years ago.",
+    "distractors": [
+     "thousand",
+     "hundred",
+     "billion",
+     "trillion"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The dinosaurs walked there",
+     "about 170 million",
+     "years ago."
+    ],
+    "chunk_decoys": [
+     "about 170 thousand",
+     "about 170 billion"
+    ],
+    "sentence_decoys": [
+     "The dinosaurs walked there about 170 thousand years ago.",
+     "The dinosaurs walked there about 170 billion years ago.",
+     "The dinosaurs walked there about 170 trillion years ago."
+    ],
+    "build_decoys": [
+     "thousand",
+     "hundred",
+     "billion",
+     "trillion"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "inference",
+    "q": "Why can we still see the footprints today?",
+    "answer": "The soft mud turned into hard {rock}.",
+    "distractors": [
+     "snow",
+     "sand",
+     "ice",
+     "water"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "The soft mud",
+     "turned into",
+     "hard rock."
+    ],
+    "chunk_decoys": [
+     "hard ice.",
+     "hard snow."
+    ],
+    "sentence_decoys": [
+     "The soft mud turned into hard snow.",
+     "The soft mud turned into hard ice.",
+     "The soft mud turned into hard glass."
+    ],
+    "build_decoys": [
+     "snow",
+     "sand",
+     "ice",
+     "water"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "Which word in sentence 6 means \"not in danger\"?",
+    "answer": "The word {safe} means not in danger.",
+    "distractors": [
+     "footprints",
+     "kept",
+     "years",
+     "millions"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "The word safe",
+     "means not",
+     "in danger."
+    ],
+    "chunk_decoys": [
+     "means always",
+     "in a hurry."
+    ],
+    "sentence_decoys": [
+     "The word safe means very close to danger.",
+     "The word safe means lost in the deep sea.",
+     "The word safe means covered in thick mud."
+    ],
+    "build_decoys": [
+     "footprints",
+     "kept",
+     "years",
+     "millions"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "When can you see the footprints at Staffin?",
+    "answer": "You can see them when the sea goes out at low {tide}.",
+    "distractors": [
+     "moon",
+     "sun",
+     "wind",
+     "storm"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "You can see them",
+     "when the sea goes out",
+     "at low tide."
+    ],
+    "chunk_decoys": [
+     "when the sea comes in",
+     "at high tide."
+    ],
+    "sentence_decoys": [
+     "You can see them when the sea comes in at high tide.",
+     "You can see them when the snow falls on the beach.",
+     "You can see them when the sea is covered by thick ice."
+    ],
+    "build_decoys": [
+     "moon",
+     "sun",
+     "wind",
+     "storm"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-05",
+  "title": "A Fox in the City",
+  "sentences": [
+   "Foxes live in towns and cities as well as in the countryside.",
+   "You might see one in a garden in London.",
+   "A fox is most active at night, when it is dark.",
+   "It eats worms, fruit, insects and scraps from bins.",
+   "Its coat is rusty red, with white fur on its belly.",
+   "Its home, called an earth, is often under a shed.",
+   "Cubs are born in March, usually four or five at a time.",
+   "They come out of the earth in April.",
+   "A fox has a long, bushy tail called a brush.",
+   "If you see one, watch quietly and never touch it."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "狐狸住喺市鎮同城市，鄉郊都有。",
+   "你可能會喺倫敦嘅花園見到一隻。",
+   "狐狸喺夜晚最活躍，即係天黑嗰陣。",
+   "佢食蚯蚓、生果、昆蟲，同垃圾桶入面嘅剩飯剩菜。",
+   "佢嘅毛係鐵鏽紅色，肚皮嗰度有白毛。",
+   "佢嘅窩英文叫做 earth，通常喺花園工具屋下面。",
+   "小狐狸喺三月出世，通常一次有四隻或者五隻。",
+   "佢哋喺四月就會由窩入面行出嚟。",
+   "狐狸有一條又長又蓬鬆嘅尾巴，英文叫做 brush。",
+   "如果你見到一隻，就靜靜哋睇，千祈唔好掂佢。"
+  ],
+  "words": 102,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A friendly red fox with a bushy white-tipped tail walking along a quiet pavement at night in a British city street, glowing street lamp, red-brick terraced houses with lit windows, a full moon.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A red fox standing in a quiet town garden at dusk, houses with softly lit windows and a city skyline faint in the distance.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A red fox at night beside a garden bin in the glow of a streetlamp, a few worms and fruit on the grass, calm and gentle.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. The entrance to a fox den under a garden shed in spring, two small fox cubs peeking out of the opening, green grass and bluebells.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A fox with a long bushy tail walking across a lawn at dawn, seen from a distance, while a family watches quietly from a house window (no faces visible)."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#26324F\"/><circle cx=\"265\" cy=\"34\" r=\"15\" fill=\"#F6EFC4\"/><rect x=\"10\" y=\"50\" width=\"60\" height=\"100\" fill=\"#3B4768\"/><rect x=\"80\" y=\"70\" width=\"50\" height=\"80\" fill=\"#33405E\"/><rect x=\"235\" y=\"60\" width=\"75\" height=\"90\" fill=\"#3B4768\"/><rect x=\"22\" y=\"64\" width=\"10\" height=\"12\" fill=\"#F7D774\"/><rect x=\"44\" y=\"64\" width=\"10\" height=\"12\" fill=\"#F7D774\"/><rect x=\"22\" y=\"92\" width=\"10\" height=\"12\" fill=\"#F7D774\"/><rect x=\"94\" y=\"86\" width=\"10\" height=\"12\" fill=\"#F7D774\"/><rect x=\"250\" y=\"76\" width=\"10\" height=\"12\" fill=\"#F7D774\"/><rect x=\"278\" y=\"76\" width=\"10\" height=\"12\" fill=\"#F7D774\"/><rect x=\"0\" y=\"148\" width=\"320\" height=\"32\" fill=\"#4D5670\"/><rect x=\"200\" y=\"66\" width=\"4\" height=\"84\" fill=\"#1B1A20\"/><circle cx=\"202\" cy=\"62\" r=\"9\" fill=\"#FFE9A0\"/><ellipse cx=\"88\" cy=\"128\" rx=\"28\" ry=\"11\" fill=\"#E0732E\" transform=\"rotate(-18 88 128)\"/><ellipse cx=\"66\" cy=\"120\" rx=\"9\" ry=\"6\" fill=\"#FFFFFF\" transform=\"rotate(-18 66 120)\"/><ellipse cx=\"135\" cy=\"130\" rx=\"38\" ry=\"17\" fill=\"#E0732E\"/><rect x=\"110\" y=\"140\" width=\"6\" height=\"12\" fill=\"#3A2A22\"/><rect x=\"124\" y=\"142\" width=\"6\" height=\"10\" fill=\"#3A2A22\"/><rect x=\"150\" y=\"142\" width=\"6\" height=\"10\" fill=\"#3A2A22\"/><rect x=\"164\" y=\"140\" width=\"6\" height=\"12\" fill=\"#3A2A22\"/><circle cx=\"185\" cy=\"114\" r=\"15\" fill=\"#E0732E\"/><polygon points=\"174,104 176,86 186,100\" fill=\"#E0732E\"/><polygon points=\"190,100 198,86 200,106\" fill=\"#E0732E\"/><polygon points=\"192,112 210,122 192,127\" fill=\"#F5E6D0\"/><circle cx=\"210\" cy=\"122\" r=\"3\" fill=\"#1B1A20\"/><circle cx=\"190\" cy=\"111\" r=\"2.5\" fill=\"#1B1A20\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where might you see a fox in London?",
+    "answer": "You might see a fox in a {garden}.",
+    "distractors": [
+     "library",
+     "bank",
+     "cinema",
+     "museum"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "You might see a fox",
+     "in a garden."
+    ],
+    "chunk_decoys": [
+     "in a library.",
+     "in a bank."
+    ],
+    "sentence_decoys": [
+     "You might see a fox in a library.",
+     "You might see a fox in a bank.",
+     "You might see a fox in a cinema."
+    ],
+    "build_decoys": [
+     "library",
+     "bank",
+     "cinema",
+     "museum"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "When is a fox most active?",
+    "answer": "A fox is most active at {night}.",
+    "distractors": [
+     "noon",
+     "lunchtime",
+     "breakfast",
+     "teatime"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "A fox is most active",
+     "at night."
+    ],
+    "chunk_decoys": [
+     "at noon.",
+     "at breakfast."
+    ],
+    "sentence_decoys": [
+     "A fox is most active at noon.",
+     "A fox is most active at lunchtime.",
+     "A fox is most active at breakfast."
+    ],
+    "build_decoys": [
+     "noon",
+     "lunchtime",
+     "breakfast",
+     "teatime"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "vocab",
+    "q": "Which word in sentence 4 means \"small bits of left-over food\"?",
+    "answer": "The word {scraps} means small bits of left-over food.",
+    "distractors": [
+     "worms",
+     "fruit",
+     "insects",
+     "bins"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "The word scraps",
+     "means small bits",
+     "of left-over food."
+    ],
+    "chunk_decoys": [
+     "of loud music.",
+     "of cold rain."
+    ],
+    "sentence_decoys": [
+     "The word scraps means big pieces of fresh fruit.",
+     "The word scraps means tiny sounds made at night.",
+     "The word scraps means small homes under a shed."
+    ],
+    "build_decoys": [
+     "worms",
+     "fruit",
+     "insects",
+     "bins"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What is a fox's home called?",
+    "answer": "A fox's home is called an {earth}.",
+    "distractors": [
+     "nest",
+     "hive",
+     "sett",
+     "kennel"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "A fox's home",
+     "is called",
+     "an earth."
+    ],
+    "chunk_decoys": [
+     "a nest.",
+     "a hive."
+    ],
+    "sentence_decoys": [
+     "A fox's home is called a hive.",
+     "A fox's home is called a nest.",
+     "A fox's home is called a kennel."
+    ],
+    "build_decoys": [
+     "nest",
+     "hive",
+     "sett",
+     "kennel"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What is a fox's bushy tail called?",
+    "answer": "A fox's bushy tail is called a {brush}.",
+    "distractors": [
+     "broom",
+     "comb",
+     "mop",
+     "whisk"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "A fox's bushy tail",
+     "is called",
+     "a brush."
+    ],
+    "chunk_decoys": [
+     "a broom.",
+     "a comb."
+    ],
+    "sentence_decoys": [
+     "A fox's bushy tail is called a broom.",
+     "A fox's bushy tail is called a mop.",
+     "A fox's bushy tail is called a whisk."
+    ],
+    "build_decoys": [
+     "broom",
+     "comb",
+     "mop",
+     "whisk"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-06",
+  "title": "The Oldest Underground in the World",
+  "sentences": [
+   "The London Underground opened in January 1863.",
+   "It was the first underground railway in the whole world.",
+   "On the very first day, thousands of people came to ride.",
+   "The very first line ran from Paddington to Farringdon.",
+   "Back then, the trains were pulled by steam engines.",
+   "Smoke filled the tunnels, so the air was not very clean.",
+   "The wooden carriages were lit by gas lamps.",
+   "Today the trains run on electricity instead.",
+   "Many people call the Underground \"the Tube\" because many tunnels are round.",
+   "Millions of people ride on it every year."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "倫敦地鐵喺一八六三年一月通車。",
+   "佢係全世界第一條地下鐵路。",
+   "通車嗰日，已經有幾千人嚟搭。",
+   "第一條線由柏靈頓站行到法靈頓站。",
+   "嗰陣時，啲火車係由蒸汽火車頭拖住行嘅。",
+   "隧道入面充滿煙，所以啲空氣唔係好乾淨。",
+   "啲木頭車廂係用煤氣燈照明嘅。",
+   "而家啲火車改用電行。",
+   "好多人叫倫敦地鐵做 Tube，因為好多隧道都係圓形嘅。",
+   "每年有幾百萬人搭佢。"
+  ],
+  "words": 92,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A modern silver London Underground-style train with a red stripe stopping at a tidy station platform inside a round tunnel, warm lights along the tunnel wall, no logos or signs, a few cartoon passengers seen from behind.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A Victorian railway station opening in 1863, a steam train with brass fittings at the platform, gas lamps and a crowd of people in long coats and top hats seen from far away.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A black steam locomotive pulling wooden carriages out of a brick tunnel entrance in Victorian London, white steam and smoke drifting in the air.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. The inside of an old Victorian wooden railway carriage lit by warm gas lamps, passengers seen from behind, soft golden light.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A modern London Underground train arriving at a bright station platform from a round tunnel, passengers seen from a distance."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#2E3140\"/><path d=\"M20 150 L20 60 Q20 15 160 15 Q300 15 300 60 L300 150\" fill=\"none\" stroke=\"#4A4F63\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"0\" y=\"148\" width=\"320\" height=\"14\" fill=\"#B9B3A5\"/><rect x=\"0\" y=\"162\" width=\"320\" height=\"18\" fill=\"#4A4237\"/><rect x=\"0\" y=\"168\" width=\"320\" height=\"3\" fill=\"#9A9488\"/><rect x=\"40\" y=\"78\" width=\"240\" height=\"66\" fill=\"#CDD2DA\" rx=\"10\"/><rect x=\"40\" y=\"112\" width=\"240\" height=\"9\" fill=\"#D43B3B\"/><rect x=\"54\" y=\"88\" width=\"32\" height=\"22\" fill=\"#6FA8CC\" rx=\"4\"/><rect x=\"96\" y=\"88\" width=\"32\" height=\"22\" fill=\"#6FA8CC\" rx=\"4\"/><rect x=\"138\" y=\"88\" width=\"32\" height=\"22\" fill=\"#6FA8CC\" rx=\"4\"/><rect x=\"180\" y=\"88\" width=\"32\" height=\"22\" fill=\"#6FA8CC\" rx=\"4\"/><rect x=\"222\" y=\"88\" width=\"32\" height=\"22\" fill=\"#6FA8CC\" rx=\"4\"/><circle cx=\"110\" cy=\"30\" r=\"5\" fill=\"#FFF3B0\"/><circle cx=\"160\" cy=\"26\" r=\"5\" fill=\"#FFF3B0\"/><circle cx=\"210\" cy=\"30\" r=\"5\" fill=\"#FFF3B0\"/><circle cx=\"80\" cy=\"146\" r=\"8\" fill=\"#1B1A20\"/><circle cx=\"120\" cy=\"146\" r=\"8\" fill=\"#1B1A20\"/><circle cx=\"200\" cy=\"146\" r=\"8\" fill=\"#1B1A20\"/><circle cx=\"240\" cy=\"146\" r=\"8\" fill=\"#1B1A20\"/><circle cx=\"274\" cy=\"100\" r=\"6\" fill=\"#FFE680\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "When did the London Underground open?",
+    "answer": "The London Underground opened in {1863}.",
+    "distractors": [
+     "1763",
+     "1883",
+     "1963",
+     "1993"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The London Underground",
+     "opened in 1863."
+    ],
+    "chunk_decoys": [
+     "opened in 1963.",
+     "opened in 1763."
+    ],
+    "sentence_decoys": [
+     "The London Underground opened in 1963.",
+     "The London Underground opened in 1763.",
+     "The London Underground opened in 1993."
+    ],
+    "build_decoys": [
+     "1763",
+     "1883",
+     "1963",
+     "1993"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Where did the first line run?",
+    "answer": "The first line ran from {Paddington} to {Farringdon}.",
+    "distractors": [
+     "Victoria",
+     "Waterloo",
+     "Euston",
+     "Bank"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "The first line ran",
+     "from Paddington",
+     "to Farringdon."
+    ],
+    "chunk_decoys": [
+     "from Victoria",
+     "to Waterloo."
+    ],
+    "sentence_decoys": [
+     "The first line ran from Victoria to Waterloo.",
+     "The first line ran from Bank to Paddington.",
+     "The first line ran from Waterloo to Victoria."
+    ],
+    "build_decoys": [
+     "Victoria",
+     "Waterloo",
+     "Euston",
+     "Bank"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What pulled the first trains?",
+    "answer": "The first trains were pulled by {steam} engines.",
+    "distractors": [
+     "electric",
+     "diesel",
+     "petrol",
+     "solar"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "The first trains",
+     "were pulled by",
+     "steam engines."
+    ],
+    "chunk_decoys": [
+     "diesel engines.",
+     "petrol engines."
+    ],
+    "sentence_decoys": [
+     "The first trains were pulled by electric engines.",
+     "The first trains were pulled by diesel engines.",
+     "The first trains were pulled by solar engines."
+    ],
+    "build_decoys": [
+     "electric",
+     "diesel",
+     "petrol",
+     "solar"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "Which word in sentence 6 means \"long passages under the ground\"?",
+    "answer": "The word {tunnels} means long passages under the ground.",
+    "distractors": [
+     "smoke",
+     "filled",
+     "air",
+     "clean"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "The word tunnels",
+     "means long passages",
+     "under the ground."
+    ],
+    "chunk_decoys": [
+     "above the clouds.",
+     "in the sea."
+    ],
+    "sentence_decoys": [
+     "The word tunnels means tall towers high above the ground.",
+     "The word tunnels means wide bridges over the river.",
+     "The word tunnels means thick smoke above the trains."
+    ],
+    "build_decoys": [
+     "smoke",
+     "filled",
+     "air",
+     "clean"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What do the trains run on today?",
+    "answer": "Today the trains run on {electricity}.",
+    "distractors": [
+     "steam",
+     "coal",
+     "wind",
+     "petrol"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Today",
+     "the trains run",
+     "on electricity."
+    ],
+    "chunk_decoys": [
+     "on steam.",
+     "on coal."
+    ],
+    "sentence_decoys": [
+     "Today the trains run on steam.",
+     "Today the trains run on coal.",
+     "Today the trains run on wind."
+    ],
+    "build_decoys": [
+     "steam",
+     "coal",
+     "wind",
+     "petrol"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-07",
+  "title": "How a Lighthouse Works",
+  "sentences": [
+   "A lighthouse is a tall tower built beside the sea.",
+   "At the top, a very bright light shines over the water.",
+   "The light warns ships to keep away from dangerous rocks.",
+   "A special glass lens makes the beam strong.",
+   "The lens turns slowly, so the beam sweeps across the sea.",
+   "The light from a very big lens can be seen over twenty miles away.",
+   "Each lighthouse flashes in its own pattern.",
+   "This helps sailors know which one they can see.",
+   "In thick fog, a lighthouse can also sound a loud foghorn.",
+   "Long ago, keepers lived at the lighthouse to look after the lamp."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "燈塔係一座起喺海邊嘅高塔。",
+   "塔頂有一盞好光嘅燈，照住海面。",
+   "盞燈提醒啲船要避開危險嘅岩石。",
+   "一塊特別嘅玻璃鏡片令光束好強。",
+   "鏡片慢慢轉動，所以光束會掃過片海。",
+   "好大塊鏡片射出嚟嘅光，超過二十英里外都睇得到。",
+   "每座燈塔都有自己一套閃燈方法。",
+   "咁樣可以幫水手知道自己見到嘅係邊一座。",
+   "遇到濃霧嘅時候，燈塔仲會響起好大聲嘅霧笛。",
+   "好耐之前，有燈塔看守人住喺燈塔度，負責打理盞燈。"
+  ],
+  "words": 103,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A tall red-and-white striped lighthouse on a rocky headland at dusk, a gentle golden beam of light sweeping over calm blue waves, a small sailing boat in the distance, a few seagulls.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A tall white lighthouse on a rocky headland beside a calm blue sea, a clear sunny day, gentle waves.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A close view of the large glass lens at the top of a lighthouse, glass rings glowing warmly as a strong beam shines out.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A lighthouse at night with a long bright beam sweeping across dark blue water, a small sailing ship far away and jagged rocks near the shore.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. An old stone lighthouse in thick grey fog with a small keeper's cottage beside it, a warm light in the cottage window, no people."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><circle cx=\"40\" cy=\"35\" r=\"14\" fill=\"#FFE27A\"/><polygon points=\"158,44 0,16 0,76\" fill=\"#FFF0A8\"/><polygon points=\"162,44 320,16 320,76\" fill=\"#FFF0A8\"/><rect x=\"0\" y=\"132\" width=\"320\" height=\"48\" fill=\"#3F8FB8\"/><path d=\"M20 150 q10 -8 20 0 t20 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M230 160 q10 -8 20 0 t20 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"160\" cy=\"140\" rx=\"80\" ry=\"18\" fill=\"#6F6A62\"/><ellipse cx=\"100\" cy=\"146\" rx=\"30\" ry=\"10\" fill=\"#827C72\"/><polygon points=\"148,60 172,60 180,138 140,138\" fill=\"#FAFAFA\"/><polygon points=\"146.5,75 173.5,75 175.5,95 144.5,95\" fill=\"#D43B3B\"/><polygon points=\"142.2,100 177.8,100 179.8,118 140.2,118\" fill=\"#D43B3B\"/><rect x=\"153\" y=\"124\" width=\"14\" height=\"14\" fill=\"#6B4328\" rx=\"6\"/><rect x=\"141\" y=\"52\" width=\"38\" height=\"8\" fill=\"#2E3140\"/><rect x=\"150\" y=\"36\" width=\"20\" height=\"16\" fill=\"#FFE680\"/><polygon points=\"146,36 160,22 174,36\" fill=\"#D43B3B\"/><path d=\"M240 40 q6 -6 12 0 q6 -6 12 0\" fill=\"none\" stroke=\"#1B1A20\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What is a lighthouse?",
+    "answer": "A lighthouse is a tall {tower} beside the sea.",
+    "distractors": [
+     "castle",
+     "bridge",
+     "ship",
+     "wall"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "A lighthouse",
+     "is a tall tower",
+     "beside the sea."
+    ],
+    "chunk_decoys": [
+     "is a tall castle",
+     "beside the road."
+    ],
+    "sentence_decoys": [
+     "A lighthouse is a tall castle beside the sea.",
+     "A lighthouse is a tall bridge beside the sea.",
+     "A lighthouse is a tall wall beside the sea."
+    ],
+    "build_decoys": [
+     "castle",
+     "bridge",
+     "ship",
+     "wall"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "Which word in sentence 3 means \"not safe\"?",
+    "answer": "The word {dangerous} means not safe.",
+    "distractors": [
+     "light",
+     "warns",
+     "ships",
+     "rocks"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The word dangerous",
+     "means not safe."
+    ],
+    "chunk_decoys": [
+     "means very bright.",
+     "means very old."
+    ],
+    "sentence_decoys": [
+     "The word dangerous means very safe indeed.",
+     "The word dangerous means bright and warm.",
+     "The word dangerous means tall and thin."
+    ],
+    "build_decoys": [
+     "light",
+     "warns",
+     "ships",
+     "rocks"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What makes the beam strong?",
+    "answer": "A special glass {lens} makes the beam strong.",
+    "distractors": [
+     "window",
+     "bottle",
+     "bowl",
+     "plate"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "A special glass lens",
+     "makes the beam strong."
+    ],
+    "chunk_decoys": [
+     "A special glass window",
+     "makes the beam weak."
+    ],
+    "sentence_decoys": [
+     "A special glass bottle makes the beam strong.",
+     "A special glass bowl makes the beam strong.",
+     "A special glass lens makes the beam weak."
+    ],
+    "build_decoys": [
+     "window",
+     "bottle",
+     "bowl",
+     "plate"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What does the lens do so the beam sweeps across the sea?",
+    "answer": "The lens {turns} slowly, so the beam sweeps across the sea.",
+    "distractors": [
+     "stops",
+     "falls",
+     "melts",
+     "jumps"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "The lens turns slowly,",
+     "so the beam sweeps",
+     "across the sea."
+    ],
+    "chunk_decoys": [
+     "The lens stops moving,",
+     "across the sky."
+    ],
+    "sentence_decoys": [
+     "The lens stops moving, so the beam sweeps across the sea.",
+     "The lens falls slowly, so the beam sweeps across the sea.",
+     "The lens melts slowly, so the beam sweeps across the sea."
+    ],
+    "build_decoys": [
+     "stops",
+     "falls",
+     "melts",
+     "jumps"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How does each lighthouse flash?",
+    "answer": "Each lighthouse flashes in its own {pattern}.",
+    "distractors": [
+     "song",
+     "size",
+     "game",
+     "shape"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "Each lighthouse flashes",
+     "in its own pattern."
+    ],
+    "chunk_decoys": [
+     "in its own song.",
+     "in the same way."
+    ],
+    "sentence_decoys": [
+     "Each lighthouse flashes in the very same pattern.",
+     "Each lighthouse flashes in its own size.",
+     "Each lighthouse flashes in its own shape."
+    ],
+    "build_decoys": [
+     "song",
+     "size",
+     "game",
+     "shape"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-08",
+  "title": "The First Bicycle",
+  "sentences": [
+   "The first bicycle was made in Germany in 1817.",
+   "A German inventor named Karl von Drais built it.",
+   "Some people think horses were scarce then, so people needed other ways to travel.",
+   "It had two wheels and a frame made of wood.",
+   "It had no pedals at all.",
+   "Riders sat on it and pushed along the ground with their feet.",
+   "People called it a running machine.",
+   "It was faster than walking.",
+   "Pedals were added to bicycles many years later.",
+   "Today's bikes have pedals, chains and gears to help us go faster."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "第一架單車係一八一七年喺德國造出嚟嘅。",
+   "一位叫 Karl von Drais 嘅德國發明家造咗佢。",
+   "有人認為嗰陣時馬好少，所以大家要搵其他方法去其他地方。",
+   "佢有兩個輪，同一個木造嘅車架。",
+   "佢完全冇腳踏。",
+   "騎車嘅人坐喺上面，用雙腳喺地上面推住前行。",
+   "人哋叫佢做「跑步嘅機器」。",
+   "佢快過行路。",
+   "過咗好多年之後，單車先至加咗腳踏。",
+   "而家嘅單車有腳踏、單車鏈同變速齒輪，幫我哋踩得快啲。"
+  ],
+  "words": 91,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A Victorian-style gentleman in a top hat (drawn from the side, no detailed face) scooting along a park path on a wooden two-wheeled running machine with no pedals, green grass and trees, sunny day.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A cobbled lane in a small German town in 1817, with a wooden two-wheeled running machine leaning against a stone wall, soft morning light, no people.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A close view of an early wooden two-wheeled running machine with a plain wooden frame and no pedals, standing on a dirt road.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A rider in early nineteenth-century clothes seen from behind, sitting on a wooden running machine and pushing along a country lane with his feet, green fields beyond.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A modern bicycle with pedals, a chain and gears standing beside an old wooden running machine on a park path, sunny day, no people."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#DCEFF7\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"40\" fill=\"#9BCB7A\"/><rect x=\"0\" y=\"162\" width=\"320\" height=\"18\" fill=\"#CFA77A\"/><circle cx=\"280\" cy=\"30\" r=\"14\" fill=\"#FFE27A\"/><circle cx=\"95\" cy=\"130\" r=\"30\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\"/><circle cx=\"225\" cy=\"130\" r=\"30\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\"/><circle cx=\"95\" cy=\"130\" r=\"5\" fill=\"#5B3A1E\"/><circle cx=\"225\" cy=\"130\" r=\"5\" fill=\"#5B3A1E\"/><path d=\"M95 130 L160 108 L222 112\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M225 130 L215 82\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M202 80 L232 80\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M146 100 L128 140\" fill=\"none\" stroke=\"#5A4632\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M154 100 L172 142\" fill=\"none\" stroke=\"#5A4632\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"140,100 158,100 166,62 148,56\" fill=\"#3F6EA8\"/><circle cx=\"158\" cy=\"44\" r=\"11\" fill=\"#F2C9A0\"/><rect x=\"150\" y=\"22\" width=\"17\" height=\"16\" fill=\"#1B1A20\" rx=\"2\"/><rect x=\"145\" y=\"36\" width=\"27\" height=\"4\" fill=\"#1B1A20\" rx=\"2\"/><path d=\"M160 66 L205 80\" fill=\"none\" stroke=\"#3F6EA8\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "In which country was the first bicycle made?",
+    "answer": "The first bicycle was made in {Germany}.",
+    "distractors": [
+     "France",
+     "Italy",
+     "Spain",
+     "Poland"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The first bicycle",
+     "was made",
+     "in Germany."
+    ],
+    "chunk_decoys": [
+     "in France.",
+     "in Italy."
+    ],
+    "sentence_decoys": [
+     "The first bicycle was made in France.",
+     "The first bicycle was made in Spain.",
+     "The first bicycle was made in Poland."
+    ],
+    "build_decoys": [
+     "France",
+     "Italy",
+     "Spain",
+     "Poland"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "Which word in sentence 2 means \"a person who thinks up and makes new things\"?",
+    "answer": "An {inventor} is a person who thinks up and makes new things.",
+    "distractors": [
+     "German",
+     "named",
+     "Karl",
+     "built"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "An inventor",
+     "is a person",
+     "who thinks up and makes new things."
+    ],
+    "chunk_decoys": [
+     "is an animal",
+     "who sells old things."
+    ],
+    "sentence_decoys": [
+     "An inventor is a person who only sells old toys.",
+     "An inventor is a person who sleeps all day long.",
+     "An inventor is a place where trains stop at night."
+    ],
+    "build_decoys": [
+     "German",
+     "named",
+     "Karl",
+     "built"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What was the frame made of?",
+    "answer": "It had a frame made of {wood}.",
+    "distractors": [
+     "metal",
+     "plastic",
+     "glass",
+     "paper"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "It had a frame",
+     "made of wood."
+    ],
+    "chunk_decoys": [
+     "made of metal.",
+     "made of plastic."
+    ],
+    "sentence_decoys": [
+     "It had a frame made of metal.",
+     "It had a frame made of plastic.",
+     "It had a frame made of glass."
+    ],
+    "build_decoys": [
+     "metal",
+     "plastic",
+     "glass",
+     "paper"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What did the first bicycle not have?",
+    "answer": "It had no {pedals} at all.",
+    "distractors": [
+     "wheels",
+     "frame",
+     "seat",
+     "wood"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "It had",
+     "no pedals",
+     "at all."
+    ],
+    "chunk_decoys": [
+     "no wheels",
+     "no frame"
+    ],
+    "sentence_decoys": [
+     "It had no wheels at all.",
+     "It had no frame at all.",
+     "It had no wooden frame at all."
+    ],
+    "build_decoys": [
+     "wheels",
+     "frame",
+     "seat",
+     "wood"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How did riders move along?",
+    "answer": "Riders pushed along the ground with their {feet}.",
+    "distractors": [
+     "hands",
+     "arms",
+     "wheels",
+     "pedals"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Riders pushed",
+     "along the ground",
+     "with their feet."
+    ],
+    "chunk_decoys": [
+     "with their hands.",
+     "with their arms."
+    ],
+    "sentence_decoys": [
+     "Riders pushed along the ground with their hands.",
+     "Riders pushed along the ground with their arms.",
+     "Riders pushed along the ground with their pedals."
+    ],
+    "build_decoys": [
+     "hands",
+     "arms",
+     "wheels",
+     "pedals"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-09",
+  "title": "The River Thames",
+  "sentences": [
+   "The River Thames is about 215 miles long.",
+   "It is the longest river that flows only through England.",
+   "It starts as a small spring in the Cotswold hills.",
+   "At first, it is just a thin stream.",
+   "It flows east past Oxford and Windsor on its way to London.",
+   "In London, it passes the Houses of Parliament and Tower Bridge.",
+   "Finally, it reaches the North Sea.",
+   "Near London, the water rises and falls with the tides.",
+   "The Thames Barrier has helped protect London from floods since 1982.",
+   "Most of London's drinking water comes from the river.",
+   "Swans, boats and ferries all share the water."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "yue": [
+   "泰晤士河大約有二百一十五英里長。",
+   "喺淨係流經英格蘭嘅河入面，佢係最長嗰條。",
+   "佢係由科茨沃爾德山一個細細嘅泉眼開始嘅。",
+   "一開始，佢只係一條幼細嘅小溪。",
+   "佢向東流，經過牛津同溫莎，流向倫敦。",
+   "喺倫敦，佢流過國會大樓同倫敦塔橋。",
+   "最後，佢流入北海。",
+   "喺倫敦附近，河水會隨住潮汐漲退。",
+   "泰晤士河防洪閘由一九八二年開始，一直幫手保護倫敦唔好水浸。",
+   "倫敦大部分食水，都係嚟自呢條河。",
+   "天鵝、船同渡輪都喺同一條河上面。"
+  ],
+  "words": 103,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. Tower Bridge in London on a bright morning with the calm River Thames below, a small red tour boat and a white swan on the water, soft blue sky, UK setting.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A tiny clear spring trickling out of the grass in a green field in the Cotswold hills, golden stone walls and sheep in the distance, soft morning light.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. Tower Bridge over the River Thames in London on a bright morning, small boats on the water.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. The wide River Thames near London at high tide with the silver metal gates of the Thames Barrier in the water, gulls flying over grey-blue water towards the sea.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. White swans swimming on the River Thames in London, a ferry and small boats on the water behind them, buildings on the bank, calm afternoon light."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#D8EAF5\"/><circle cx=\"40\" cy=\"35\" r=\"14\" fill=\"#FFE27A\"/><rect x=\"0\" y=\"124\" width=\"320\" height=\"56\" fill=\"#5B9FC4\"/><path d=\"M20 150 q10 -7 20 0 t20 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M200 164 q10 -7 20 0 t20 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"82\" y=\"50\" width=\"38\" height=\"84\" fill=\"#A9A39A\"/><rect x=\"200\" y=\"50\" width=\"38\" height=\"84\" fill=\"#A9A39A\"/><polygon points=\"78,50 101,26 124,50\" fill=\"#5B6F8A\"/><polygon points=\"196,50 219,26 242,50\" fill=\"#5B6F8A\"/><rect x=\"94\" y=\"70\" width=\"14\" height=\"18\" fill=\"#4A4F63\" rx=\"7\"/><rect x=\"212\" y=\"70\" width=\"14\" height=\"18\" fill=\"#4A4F63\" rx=\"7\"/><rect x=\"120\" y=\"62\" width=\"80\" height=\"8\" fill=\"#3D6FB6\"/><rect x=\"10\" y=\"112\" width=\"300\" height=\"9\" fill=\"#3D6FB6\"/><path d=\"M10 112 Q50 70 84 70\" fill=\"none\" stroke=\"#3D6FB6\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M310 112 Q270 70 236 70\" fill=\"none\" stroke=\"#3D6FB6\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"140,150 190,150 182,162 148,162\" fill=\"#C0392B\"/><rect x=\"155\" y=\"140\" width=\"22\" height=\"10\" fill=\"#FFFFFF\"/><ellipse cx=\"260\" cy=\"150\" rx=\"14\" ry=\"8\" fill=\"#FFFFFF\"/><path d=\"M268 146 Q278 134 272 126\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"271,126 280,128 271,131\" fill=\"#F08A2C\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "How long is the River Thames?",
+    "answer": "The River Thames is about {215} miles long.",
+    "distractors": [
+     "50",
+     "100",
+     "500",
+     "1000"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The River Thames",
+     "is about 215",
+     "miles long."
+    ],
+    "chunk_decoys": [
+     "is about 50",
+     "is about 1000"
+    ],
+    "sentence_decoys": [
+     "The River Thames is about 50 miles long.",
+     "The River Thames is about 100 miles long.",
+     "The River Thames is about 1000 miles long."
+    ],
+    "build_decoys": [
+     "50",
+     "100",
+     "500",
+     "1000"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Which country does the Thames flow through?",
+    "answer": "The Thames flows only through {England}.",
+    "distractors": [
+     "Wales",
+     "Scotland",
+     "Ireland",
+     "France"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The Thames",
+     "flows only",
+     "through England."
+    ],
+    "chunk_decoys": [
+     "through Wales.",
+     "through Scotland."
+    ],
+    "sentence_decoys": [
+     "The Thames flows only through Wales.",
+     "The Thames flows only through Scotland.",
+     "The Thames flows only through France."
+    ],
+    "build_decoys": [
+     "Wales",
+     "Scotland",
+     "Ireland",
+     "France"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "vocab",
+    "q": "Which word in sentence 3 means \"a place where water comes out of the ground\"?",
+    "answer": "A {spring} is a place where water comes out of the ground.",
+    "distractors": [
+     "starts",
+     "small",
+     "Cotswold",
+     "hills"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "A spring",
+     "is a place",
+     "where water comes out of the ground."
+    ],
+    "chunk_decoys": [
+     "is a big lake",
+     "where boats are kept."
+    ],
+    "sentence_decoys": [
+     "A spring is a place where boats wait to cross a river.",
+     "A spring is a place where birds go to sleep.",
+     "A spring is a place where trains stop at night."
+    ],
+    "build_decoys": [
+     "starts",
+     "small",
+     "Cotswold",
+     "hills"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "Which bridge does the Thames pass in London?",
+    "answer": "In London, the river passes {Tower} Bridge.",
+    "distractors": [
+     "Forth",
+     "Severn",
+     "Menai",
+     "Clifton"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "In London,",
+     "the river passes",
+     "Tower Bridge."
+    ],
+    "chunk_decoys": [
+     "Forth Bridge.",
+     "Severn Bridge."
+    ],
+    "sentence_decoys": [
+     "In London, the river passes Forth Bridge.",
+     "In London, the river passes Severn Bridge.",
+     "In London, the river passes Menai Bridge."
+    ],
+    "build_decoys": [
+     "Forth",
+     "Severn",
+     "Menai",
+     "Clifton"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Which sea does the Thames reach?",
+    "answer": "Finally, the river reaches the {North} Sea.",
+    "distractors": [
+     "South",
+     "East",
+     "West",
+     "Black"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "Finally,",
+     "the river reaches",
+     "the North Sea."
+    ],
+    "chunk_decoys": [
+     "the South Sea.",
+     "the Black Sea."
+    ],
+    "sentence_decoys": [
+     "Finally, the river reaches the South Sea.",
+     "Finally, the river reaches the West Sea.",
+     "Finally, the river reaches the Black Sea."
+    ],
+    "build_decoys": [
+     "South",
+     "East",
+     "West",
+     "Black"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "general",
+  "id": "gen-10",
+  "title": "Surtsey, the New Island",
+  "sentences": [
+   "In November 1963, fishermen near Iceland saw smoke over the sea.",
+   "Under the water, a volcano was erupting.",
+   "Hot lava and ash piled up until they rose above the waves.",
+   "A brand new island was born!",
+   "It was named Surtsey, after a fire giant in old stories.",
+   "The volcano kept erupting for over three years.",
+   "Soon, plants began to grow, and birds came to nest.",
+   "One of the first plants was the sea rocket.",
+   "Seals now come to rest on its shores.",
+   "Today, people need special permission to visit.",
+   "Scientists go there to see how new life arrives on a new island."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "yue": [
+   "一九六三年十一月，冰島附近嘅漁夫見到海面上面冒煙。",
+   "喺水底下，有一座火山正爆發緊。",
+   "好熱嘅熔岩同火山灰越堆越高，一直高過啲海浪。",
+   "一個全新嘅島出世咗！",
+   "佢叫做 Surtsey，個名嚟自舊故事入面一個火巨人。",
+   "座火山繼續爆發咗超過三年。",
+   "冇幾耐，島上就開始長出植物，仲有雀鳥嚟築巢。",
+   "最早出現嘅植物之一係海濱芥。",
+   "而家海豹會嚟到島嘅岸邊休息。",
+   "而家，要有特別許可先可以去參觀。",
+   "科學家會去嗰度，睇下新生命係點樣去到一個新島嘅。"
+  ],
+  "words": 102,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A brand new volcanic island rising out of a dark blue sea near Iceland, glowing orange lava on its top, soft grey smoke clouds, a small fishing boat watching from a safe distance, warm sunset sky.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. Dawn over a calm grey-blue sea off Iceland, a small fishing boat in the distance and a thin column of grey smoke rising from the water, no people visible.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A volcano erupting from the sea seen from a safe distance, a soft orange glow, a cloud of ash and steam over the waves, calm and awe-inspiring rather than scary.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A new island of dark volcanic rock rising from the sea, with a small patch of green plants growing near the shore and a seabird nesting on the rocks, bright morning light.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A lone small wooden research hut on a dark rocky island, seals resting on the shore and seabirds flying overhead, blue sea all around."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#F6C6A0\"/><circle cx=\"260\" cy=\"50\" r=\"18\" fill=\"#FFD36B\"/><rect x=\"0\" y=\"112\" width=\"320\" height=\"68\" fill=\"#3A7CA5\"/><path d=\"M200 150 q10 -7 20 0 t20 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 168 q10 -7 20 0 t20 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"80,126 140,58 180,58 250,126\" fill=\"#4E433F\"/><polygon points=\"140,58 180,58 172,66 148,66\" fill=\"#F0662A\"/><path d=\"M160 62 L150 100 L158 124\" fill=\"none\" stroke=\"#F0662A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"160\" cy=\"44\" r=\"12\" fill=\"#8D8D93\"/><circle cx=\"176\" cy=\"32\" r=\"14\" fill=\"#9C9CA3\"/><circle cx=\"158\" cy=\"20\" r=\"10\" fill=\"#8D8D93\"/><circle cx=\"194\" cy=\"18\" r=\"12\" fill=\"#A9A9AF\"/><polygon points=\"30,138 80,138 72,150 38,150\" fill=\"#B03A2E\"/><rect x=\"46\" y=\"126\" width=\"18\" height=\"12\" fill=\"#FFFFFF\"/><path d=\"M72 138 L72 112\" fill=\"none\" stroke=\"#5B3A1E\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 30 q5 -5 10 0 q5 -5 10 0\" fill=\"none\" stroke=\"#1B1A20\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "When did the new island appear?",
+    "answer": "The island appeared in {1963}.",
+    "distractors": [
+     "1863",
+     "1953",
+     "1973",
+     "1983"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The island",
+     "appeared",
+     "in 1963."
+    ],
+    "chunk_decoys": [
+     "in 1863.",
+     "in 1973."
+    ],
+    "sentence_decoys": [
+     "The island appeared in 1863.",
+     "The island appeared in 1953.",
+     "The island appeared in 1983."
+    ],
+    "build_decoys": [
+     "1863",
+     "1953",
+     "1973",
+     "1983"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What was erupting under the water?",
+    "answer": "Under the water, a {volcano} was erupting.",
+    "distractors": [
+     "whale",
+     "storm",
+     "ship",
+     "monster"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "Under the water,",
+     "a volcano",
+     "was erupting."
+    ],
+    "chunk_decoys": [
+     "a whale",
+     "a storm"
+    ],
+    "sentence_decoys": [
+     "Under the water, a whale was erupting.",
+     "Under the water, a storm was erupting.",
+     "Under the water, a ship was erupting."
+    ],
+    "build_decoys": [
+     "whale",
+     "storm",
+     "ship",
+     "monster"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "vocab",
+    "q": "Which word in sentence 3 means \"hot melted rock from a volcano\"?",
+    "answer": "The word {lava} means hot melted rock from a volcano.",
+    "distractors": [
+     "ash",
+     "piled",
+     "rose",
+     "waves"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The word lava",
+     "means hot melted rock",
+     "from a volcano."
+    ],
+    "chunk_decoys": [
+     "means cold hard ice",
+     "from a glacier."
+    ],
+    "sentence_decoys": [
+     "The word lava means cold hard ice from a glacier.",
+     "The word lava means soft white snow from the sky.",
+     "The word lava means salty water from the sea."
+    ],
+    "build_decoys": [
+     "ash",
+     "piled",
+     "rose",
+     "waves"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What was the island named after?",
+    "answer": "The island was named after a fire {giant}.",
+    "distractors": [
+     "dragon",
+     "king",
+     "wizard",
+     "knight"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "The island",
+     "was named after",
+     "a fire giant."
+    ],
+    "chunk_decoys": [
+     "a fire dragon.",
+     "a fire king."
+    ],
+    "sentence_decoys": [
+     "The island was named after a fire dragon.",
+     "The island was named after a fire king.",
+     "The island was named after a fire wizard."
+    ],
+    "build_decoys": [
+     "dragon",
+     "king",
+     "wizard",
+     "knight"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How long did the volcano keep erupting?",
+    "answer": "The volcano kept erupting for over {three} years.",
+    "distractors": [
+     "ten",
+     "twenty",
+     "fifty",
+     "hundred"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "The volcano",
+     "kept erupting",
+     "for over three years."
+    ],
+    "chunk_decoys": [
+     "for over ten years.",
+     "for over fifty years."
+    ],
+    "sentence_decoys": [
+     "The volcano kept erupting for over ten years.",
+     "The volcano kept erupting for over fifty years.",
+     "The volcano kept erupting for over twenty years."
+    ],
+    "build_decoys": [
+     "ten",
+     "twenty",
+     "fifty",
+     "hundred"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "christmas",
+  "id": "xmas-01",
+  "title": "The First Christmas Card",
+  "sentences": [
+   "In 1843, a man called Henry Cole was very busy.",
+   "He wanted a quick way to send Christmas greetings to his friends.",
+   "So he asked an artist to draw a picture for a card.",
+   "The card showed a happy family sharing Christmas together.",
+   "In the middle, the family raised their glasses to say cheers.",
+   "Other pictures showed people giving food and clothes to those in need.",
+   "About one thousand copies were printed.",
+   "Henry sold each one for a shilling, which was an old coin.",
+   "Over the years, more and more people began sending cards too.",
+   "Today, millions of cards are sent every Christmas."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "一八四三年，一位叫亨利·科爾嘅先生好忙。",
+   "佢想有個快啲嘅方法，將聖誕祝福送畀朋友。",
+   "所以佢請咗一位畫家，畫一幅畫喺張咭上面。",
+   "張咭畫住一家人開開心心咁一齊過聖誕。",
+   "一家人舉起杯，講「乾杯」。",
+   "其他畫面畫住有人送食物同衣服畀有需要嘅人。",
+   "一共印咗大約一千張。",
+   "亨利每張賣一先令，先令係以前用嘅一種硬幣。",
+   "過咗好多年，愈嚟愈多人都開始寄咭。",
+   "而家每年聖誕都有幾百萬張咭寄出。"
+  ],
+  "words": 103,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A cosy Victorian desk with a cream-coloured Christmas card standing open beside an envelope, holly and red berries, a candle and a quill pen, soft warm lamplight, snow falling outside the window.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A Victorian study in 1843 with a man seen from behind sitting at a wooden desk, candlelight, a pen and a pile of unanswered letters, warm brown tones.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A Victorian-style illustrated Christmas card standing on a table, showing three generations of a family with the grown-ups raising glasses, with a leafy trellis border and small scenes of giving along the sides, no writing on it.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A Victorian printing workshop with an old printing press and a neat stack of printed cards, and a single silver shilling coin on the table.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A modern mantelpiece at Christmas covered with colourful Christmas cards, a warm glowing fire and a small decorated tree beside it, no people."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#2F5D44\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"285\" cy=\"40\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"260\" cy=\"20\" r=\"2\" fill=\"#FFFFFF\"/><rect x=\"95\" y=\"18\" width=\"130\" height=\"110\" fill=\"#FFFFFF\" rx=\"6\"/><rect x=\"103\" y=\"26\" width=\"114\" height=\"94\" fill=\"none\" stroke=\"#D43B3B\" stroke-width=\"3\" rx=\"3\"/><polygon points=\"160,32 164,42 175,42 166,49 170,60 160,53 150,60 154,49 145,42 156,42\" fill=\"#F5C242\"/><ellipse cx=\"145\" cy=\"68\" rx=\"22\" ry=\"9\" fill=\"#2E7D4F\" transform=\"rotate(-30 145 68)\"/><ellipse cx=\"176\" cy=\"68\" rx=\"22\" ry=\"9\" fill=\"#2E7D4F\" transform=\"rotate(30 176 68)\"/><circle cx=\"160\" cy=\"78\" r=\"6\" fill=\"#D43B3B\"/><circle cx=\"152\" cy=\"86\" r=\"6\" fill=\"#D43B3B\"/><circle cx=\"168\" cy=\"86\" r=\"6\" fill=\"#D43B3B\"/><rect x=\"50\" y=\"98\" width=\"220\" height=\"76\" fill=\"#F4E3BE\" rx=\"4\"/><polygon points=\"50,98 160,148 270,98\" fill=\"#E9D19B\"/><circle cx=\"160\" cy=\"148\" r=\"9\" fill=\"#D43B3B\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What was the man's name?",
+    "answer": "The man's name was Henry {Cole}.",
+    "distractors": [
+     "Smith",
+     "Brown",
+     "Jones",
+     "Taylor"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The man's name",
+     "was Henry Cole."
+    ],
+    "chunk_decoys": [
+     "was Henry Smith.",
+     "was Henry Brown."
+    ],
+    "sentence_decoys": [
+     "The man's name was Henry Smith.",
+     "The man's name was Henry Jones.",
+     "The man's name was Henry Taylor."
+    ],
+    "build_decoys": [
+     "Smith",
+     "Brown",
+     "Jones",
+     "Taylor"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "Which word in sentence 2 means \"kind words to say hello or happy Christmas\"?",
+    "answer": "The word {greetings} means kind words to say hello or happy Christmas.",
+    "distractors": [
+     "wanted",
+     "quick",
+     "send",
+     "friends"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The word greetings",
+     "means kind words",
+     "to say hello or happy Christmas."
+    ],
+    "chunk_decoys": [
+     "means heavy boxes",
+     "to carry on a ship."
+    ],
+    "sentence_decoys": [
+     "The word greetings means heavy boxes to carry on a ship.",
+     "The word greetings means cold snow that falls at Christmas.",
+     "The word greetings means old coins to keep in a pocket."
+    ],
+    "build_decoys": [
+     "wanted",
+     "quick",
+     "send",
+     "friends"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Who did Henry ask to draw the picture?",
+    "answer": "Henry asked an {artist} to draw a picture.",
+    "distractors": [
+     "baker",
+     "doctor",
+     "teacher",
+     "builder"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Henry asked an artist",
+     "to draw a picture."
+    ],
+    "chunk_decoys": [
+     "to bake a cake.",
+     "to build a house."
+    ],
+    "sentence_decoys": [
+     "Henry asked a baker to draw a picture.",
+     "Henry asked a doctor to draw a picture.",
+     "Henry asked a builder to draw a picture."
+    ],
+    "build_decoys": [
+     "baker",
+     "doctor",
+     "teacher",
+     "builder"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "How many copies were printed?",
+    "answer": "About one {thousand} copies were printed.",
+    "distractors": [
+     "hundred",
+     "million",
+     "billion",
+     "trillion"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "About one thousand",
+     "copies",
+     "were printed."
+    ],
+    "chunk_decoys": [
+     "About one million",
+     "were painted red."
+    ],
+    "sentence_decoys": [
+     "About one million copies were printed.",
+     "About one hundred copies were printed.",
+     "About one billion copies were printed."
+    ],
+    "build_decoys": [
+     "hundred",
+     "million",
+     "billion",
+     "trillion"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How much did Henry sell each card for?",
+    "answer": "Henry sold each card for a {shilling}.",
+    "distractors": [
+     "pound",
+     "penny",
+     "dollar",
+     "euro"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Henry sold",
+     "each card",
+     "for a shilling."
+    ],
+    "chunk_decoys": [
+     "for a pound.",
+     "for a penny."
+    ],
+    "sentence_decoys": [
+     "Henry sold each card for a pound.",
+     "Henry sold each card for a penny.",
+     "Henry sold each card for a dollar."
+    ],
+    "build_decoys": [
+     "pound",
+     "penny",
+     "dollar",
+     "euro"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "christmas",
+  "id": "xmas-02",
+  "title": "The Tree in Trafalgar Square",
+  "sentences": [
+   "Every December, a giant Christmas tree stands in Trafalgar Square.",
+   "The tree is a gift from the people of Norway.",
+   "They have sent one to London every year since 1947.",
+   "It says thank you for Britain's help in the Second World War.",
+   "Foresters pick the tree from the forests near Oslo.",
+   "After it is cut down, it travels to London by ship and by lorry.",
+   "The tree is a Norway spruce, and it is over twenty metres tall.",
+   "It is decorated in Norwegian style, with long lines of lights.",
+   "In early December, its lights are switched on.",
+   "People sing carols beside the tree all through December."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "每年十二月，特拉法加廣場都會企住一棵巨大嘅聖誕樹。",
+   "呢棵樹係挪威人送嘅禮物。",
+   "自從一九四七年開始，佢哋每年都送一棵嚟倫敦。",
+   "呢棵樹係為咗多謝英國喺第二次世界大戰嘅幫助。",
+   "護林員會喺奧斯陸附近嘅森林揀出呢棵樹。",
+   "斬低之後，佢會用船同貨車運去倫敦。",
+   "呢棵樹係挪威雲杉，高過二十米。",
+   "佢用挪威式嘅方法裝飾，掛住一行行長長嘅燈。",
+   "十二月初，棵樹嘅燈會亮起。",
+   "成個十二月，人哋都會喺棵樹旁邊唱聖誕歌。"
+  ],
+  "words": 106,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A huge sparkling Christmas tree in a London square at dusk, with a tall stone column in the background, families in warm coats and scarves (seen from behind) watching and singing, gentle snowflakes, UK setting.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A tall Christmas tree with warm lights standing in Trafalgar Square in London, Nelson's Column and fountains around it, evening blue sky, small crowds seen from far away.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A snowy Norwegian forest of tall dark green spruce trees in soft winter light, a large lorry on a forest track in the distance.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A close view of a big Norway spruce branch hung with long vertical strings of warm white lights, glowing against a dark blue evening sky.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A group of carol singers seen from behind, standing in a circle beside a lit Christmas tree in Trafalgar Square at dusk, holding songbooks, warm light on the snow-dusted ground."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#1F2A4A\"/><circle cx=\"20\" cy=\"20\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"90\" cy=\"14\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"250\" cy=\"18\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"50\" r=\"2\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"142\" width=\"320\" height=\"38\" fill=\"#3A3F55\"/><rect x=\"30\" y=\"40\" width=\"14\" height=\"102\" fill=\"#B7B0A0\"/><rect x=\"26\" y=\"34\" width=\"22\" height=\"8\" fill=\"#A39C8C\"/><ellipse cx=\"37\" cy=\"28\" rx=\"6\" ry=\"8\" fill=\"#8C8577\"/><rect x=\"24\" y=\"130\" width=\"26\" height=\"14\" fill=\"#A39C8C\"/><rect x=\"172\" y=\"124\" width=\"16\" height=\"22\" fill=\"#6B4328\"/><polygon points=\"130,128 180,70 230,128\" fill=\"#2E7D4F\"/><polygon points=\"138,98 180,46 222,98\" fill=\"#3B8F5E\"/><polygon points=\"148,70 180,22 212,70\" fill=\"#2E7D4F\"/><polygon points=\"180,6 183,16 193,16 185,22 188,32 180,26 172,32 175,22 167,16 177,16\" fill=\"#F5C242\"/><circle cx=\"165\" cy=\"112\" r=\"3\" fill=\"#FFE680\"/><circle cx=\"196\" cy=\"114\" r=\"3\" fill=\"#FFE680\"/><circle cx=\"180\" cy=\"90\" r=\"3\" fill=\"#FFE680\"/><circle cx=\"160\" cy=\"86\" r=\"3\" fill=\"#FFE680\"/><circle cx=\"202\" cy=\"88\" r=\"3\" fill=\"#FFE680\"/><circle cx=\"180\" cy=\"60\" r=\"3\" fill=\"#FFE680\"/><circle cx=\"258\" cy=\"126\" r=\"5\" fill=\"#F2C9A0\"/><rect x=\"252\" y=\"132\" width=\"12\" height=\"20\" fill=\"#D43B3B\" rx=\"3\"/><circle cx=\"278\" cy=\"128\" r=\"5\" fill=\"#F2C9A0\"/><rect x=\"272\" y=\"134\" width=\"12\" height=\"18\" fill=\"#3F6EA8\" rx=\"3\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where does the giant tree stand?",
+    "answer": "A giant tree stands in {Trafalgar} Square.",
+    "distractors": [
+     "Leicester",
+     "Russell",
+     "Berkeley",
+     "Sloane"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "A giant tree",
+     "stands in",
+     "Trafalgar Square."
+    ],
+    "chunk_decoys": [
+     "Leicester Square.",
+     "Russell Square."
+    ],
+    "sentence_decoys": [
+     "A giant tree stands in Leicester Square.",
+     "A giant tree stands in Russell Square.",
+     "A giant tree stands in Sloane Square."
+    ],
+    "build_decoys": [
+     "Leicester",
+     "Russell",
+     "Berkeley",
+     "Sloane"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Which country sends the tree?",
+    "answer": "The tree is a gift from {Norway}.",
+    "distractors": [
+     "Sweden",
+     "Denmark",
+     "Finland",
+     "Iceland"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The tree is",
+     "a gift from",
+     "Norway."
+    ],
+    "chunk_decoys": [
+     "Sweden.",
+     "Denmark."
+    ],
+    "sentence_decoys": [
+     "The tree is a gift from Sweden.",
+     "The tree is a gift from Denmark.",
+     "The tree is a gift from Finland."
+    ],
+    "build_decoys": [
+     "Sweden",
+     "Denmark",
+     "Finland",
+     "Iceland"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Since when has Norway sent a tree?",
+    "answer": "They have sent a tree every year since {1947}.",
+    "distractors": [
+     "1927",
+     "1937",
+     "1957",
+     "1967"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "They have sent a tree",
+     "every year",
+     "since 1947."
+    ],
+    "chunk_decoys": [
+     "since 1927.",
+     "since 1967."
+    ],
+    "sentence_decoys": [
+     "They have sent a tree every year since 1927.",
+     "They have sent a tree every year since 1957.",
+     "They have sent a tree every year since 1967."
+    ],
+    "build_decoys": [
+     "1927",
+     "1937",
+     "1957",
+     "1967"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What is the tree a way of saying?",
+    "answer": "The tree is a way of saying {thank} you.",
+    "distractors": [
+     "sorry",
+     "hello",
+     "goodbye",
+     "please"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "The tree is",
+     "a way of saying",
+     "thank you."
+    ],
+    "chunk_decoys": [
+     "sorry.",
+     "goodbye."
+    ],
+    "sentence_decoys": [
+     "The tree is a way of saying sorry.",
+     "The tree is a way of saying goodbye.",
+     "The tree is a way of saying please."
+    ],
+    "build_decoys": [
+     "sorry",
+     "hello",
+     "goodbye",
+     "please"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "vocab",
+    "q": "Which word in sentence 10 means \"songs that people sing at Christmas\"?",
+    "answer": "The word {carols} means songs that people sing at Christmas.",
+    "distractors": [
+     "People",
+     "sing",
+     "tree",
+     "December"
+    ],
+    "hint": "Look at sentence 10.",
+    "chunks": [
+     "The word carols",
+     "means songs",
+     "that people sing at Christmas."
+    ],
+    "chunk_decoys": [
+     "means sweets",
+     "that people eat at Christmas."
+    ],
+    "sentence_decoys": [
+     "The word carols means sweets that people eat at Christmas.",
+     "The word carols means presents that people open in spring.",
+     "The word carols means lights that people hang on trees."
+    ],
+    "build_decoys": [
+     "tree",
+     "December",
+     "beside",
+     "lights",
+     "games"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "christmas",
+  "id": "xmas-03",
+  "title": "Christmas Around the World",
+  "sentences": [
+   "People celebrate Christmas in many different ways.",
+   "In Australia, December is summer, so it is hot at Christmas.",
+   "Many families eat lunch outside or play on the beach.",
+   "In Iceland, old stories say that thirteen Yule Lads visit children.",
+   "For thirteen nights, children leave a shoe by the window.",
+   "If they have been good, a little present appears inside.",
+   "In Germany, towns hold Christmas markets full of lights and treats.",
+   "Little wooden stalls sell gingerbread and wooden toys.",
+   "In Nuremberg, the stalls have red and white striped roofs.",
+   "Wherever you are, Christmas is a time to share with others.",
+   "Families and friends often share food, gifts and songs."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "yue": [
+   "世界各地嘅人，用好多唔同嘅方式慶祝聖誕。",
+   "喺澳洲，十二月係夏天，所以聖誕好熱。",
+   "好多家庭喺出面食午餐，或者去沙灘玩。",
+   "喺冰島，老一輩嘅故事話有十三個聖誕小精靈會探望小朋友。",
+   "一連十三個晚上，小朋友會喺窗邊放一隻鞋。",
+   "如果佢哋乖，隻鞋入面就會出現一份小禮物。",
+   "喺德國，啲城鎮會舉辦聖誕市集，到處都係燈飾同好食嘅小食。",
+   "一間間細細嘅木屋仔攤位賣薑餅同木製玩具。",
+   "喺紐倫堡，啲攤位嘅屋頂係紅白相間嘅條紋。",
+   "無論你喺邊度，聖誕都係同其他人分享嘅時候。",
+   "家人同朋友，通常會一齊分享食物、禮物同歌曲。"
+  ],
+  "words": 108,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A split picture: on the left a sunny Australian beach with a sandcastle wearing a red Santa hat; on the right a snowy Icelandic night with a lit window and a little shoe on the windowsill under twinkling stars.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A sunny Australian beach on Christmas Day with a family picnic under an umbrella, a small Christmas tree on the sand and blue waves, people seen from far away.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. The snowy window of a cosy Icelandic house at night, a single shoe resting on the windowsill with a small wrapped present inside, northern lights glowing in the sky.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A German Christmas market with small wooden stalls with red and white striped roofs, strings of lights, gingerbread hearts and wooden toys on display, evening snow, crowds seen from far away.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A cosy table set with food, gifts and a small Christmas tree, with several people seen from behind sharing a meal by warm candlelight."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"160\" height=\"180\" fill=\"#8FD3F2\"/><circle cx=\"40\" cy=\"32\" r=\"16\" fill=\"#FFE27A\"/><rect x=\"0\" y=\"90\" width=\"160\" height=\"26\" fill=\"#2C9AC8\"/><rect x=\"0\" y=\"112\" width=\"160\" height=\"68\" fill=\"#F3DDA0\"/><rect x=\"50\" y=\"130\" width=\"60\" height=\"34\" fill=\"#E2C885\"/><rect x=\"50\" y=\"118\" width=\"14\" height=\"14\" fill=\"#E2C885\"/><rect x=\"96\" y=\"118\" width=\"14\" height=\"14\" fill=\"#E2C885\"/><rect x=\"70\" y=\"114\" width=\"24\" height=\"20\" fill=\"#E2C885\"/><polygon points=\"72,112 92,112 82,92\" fill=\"#D43B3B\"/><circle cx=\"82\" cy=\"90\" r=\"5\" fill=\"#FFFFFF\"/><rect x=\"70\" y=\"110\" width=\"24\" height=\"5\" fill=\"#FFFFFF\" rx=\"2\"/><rect x=\"160\" y=\"0\" width=\"160\" height=\"180\" fill=\"#30406B\"/><rect x=\"160\" y=\"130\" width=\"160\" height=\"50\" fill=\"#F3F7FA\"/><circle cx=\"180\" cy=\"20\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"230\" cy=\"30\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"270\" cy=\"14\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"30\" r=\"10\" fill=\"#F6EFC4\"/><rect x=\"190\" y=\"50\" width=\"100\" height=\"90\" fill=\"#8A5A3B\"/><rect x=\"210\" y=\"62\" width=\"60\" height=\"50\" fill=\"#FFE6A0\" rx=\"4\"/><path d=\"M240 62 L240 112\" fill=\"none\" stroke=\"#5B3A1E\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M210 87 L270 87\" fill=\"none\" stroke=\"#5B3A1E\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"204\" y=\"112\" width=\"72\" height=\"8\" fill=\"#5B3A1E\"/><polygon points=\"232,112 232,96 244,96 244,104 256,106 256,112\" fill=\"#D43B3B\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What season is Christmas in Australia?",
+    "answer": "In Australia, Christmas is in {summer}.",
+    "distractors": [
+     "winter",
+     "spring",
+     "autumn",
+     "rain"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "In Australia,",
+     "Christmas is",
+     "in summer."
+    ],
+    "chunk_decoys": [
+     "in winter.",
+     "in autumn."
+    ],
+    "sentence_decoys": [
+     "In Australia, Christmas is in winter.",
+     "In Australia, Christmas is in spring.",
+     "In Australia, Christmas is in autumn."
+    ],
+    "build_decoys": [
+     "winter",
+     "spring",
+     "autumn",
+     "rain"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Where do many Australian families play?",
+    "answer": "Many families play on the {beach}.",
+    "distractors": [
+     "mountain",
+     "castle",
+     "farm",
+     "roof"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Many families",
+     "play on",
+     "the beach."
+    ],
+    "chunk_decoys": [
+     "the mountain.",
+     "the roof."
+    ],
+    "sentence_decoys": [
+     "Many families play on the mountain.",
+     "Many families play on the roof.",
+     "Many families play on the farm."
+    ],
+    "build_decoys": [
+     "mountain",
+     "castle",
+     "farm",
+     "roof"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What do children in Iceland leave by the window?",
+    "answer": "For thirteen nights, children leave a {shoe} by the window.",
+    "distractors": [
+     "sock",
+     "hat",
+     "glove",
+     "bag"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "For thirteen nights,",
+     "children leave a shoe",
+     "by the window."
+    ],
+    "chunk_decoys": [
+     "children leave a sock",
+     "by the bed."
+    ],
+    "sentence_decoys": [
+     "For thirteen nights, children leave a hat by the window.",
+     "For thirteen nights, children leave a glove by the window.",
+     "For thirteen nights, children leave a bag by the window."
+    ],
+    "build_decoys": [
+     "sock",
+     "hat",
+     "glove",
+     "bag"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "When does a little present appear in the shoe?",
+    "answer": "If children have been {good}, a little present appears inside.",
+    "distractors": [
+     "naughty",
+     "sleepy",
+     "late",
+     "noisy"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "If children have been good,",
+     "a little present",
+     "appears inside."
+    ],
+    "chunk_decoys": [
+     "a huge elephant",
+     "appears outside."
+    ],
+    "sentence_decoys": [
+     "If children have been naughty, a little present appears inside.",
+     "If children have been good, nothing at all appears inside.",
+     "If children have been good, a little present appears on the roof."
+    ],
+    "build_decoys": [
+     "naughty",
+     "sleepy",
+     "late",
+     "noisy"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "vocab",
+    "q": "Which word in sentence 7 means \"small nice things to eat\"?",
+    "answer": "The word {treats} means small nice things to eat.",
+    "distractors": [
+     "lights",
+     "towns",
+     "markets",
+     "Germany"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "The word treats",
+     "means small nice",
+     "things to eat."
+    ],
+    "chunk_decoys": [
+     "things to wear.",
+     "means large cold"
+    ],
+    "sentence_decoys": [
+     "The word treats means large heavy things to carry.",
+     "The word treats means tall green things to climb.",
+     "The word treats means loud sounds to hear."
+    ],
+    "build_decoys": [
+     "lights",
+     "towns",
+     "markets",
+     "Germany"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "christmas",
+  "id": "xmas-04",
+  "title": "The Winter Robin",
+  "sentences": [
+   "The robin is one of Britain's best-loved birds.",
+   "It has a bright orange-red chest and a round, fluffy body.",
+   "A young robin is brown all over, with golden spots.",
+   "Robins sing all year, even in the cold winter.",
+   "They sing to warn other robins to keep away from their patch.",
+   "In winter, robins often stay close to people who are gardening.",
+   "They hope to find worms in the freshly dug soil.",
+   "Some robins have even built nests in post boxes!",
+   "Long ago, postmen wore red coats and were nicknamed robins.",
+   "That is why robins appear on so many Christmas cards."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "知更鳥係英國最受歡迎嘅雀鳥之一。",
+   "佢有一個鮮豔嘅橙紅色胸口，同埋一個圓圓毛茸茸嘅身體。",
+   "知更鳥BB全身都係啡色，仲有金黃色嘅小斑點。",
+   "知更鳥一年四季都唱歌，連寒冷嘅冬天都唱。",
+   "佢哋唱歌係為咗警告其他知更鳥，唔好入侵自己嘅地盤。",
+   "喺冬天，知更鳥經常留喺正喺花園種嘢嘅人附近。",
+   "佢哋希望喺啱啱翻好嘅泥土入面搵到蚯蚓。",
+   "有啲知更鳥甚至喺郵筒入面築過巢！",
+   "郵差著紅色外套，仲有個花名叫「知更鳥」。",
+   "呢個就係點解好多聖誕咭上面都有知更鳥。"
+  ],
+  "words": 100,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A round, fluffy robin with a bright orange-red chest perched on a garden spade handle in a snowy English garden, frosty holly bush with red berries nearby, soft pale winter sky.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A robin with a bright orange-red chest perched on a snowy branch, round and fluffy, soft winter light and a blurred garden behind.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A robin singing on a frosty fence post in a winter garden, breath-like mist in the cold air, pale sunrise light.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A robin perched on the handle of a garden spade beside freshly dug dark soil, a red post box with a small nest of moss and leaves inside it in the background, no people.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A robin sitting on a snowy wooden gate beside a quiet village lane, soft winter light, no people."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#DDEBF3\"/><ellipse cx=\"160\" cy=\"190\" rx=\"200\" ry=\"40\" fill=\"#F5F8FA\"/><path d=\"M20 130 Q120 120 300 138\" fill=\"none\" stroke=\"#6B4328\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"118\" rx=\"16\" ry=\"7\" fill=\"#2E7D4F\" transform=\"rotate(-20 60 118)\"/><ellipse cx=\"84\" cy=\"126\" rx=\"16\" ry=\"7\" fill=\"#2E7D4F\" transform=\"rotate(20 84 126)\"/><circle cx=\"72\" cy=\"120\" r=\"4\" fill=\"#D43B3B\"/><circle cx=\"76\" cy=\"128\" r=\"4\" fill=\"#D43B3B\"/><path d=\"M165 128 L165 137\" fill=\"none\" stroke=\"#3A3A3A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M178 128 L178 137\" fill=\"none\" stroke=\"#3A3A3A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"130,108 100,128 120,136 138,120\" fill=\"#6B4328\"/><circle cx=\"165\" cy=\"98\" r=\"34\" fill=\"#8A5A3B\"/><ellipse cx=\"150\" cy=\"100\" rx=\"18\" ry=\"26\" fill=\"#6B4328\" transform=\"rotate(-20 150 100)\"/><ellipse cx=\"178\" cy=\"108\" rx=\"22\" ry=\"24\" fill=\"#E85D2A\"/><circle cx=\"190\" cy=\"66\" r=\"20\" fill=\"#8A5A3B\"/><ellipse cx=\"197\" cy=\"72\" rx=\"13\" ry=\"11\" fill=\"#E85D2A\"/><polygon points=\"208,66 222,70 208,74\" fill=\"#3A3A3A\"/><circle cx=\"199\" cy=\"63\" r=\"3.5\" fill=\"#1B1A20\"/><circle cx=\"200\" cy=\"62\" r=\"1\" fill=\"#FFFFFF\"/><circle cx=\"40\" cy=\"40\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"110\" cy=\"25\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"250\" cy=\"40\" r=\"3\" fill=\"#FFFFFF\"/><circle cx=\"290\" cy=\"90\" r=\"3\" fill=\"#FFFFFF\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What colour is a robin's chest?",
+    "answer": "A robin has a bright {orange-red} chest.",
+    "distractors": [
+     "blue",
+     "green",
+     "yellow",
+     "purple"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "A robin has",
+     "a bright orange-red chest."
+    ],
+    "chunk_decoys": [
+     "a bright blue chest.",
+     "a bright green chest."
+    ],
+    "sentence_decoys": [
+     "A robin has a bright blue chest.",
+     "A robin has a bright green chest.",
+     "A robin has a bright purple chest."
+    ],
+    "build_decoys": [
+     "blue",
+     "green",
+     "yellow",
+     "purple"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Robins even sing in which cold season?",
+    "answer": "Robins sing even in the cold {winter}.",
+    "distractors": [
+     "summer",
+     "spring",
+     "autumn",
+     "sunshine"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "Robins sing",
+     "even in the cold",
+     "winter."
+    ],
+    "chunk_decoys": [
+     "summer.",
+     "spring."
+    ],
+    "sentence_decoys": [
+     "Robins sing even in the cold summer.",
+     "Robins sing even in the cold spring.",
+     "Robins sing even in the cold sunshine."
+    ],
+    "build_decoys": [
+     "summer",
+     "spring",
+     "autumn",
+     "sunshine"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "vocab",
+    "q": "Which word in sentence 5 means \"a small area of land\"?",
+    "answer": "A {patch} is a small area of land.",
+    "distractors": [
+     "warn",
+     "robins",
+     "keep",
+     "away"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "A patch",
+     "is a small",
+     "area of land."
+    ],
+    "chunk_decoys": [
+     "is a tall",
+     "area of sea."
+    ],
+    "sentence_decoys": [
+     "A patch is a big bowl of food.",
+     "A patch is a warm coat for winter.",
+     "A patch is a type of brown bird."
+    ],
+    "build_decoys": [
+     "warn",
+     "robins",
+     "keep",
+     "away"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "Who do robins stay close to in winter?",
+    "answer": "In winter, robins stay close to people who are {gardening}.",
+    "distractors": [
+     "sleeping",
+     "shopping",
+     "reading",
+     "cooking"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "In winter,",
+     "robins stay close",
+     "to people who are gardening."
+    ],
+    "chunk_decoys": [
+     "to people who are sleeping.",
+     "to people who are shopping."
+    ],
+    "sentence_decoys": [
+     "In winter, robins stay close to people who are sleeping.",
+     "In winter, robins stay close to people who are shopping.",
+     "In winter, robins stay close to people who are cooking."
+    ],
+    "build_decoys": [
+     "sleeping",
+     "shopping",
+     "reading",
+     "cooking"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "inference",
+    "q": "Why were postmen called robins?",
+    "answer": "Postmen were called robins because their coats were {red}.",
+    "distractors": [
+     "blue",
+     "green",
+     "black",
+     "grey"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "Postmen were called robins",
+     "because their coats",
+     "were red."
+    ],
+    "chunk_decoys": [
+     "were blue.",
+     "were green."
+    ],
+    "sentence_decoys": [
+     "Postmen were called robins because their coats were blue.",
+     "Postmen were called robins because their coats were green.",
+     "Postmen were called robins because their coats were black."
+    ],
+    "build_decoys": [
+     "blue",
+     "green",
+     "black",
+     "grey"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "christmas",
+  "id": "xmas-05",
+  "title": "The Christmas Story",
+  "sentences": [
+   "At Christmas, Christians remember the birth of Jesus.",
+   "The story comes from the Bible.",
+   "It says Mary and Joseph travelled to a town called Bethlehem.",
+   "The inn, a place for travellers to stay, was full.",
+   "In the story, the baby was born where animals were kept.",
+   "His mother laid him in a manger, which is a feeding box for animals.",
+   "Shepherds in the fields heard the news and went to see him.",
+   "Later, wise men visited the baby and brought gifts of gold, frankincense and myrrh.",
+   "Today, many children act out this story in nativity plays.",
+   "Many people sing carols that tell the story too."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "喺聖誕節，基督徒會紀念耶穌嘅誕生。",
+   "呢個故事嚟自《聖經》。",
+   "故事話瑪利亞同約瑟去咗一個叫伯利恆嘅小鎮。",
+   "客棧係畀旅客住宿嘅地方，嗰度已經客滿。",
+   "故事入面，嗰個嬰兒係喺養動物嘅地方出世嘅。",
+   "佢嘅媽媽將佢放喺馬槽入面，馬槽就係畀動物食嘢嘅木槽。",
+   "喺田野入面嘅牧羊人聽到呢個消息，就去睇吓佢。",
+   "之後，有幾位賢士去探訪個嬰兒，帶咗黃金、乳香同沒藥做禮物。",
+   "而家好多小朋友喺聖誕劇入面演呢個故事。",
+   "好多人都會唱聖誕歌，講呢個故事。"
+  ],
+  "words": 105,
+  "picture_prompt": "Warm, friendly flat children's-book illustration, soft rounded shapes and gentle colours, no text or letters anywhere in the image, no real people's faces, 16:9 landscape. A calm, glowing wooden stable at night with a big bright star above, a little manger with soft golden hay, a few sheep resting outside on green hills, gentle blue night sky. Show no faces, figures only as simple silhouettes or from behind.",
+  "picture_prompts": [
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. The small town of Bethlehem at night with flat-roofed stone houses on a hillside under a sky full of stars, a few warm lights in the windows, no people.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A simple stable with hay, a wooden manger and a baby wrapped in cloth, a mother and father seen softly from a distance in lamplight, calm and gentle.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. Shepherds seen from behind in hillside fields at night with their sheep, a bright star glowing in the sky above them.",
+   "Realistic painted children's-encyclopaedia illustration, rich natural colours, soft gentle light, 4:3 landscape, no text, letters or numbers anywhere in the image, no close-up real people's faces, calm and friendly, nothing frightening. A school nativity play seen from behind, children in simple robes and tea-towel headdresses on a small stage with a cardboard stable, warm light, faces not visible."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#1F2A5A\"/><circle cx=\"30\" cy=\"30\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"80\" cy=\"60\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"250\" cy=\"40\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"290\" cy=\"80\" r=\"2\" fill=\"#FFFFFF\"/><polygon points=\"160,6 166,20 181,20 169,29 174,44 160,35 146,44 151,29 139,20 154,20\" fill=\"#F5C242\"/><ellipse cx=\"80\" cy=\"180\" rx=\"150\" ry=\"50\" fill=\"#3E5B3A\"/><ellipse cx=\"260\" cy=\"185\" rx=\"160\" ry=\"48\" fill=\"#4E6B3A\"/><rect x=\"0\" y=\"152\" width=\"320\" height=\"28\" fill=\"#3E5B3A\"/><rect x=\"110\" y=\"92\" width=\"100\" height=\"62\" fill=\"#8A5A2B\"/><rect x=\"128\" y=\"106\" width=\"64\" height=\"48\" fill=\"#3A2A1E\"/><circle cx=\"160\" cy=\"128\" r=\"26\" fill=\"#FFE9A8\"/><polygon points=\"140,150 180,150 174,136 146,136\" fill=\"#B98A55\"/><ellipse cx=\"160\" cy=\"136\" rx=\"16\" ry=\"5\" fill=\"#F2D37A\"/><ellipse cx=\"160\" cy=\"132\" rx=\"9\" ry=\"5\" fill=\"#FFF3DD\"/><polygon points=\"100,94 160,56 220,94\" fill=\"#6B4328\"/><path d=\"M110 92 L110 154\" fill=\"none\" stroke=\"#5B3A1E\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M210 92 L210 154\" fill=\"none\" stroke=\"#5B3A1E\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"260\" cy=\"152\" rx=\"16\" ry=\"10\" fill=\"#F5F5F0\"/><circle cx=\"274\" cy=\"150\" r=\"6\" fill=\"#3A3A3A\"/><rect x=\"250\" y=\"158\" width=\"3\" height=\"8\" fill=\"#3A3A3A\"/><rect x=\"264\" y=\"158\" width=\"3\" height=\"8\" fill=\"#3A3A3A\"/><ellipse cx=\"40\" cy=\"160\" rx=\"13\" ry=\"8\" fill=\"#F5F5F0\"/><circle cx=\"52\" cy=\"158\" r=\"5\" fill=\"#3A3A3A\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Whose birth do Christians remember at Christmas?",
+    "answer": "Christians remember the birth of {Jesus}.",
+    "distractors": [
+     "Moses",
+     "Noah",
+     "David",
+     "Peter"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Christians remember",
+     "the birth",
+     "of Jesus."
+    ],
+    "chunk_decoys": [
+     "of Moses.",
+     "of Noah."
+    ],
+    "sentence_decoys": [
+     "Christians remember the birth of Moses.",
+     "Christians remember the birth of Noah.",
+     "Christians remember the birth of David."
+    ],
+    "build_decoys": [
+     "Moses",
+     "Noah",
+     "David",
+     "Peter"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Where does the story come from?",
+    "answer": "The story comes from the {Bible}.",
+    "distractors": [
+     "newspaper",
+     "diary",
+     "film",
+     "map"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The story",
+     "comes from",
+     "the Bible."
+    ],
+    "chunk_decoys": [
+     "the newspaper.",
+     "the radio."
+    ],
+    "sentence_decoys": [
+     "The story comes from the newspaper.",
+     "The story comes from a diary.",
+     "The story comes from a map."
+    ],
+    "build_decoys": [
+     "newspaper",
+     "diary",
+     "film",
+     "map"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Which town did Mary and Joseph travel to?",
+    "answer": "Mary and Joseph travelled to {Bethlehem}.",
+    "distractors": [
+     "London",
+     "Rome",
+     "Paris",
+     "York"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Mary and Joseph",
+     "travelled to",
+     "Bethlehem."
+    ],
+    "chunk_decoys": [
+     "London.",
+     "York."
+    ],
+    "sentence_decoys": [
+     "Mary and Joseph travelled to London.",
+     "Mary and Joseph travelled to Paris.",
+     "Mary and Joseph travelled to York."
+    ],
+    "build_decoys": [
+     "London",
+     "Rome",
+     "Paris",
+     "York"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "Which word in sentence 6 means \"a box that animals eat from\"?",
+    "answer": "A {manger} is a box that animals eat from.",
+    "distractors": [
+     "mother",
+     "laid",
+     "feeding",
+     "animals"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "A manger",
+     "is a box",
+     "that animals eat from."
+    ],
+    "chunk_decoys": [
+     "is a coat",
+     "that shepherds wear."
+    ],
+    "sentence_decoys": [
+     "A manger is a coat that shepherds wear.",
+     "A manger is a boat that travellers sail in.",
+     "A manger is a hat that kings wear."
+    ],
+    "build_decoys": [
+     "mother",
+     "laid",
+     "shepherds",
+     "inn"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Where were the shepherds?",
+    "answer": "The shepherds were in the {fields}.",
+    "distractors": [
+     "streets",
+     "boats",
+     "castle",
+     "school"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "The shepherds",
+     "were in",
+     "the fields."
+    ],
+    "chunk_decoys": [
+     "the streets.",
+     "the castle."
+    ],
+    "sentence_decoys": [
+     "The shepherds were in the streets.",
+     "The shepherds were in the castle.",
+     "The shepherds were in the school."
+    ],
+    "build_decoys": [
+     "streets",
+     "boats",
+     "castle",
+     "school"
+    ]
+   }
+  ]
+ }
+]

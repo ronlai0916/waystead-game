@@ -24,6 +24,10 @@ services:
       - /home/ubuntu/waystead-secrets/wordbright.htpasswd:/etc/nginx/wordbright.htpasswd:ro
       - ./compose/site:/usr/share/nginx/html/compose:ro
       - ./retired:/usr/share/nginx/retired:ro
+      # Game voices (tools/audio/RUN.md): outside the repo, read-only.
+      - /home/ubuntu/waystead-audio/en:/usr/share/nginx/html/audio/en:ro
+      - /home/ubuntu/waystead-audio/yue:/usr/share/nginx/html/audio/yue:ro
+      - /home/ubuntu/waystead-audio/phonics:/usr/share/nginx/html/audio/phonics:ro
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     networks: [web]
 

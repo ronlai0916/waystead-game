@@ -1,0 +1,3368 @@
+[
+ {
+  "set": "ww2",
+  "id": "ww2-01",
+  "title": "Leaving London",
+  "sentences": [
+   "In September 1939, many children left London by train.",
+   "People feared that bombs might fall on the big cities.",
+   "Ivy, aged nine, wore a label with her name on it.",
+   "She also carried a gas mask in a small box.",
+   "Her bag held spare clothes, a toothbrush and a comb.",
+   "The train took her to the countryside, where there are farms and fields.",
+   "Children who were sent away like this were called evacuees.",
+   "A kind family in the countryside gave her a warm bed.",
+   "Many city children had never seen farm animals before.",
+   "Later, many children went back home to their families."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "1939年9月，好多小朋友坐火車離開倫敦。",
+   "大家擔心有炸彈會跌落大城市。",
+   "九歲嘅艾薇身上掛住一張寫咗佢個名嘅標籤。",
+   "佢仲帶咗一個防毒面具，放喺一個細盒入面。",
+   "佢個袋裝住替換衫、一支牙刷同一把梳。",
+   "火車載佢去鄉郊，嗰度有農場同田野。",
+   "好似咁被送走嘅小朋友，叫做「疏散兒童」。",
+   "喺鄉郊有一家好好心嘅人，俾咗張暖笠笠嘅床佢瞓。",
+   "好多城市嘅小朋友以前從來冇見過農場嘅動物。",
+   "後來，好多小朋友都返咗屋企，同家人團聚。"
+  ],
+  "words": 102,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a brown suitcase with a white name label tied to the handle, a small cardboard box with a strap beside it, on a green grassy platform edge with a sunny blue sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A steam train at a big London station in 1939, the platform filled with children in coats and caps seen from behind and far away, each wearing a small paper label, brown suitcases stacked beside them, soft morning light. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A wooden station bench with a child's belongings laid out: a brown cardboard gas-mask box with a string strap, a small brown suitcase with a luggage label, a folded jumper, a toothbrush and a wooden comb. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A steam train crossing green English countryside, with patchwork fields, hedgerows, a farmhouse and grazing sheep, tiny faces at the carriage windows, golden afternoon light. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A cosy 1940s farmhouse bedroom with an iron bed and a patchwork quilt, a small suitcase on the floor, and through the window a green field with a brown cow. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><rect x=\"0\" y=\"130\" width=\"320\" height=\"50\" fill=\"#9CCB8B\"/><circle cx=\"270\" cy=\"40\" r=\"20\" fill=\"#FFD966\"/><ellipse cx=\"60\" cy=\"40\" rx=\"28\" ry=\"10\" fill=\"#FFFFFF\"/><ellipse cx=\"80\" cy=\"34\" rx=\"20\" ry=\"9\" fill=\"#FFFFFF\"/><rect x=\"100\" y=\"70\" width=\"120\" height=\"80\" fill=\"#B5703B\" rx=\"10\"/><rect x=\"100\" y=\"100\" width=\"120\" height=\"6\" fill=\"#8A4F26\"/><path d=\"M135 70 v-14 h50 v14\" fill=\"none\" stroke=\"#6E3B1A\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"125\" y=\"98\" width=\"12\" height=\"14\" fill=\"#E8C547\" rx=\"2\"/><rect x=\"183\" y=\"98\" width=\"12\" height=\"14\" fill=\"#E8C547\" rx=\"2\"/><line x1=\"188\" y1=\"62\" x2=\"232\" y2=\"94\" stroke=\"#6E3B1A\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"215\" y=\"92\" width=\"46\" height=\"30\" fill=\"#FFFFFF\" rx=\"3\" stroke=\"#999999\" stroke-width=\"1\"/><rect x=\"222\" y=\"102\" width=\"32\" height=\"3\" fill=\"#888888\"/><rect x=\"222\" y=\"110\" width=\"24\" height=\"3\" fill=\"#888888\"/><rect x=\"20\" y=\"100\" width=\"56\" height=\"50\" fill=\"#D9C9A0\" rx=\"4\"/><path d=\"M30 100 Q48 50 68 100\" fill=\"none\" stroke=\"#7A6A3F\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What did Ivy wear?",
+    "answer": "Ivy wore a {label} with her {name} on it.",
+    "distractors": [
+     "badge",
+     "ribbon",
+     "ticket",
+     "number"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Ivy wore",
+     "a label",
+     "with her name on it."
+    ],
+    "chunk_decoys": [
+     "a big hat",
+     "with a number on it."
+    ],
+    "sentence_decoys": [
+     "Ivy wore a coat with her address on it.",
+     "Ivy wore a hat with a number on it.",
+     "Ivy wore a badge with her school on it."
+    ],
+    "build_decoys": [
+     "badge",
+     "hat",
+     "scarf",
+     "number"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What was in the small box?",
+    "answer": "The small box held a gas {mask}.",
+    "distractors": [
+     "comb",
+     "label",
+     "toothbrush",
+     "bed"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "The small box",
+     "held",
+     "a gas mask."
+    ],
+    "chunk_decoys": [
+     "a toothbrush",
+     "a warm coat"
+    ],
+    "sentence_decoys": [
+     "The small box held a toothbrush and a comb.",
+     "The small box held spare clothes.",
+     "The small box held a name label."
+    ],
+    "build_decoys": [
+     "hat",
+     "spare",
+     "bag",
+     "comb"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What was in Ivy's bag?",
+    "answer": "Her bag held spare {clothes}, a {toothbrush} and a {comb}.",
+    "distractors": [
+     "mask",
+     "label",
+     "box",
+     "bed"
+    ],
+    "hint": "Look at sentence 5.",
+    "anyOrder": true,
+    "chunks": [
+     "Her bag held",
+     "spare clothes,",
+     "a toothbrush",
+     "and a comb."
+    ],
+    "chunk_decoys": [
+     "a gas mask,",
+     "and a warm bed."
+    ],
+    "sentence_decoys": [
+     "Her bag held a gas mask, a label and a comb.",
+     "Her bag held spare clothes, a gas mask and a book.",
+     "Her bag held a toothbrush, a coat and a box."
+    ],
+    "build_decoys": [
+     "mask",
+     "label",
+     "box",
+     "shoes",
+     "bed"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "What does the word \"countryside\" mean in sentence 6?",
+    "answer": "The countryside is a place with {farms} and {fields}.",
+    "distractors": [
+     "cities",
+     "shops",
+     "trains",
+     "stations"
+    ],
+    "hint": "Look at sentence 6.",
+    "anyOrder": true,
+    "chunks": [
+     "The countryside",
+     "is a place with",
+     "farms and fields."
+    ],
+    "chunk_decoys": [
+     "shops and cars",
+     "tall buildings."
+    ],
+    "sentence_decoys": [
+     "The countryside is a place with shops and stations.",
+     "The countryside is a place with tall buildings and trains.",
+     "The countryside is a place with cities and big shops."
+    ],
+    "build_decoys": [
+     "cities",
+     "shops",
+     "trains",
+     "stations",
+     "streets"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Who was kind to Ivy, and what did she get?",
+    "answer": "A kind {family} gave Ivy a warm {bed}.",
+    "distractors": [
+     "teacher",
+     "nurse",
+     "driver",
+     "coat"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "A kind family",
+     "gave Ivy",
+     "a warm bed."
+    ],
+    "chunk_decoys": [
+     "a hot dinner.",
+     "a new coat."
+    ],
+    "sentence_decoys": [
+     "A kind teacher gave Ivy a warm coat.",
+     "A kind nurse gave Ivy a new hat.",
+     "A kind driver gave Ivy a warm meal."
+    ],
+    "build_decoys": [
+     "teacher",
+     "nurse",
+     "driver",
+     "coat"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-02",
+  "title": "The Ration Book",
+  "sentences": [
+   "Food rationing began in Britain in January 1940.",
+   "Rationing meant each person could buy only a set amount.",
+   "Everyone had a ration book full of coupons.",
+   "First, bacon, butter and sugar were rationed.",
+   "Later, meat, tea, jam, cheese and eggs were added.",
+   "Each family signed up with a local shop to buy their food.",
+   "At the shop, the grocer marked off the coupons.",
+   "Fresh vegetables and fish were not rationed, but there was less to buy.",
+   "Many families grew some of their own food to help.",
+   "Some foods stayed rationed for years after the war ended."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "英國喺1940年1月開始配給食物。",
+   "配給即係每個人只可以買一個固定嘅分量。",
+   "每個人都有一本配給簿，入面有好多配給券。",
+   "最先配給嘅係煙肉、牛油同砂糖。",
+   "之後，肉、茶、果醬、芝士同雞蛋都加入咗配給。",
+   "每個家庭都要喺一間附近嘅舖頭登記，嚟買嘢食。",
+   "喺舖頭，雜貨店老闆會將啲配給券劃走。",
+   "新鮮蔬菜同魚唔使配給，不過可以買到嘅嘢比較少。",
+   "好多家庭都自己種啲嘢食嚟幫補。",
+   "戰爭完咗之後，有啲食物仍然要配給好多年。"
+  ],
+  "words": 96,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a buff-coloured ration book with a grid of small coupons, beside a brown egg and a carrot on a wooden kitchen table. No text in the image, no real people's faces. 16:9.",
+  "picture_prompts": [
+   "A 1940s British kitchen table by a sunny window with a buff-coloured ration book, a small butter dish, a paper bag of sugar and a few rashers of bacon, soft warm light. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A still life of an open ration book with a grid of blank coupon squares, a pencil, a paper bag of tea and a jar of jam on a wooden table, gentle window light. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "The inside of a 1940s corner grocer's shop with shelves of tins and jars, a wooden counter and brass scales, a shopkeeper seen from behind, and a customer with a wicker basket seen small and from the side. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A 1940s back garden with neat rows of vegetables and a few brown hens, a washing line, and a parent and child small in the distance watering plants, golden evening light. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#F7EFDD\"/><rect x=\"0\" y=\"128\" width=\"320\" height=\"52\" fill=\"#C99B6B\"/><rect x=\"90\" y=\"40\" width=\"140\" height=\"100\" fill=\"#C9A66B\" rx=\"6\"/><rect x=\"90\" y=\"40\" width=\"12\" height=\"100\" fill=\"#A5834A\" rx=\"4\"/><rect x=\"112\" y=\"52\" width=\"108\" height=\"28\" fill=\"#F7ECD0\" rx=\"4\"/><rect x=\"112\" y=\"90\" width=\"30\" height=\"18\" fill=\"#FFFFFF\" rx=\"2\"/><rect x=\"148\" y=\"90\" width=\"30\" height=\"18\" fill=\"#FFFFFF\" rx=\"2\"/><rect x=\"184\" y=\"90\" width=\"30\" height=\"18\" fill=\"#FFFFFF\" rx=\"2\"/><rect x=\"112\" y=\"112\" width=\"30\" height=\"18\" fill=\"#FFFFFF\" rx=\"2\"/><rect x=\"148\" y=\"112\" width=\"30\" height=\"18\" fill=\"#FFFFFF\" rx=\"2\"/><rect x=\"184\" y=\"112\" width=\"30\" height=\"18\" fill=\"#FFFFFF\" rx=\"2\"/><ellipse cx=\"266\" cy=\"122\" rx=\"15\" ry=\"19\" fill=\"#FFF8E7\" stroke=\"#D8C9A8\" stroke-width=\"2\"/><polygon points=\"28,98 62,112 28,126\" fill=\"#F28C28\"/><polygon points=\"28,98 20,88 30,92\" fill=\"#4C9A3F\"/><polygon points=\"28,98 34,86 38,94\" fill=\"#4C9A3F\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "When did food rationing begin?",
+    "answer": "Food rationing began in {January} 1940.",
+    "distractors": [
+     "March",
+     "June",
+     "September",
+     "December"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Food rationing began",
+     "in January 1940."
+    ],
+    "chunk_decoys": [
+     "in September 1939.",
+     "in May 1945."
+    ],
+    "sentence_decoys": [
+     "Food rationing began in June 1944.",
+     "Food rationing began in September 1939.",
+     "Food rationing ended in January 1940."
+    ],
+    "build_decoys": [
+     "March",
+     "June",
+     "September",
+     "December"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "What does \"rationing\" mean in sentence 2?",
+    "answer": "Rationing meant each person could buy only a set {amount}.",
+    "distractors": [
+     "price",
+     "list",
+     "name",
+     "coupon"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "Rationing meant",
+     "each person could buy",
+     "only a set amount."
+    ],
+    "chunk_decoys": [
+     "as much as they liked.",
+     "only in the evening."
+    ],
+    "sentence_decoys": [
+     "Rationing meant each person could buy as much as they liked.",
+     "Rationing meant each person could buy only at night.",
+     "Rationing meant each person paid nothing for food."
+    ],
+    "build_decoys": [
+     "price",
+     "list",
+     "name",
+     "coupon",
+     "free"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What was in everyone's ration book?",
+    "answer": "Everyone had a ration book full of {coupons}.",
+    "distractors": [
+     "tickets",
+     "stamps",
+     "pictures",
+     "recipes"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Everyone had",
+     "a ration book",
+     "full of coupons."
+    ],
+    "chunk_decoys": [
+     "a recipe book",
+     "full of pictures."
+    ],
+    "sentence_decoys": [
+     "Everyone had a ration book full of recipes.",
+     "Everyone had a ration book full of pictures.",
+     "Only grocers had a ration book full of coupons."
+    ],
+    "build_decoys": [
+     "tickets",
+     "stamps",
+     "pictures",
+     "recipes"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "Which foods were rationed first?",
+    "answer": "First, {bacon}, {butter} and {sugar} were rationed.",
+    "distractors": [
+     "meat",
+     "tea",
+     "jam",
+     "eggs"
+    ],
+    "hint": "Look at sentence 4.",
+    "anyOrder": true,
+    "chunks": [
+     "First,",
+     "bacon, butter and sugar",
+     "were rationed."
+    ],
+    "chunk_decoys": [
+     "meat, tea and jam",
+     "cheese and eggs"
+    ],
+    "sentence_decoys": [
+     "First, meat, tea and jam were rationed.",
+     "First, cheese, eggs and fish were rationed.",
+     "First, fish, vegetables and jam were rationed."
+    ],
+    "build_decoys": [
+     "meat",
+     "tea",
+     "jam",
+     "eggs"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Which foods were not rationed?",
+    "answer": "Fresh {vegetables} and {fish} were not rationed.",
+    "distractors": [
+     "bacon",
+     "butter",
+     "cheese",
+     "jam"
+    ],
+    "hint": "Look at sentence 8.",
+    "anyOrder": true,
+    "chunks": [
+     "Fresh vegetables",
+     "and fish",
+     "were not rationed."
+    ],
+    "chunk_decoys": [
+     "and cheese",
+     "were rationed."
+    ],
+    "sentence_decoys": [
+     "Bacon and butter were not rationed.",
+     "Cheese and jam were not rationed.",
+     "Fresh vegetables and fish were rationed first."
+    ],
+    "build_decoys": [
+     "bacon",
+     "butter",
+     "cheese",
+     "jam"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-03",
+  "title": "Dig for Victory",
+  "sentences": [
+   "\"Dig for Victory\" was a famous slogan in Britain during the war.",
+   "It asked families to grow their own food.",
+   "Less food could arrive by ship, so Britain needed to grow more at home.",
+   "People dug up their lawns and flower beds to plant vegetables.",
+   "They grew potatoes, onions and leeks.",
+   "Even part of Hyde Park in London was ploughed for vegetable plots.",
+   "An allotment is a small piece of land for growing food.",
+   "By 1943, there were about 1.4 million of them.",
+   "Home-grown vegetables added to what families could buy with ration books.",
+   "Some people also kept hens for fresh eggs."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "「Dig for Victory」即係「為勝利掘地種菜」，係戰爭期間英國一句好出名嘅口號。",
+   "呢句口號叫各個家庭自己種食物。",
+   "由船運入嚟嘅食物少咗，所以英國要喺本土多種啲嘢。",
+   "大家將草地同花圃掘開，嚟種菜。",
+   "佢哋種薯仔、洋蔥同韭葱。",
+   "連倫敦海德公園嘅一部分，都被犁開變成菜地。",
+   "分租農地係一小塊用嚟種食物嘅地。",
+   "到1943年，大約有一百四十萬塊。",
+   "自己種嘅蔬菜，加上憑配給簿買到嘅食物，令家庭有多啲嘢食。",
+   "有啲人仲養雞，咁就有新鮮雞蛋食。"
+  ],
+  "words": 102,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a garden spade standing in rich brown soil beside neat rows of carrots and green leaves, with a sunny blue sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A garden spade pushed into dark freshly dug soil beside a wheelbarrow, early morning light, a small British town in the distance, hopeful mood. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A 1940s back garden where the lawn has been dug into brown vegetable beds, a parent and child small in the distance with garden forks, a wooden shed and a washing line. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "Neat rows of potatoes, onions and leeks growing in a vegetable plot, a basket of freshly picked potatoes in front, a wide London park with big trees and a faint city skyline behind. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A busy wartime allotment site with many small plots, sheds and bean poles, people small in the distance tending vegetables, a basket of vegetables and a few brown hens in the foreground. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><circle cx=\"40\" cy=\"36\" r=\"20\" fill=\"#FFD966\"/><rect x=\"0\" y=\"100\" width=\"320\" height=\"80\" fill=\"#7B5230\"/><rect x=\"0\" y=\"128\" width=\"320\" height=\"6\" fill=\"#6A4526\"/><rect x=\"0\" y=\"152\" width=\"320\" height=\"6\" fill=\"#6A4526\"/><circle cx=\"60\" cy=\"104\" r=\"11\" fill=\"#4C9A3F\"/><polygon points=\"53,112 67,112 60,134\" fill=\"#F28C28\"/><circle cx=\"110\" cy=\"104\" r=\"11\" fill=\"#4C9A3F\"/><polygon points=\"103,112 117,112 110,134\" fill=\"#F28C28\"/><circle cx=\"160\" cy=\"104\" r=\"11\" fill=\"#4C9A3F\"/><polygon points=\"153,112 167,112 160,134\" fill=\"#F28C28\"/><rect x=\"230\" y=\"24\" width=\"8\" height=\"86\" fill=\"#A06A32\" rx=\"2\"/><rect x=\"220\" y=\"20\" width=\"28\" height=\"8\" fill=\"#A06A32\" rx=\"3\"/><polygon points=\"223,110 245,110 245,140 234,152 223,140\" fill=\"#B8C0C8\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What was the famous slogan?",
+    "answer": "The slogan was \"{Dig} for {Victory}\".",
+    "distractors": [
+     "Plant",
+     "Win",
+     "Run",
+     "Peace"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The slogan was",
+     "\"Dig for Victory\"."
+    ],
+    "chunk_decoys": [
+     "\"Plant for Peace\".",
+     "\"Run for Victory\"."
+    ],
+    "sentence_decoys": [
+     "The slogan was \"Plant for Peace\".",
+     "The slogan was \"Dig for Gold\".",
+     "The slogan was \"Run for Victory\"."
+    ],
+    "build_decoys": [
+     "Plant",
+     "Win",
+     "Run",
+     "Peace"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What did people dig up to plant vegetables?",
+    "answer": "People dug up their {lawns} and flower {beds}.",
+    "distractors": [
+     "paths",
+     "fences",
+     "roofs",
+     "sheds"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "People dug up",
+     "their lawns",
+     "and flower beds."
+    ],
+    "chunk_decoys": [
+     "their paths",
+     "and garden sheds."
+    ],
+    "sentence_decoys": [
+     "People dug up their paths and fences.",
+     "People dug up their roofs and sheds.",
+     "People dug up their paths and flower pots."
+    ],
+    "build_decoys": [
+     "paths",
+     "fences",
+     "roofs",
+     "sheds"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Which vegetables did people grow?",
+    "answer": "They grew {potatoes}, {onions} and {leeks}.",
+    "distractors": [
+     "bananas",
+     "oranges",
+     "pineapples",
+     "melons"
+    ],
+    "hint": "Look at sentence 5.",
+    "anyOrder": true,
+    "chunks": [
+     "They grew",
+     "potatoes,",
+     "onions and leeks."
+    ],
+    "chunk_decoys": [
+     "bananas,",
+     "oranges and melons."
+    ],
+    "sentence_decoys": [
+     "They grew bananas, oranges and melons.",
+     "They grew pineapples, melons and grapes.",
+     "They grew potatoes, bananas and melons."
+    ],
+    "build_decoys": [
+     "bananas",
+     "oranges",
+     "pineapples",
+     "melons"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "What is an allotment?",
+    "answer": "An allotment is a small piece of {land} for growing {food}.",
+    "distractors": [
+     "metal",
+     "water",
+     "toys",
+     "stones"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "An allotment is",
+     "a small piece of land",
+     "for growing food."
+    ],
+    "chunk_decoys": [
+     "a big piece of metal",
+     "for playing games."
+    ],
+    "sentence_decoys": [
+     "An allotment is a small piece of water for fishing.",
+     "An allotment is a big building for storing food.",
+     "An allotment is a small shed for keeping toys."
+    ],
+    "build_decoys": [
+     "metal",
+     "water",
+     "toys",
+     "stones"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "When were there about 1.4 million allotments?",
+    "answer": "By {1943}, there were about 1.4 million of them.",
+    "distractors": [
+     "1939",
+     "1941",
+     "1945",
+     "1950"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "By 1943,",
+     "there were about",
+     "1.4 million of them."
+    ],
+    "chunk_decoys": [
+     "By 1939,",
+     "14 million of them."
+    ],
+    "sentence_decoys": [
+     "By 1939, there were about 1.4 million of them.",
+     "By 1943, there were about 14 million of them.",
+     "By 1943, there were about 140 of them."
+    ],
+    "build_decoys": [
+     "1939",
+     "1941",
+     "1945",
+     "1950"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-04",
+  "title": "The Garden Shelter",
+  "sentences": [
+   "During the war, families needed somewhere safe to go when the air raid siren sounded.",
+   "Many families built an Anderson shelter in their garden.",
+   "It was made from corrugated steel, which has wavy ridges.",
+   "People dug a deep hole and bolted the steel sheets together.",
+   "Then they piled earth on top of the roof.",
+   "Some families grew vegetables and flowers on top.",
+   "The shelter was about two metres long.",
+   "Up to six people could fit inside.",
+   "Inside, people sat on simple seats and waited for the signal that it was safe.",
+   "The shelter was named after Sir John Anderson, a government minister."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "戰爭期間，空襲警報一響，一家人就需要一個安全嘅地方去。",
+   "好多家庭喺花園搭咗一個安德森防空洞。",
+   "佢係用波紋鋼造成，波紋鋼有一條條起伏嘅紋。",
+   "大家掘一個深坑，再將啲鋼板用螺絲鎖埋一齊。",
+   "然後喺頂上面堆泥。",
+   "有啲家庭仲喺上面種菜同種花。",
+   "個防空洞大約有兩米長。",
+   "最多可以容納六個人。",
+   "入面嘅人坐喺簡單嘅座位度，等解除警報，即係話已經安全嘅信號。",
+   "呢種防空洞嘅名，係嚟自一位政府大臣，叫約翰·安德森爵士。"
+  ],
+  "words": 102,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a small curved steel garden shelter half-buried under a grassy mound with colourful flowers on top, a dark doorway at the front, sunny blue sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A quiet 1940s suburban street at dusk with terraced houses and back gardens, a loudspeaker siren on a tall post against a deep blue evening sky, windows softly dim, calm mood. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "People small in the distance digging a deep hole in a garden, curved sheets of corrugated steel stacked beside it with a spade and a bucket of bolts, a sunny day, terraced houses behind. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "An Anderson shelter half buried in a garden with a mound of earth on top, tomato plants, lettuces and bright flowers growing on the earth roof, a small door at the front, sunny day. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "The inside of an Anderson shelter with curved corrugated steel walls, a wooden bench, a folded blanket, a glowing oil lantern, a flask and a teddy bear on the bench, cosy light. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><circle cx=\"270\" cy=\"36\" r=\"20\" fill=\"#FFD966\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"40\" fill=\"#8CC17E\"/><path d=\"M40 150 Q60 50 160 50 Q260 50 280 150Z\" fill=\"#6FA35E\"/><path d=\"M95 150 Q95 95 160 95 Q225 95 225 150Z\" fill=\"#8E9CA8\"/><path d=\"M140 150 Q140 118 160 118 Q180 118 180 150Z\" fill=\"#2F3A44\"/><line x1=\"112\" y1=\"150\" x2=\"112\" y2=\"112\" stroke=\"#6F7E8B\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"150\" x2=\"208\" y2=\"112\" stroke=\"#6F7E8B\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"80\" x2=\"90\" y2=\"66\" stroke=\"#3F7A3A\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"62\" r=\"6\" fill=\"#F4A6C0\"/><line x1=\"130\" y1=\"62\" x2=\"130\" y2=\"50\" stroke=\"#3F7A3A\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"130\" cy=\"47\" r=\"6\" fill=\"#FFD966\"/><line x1=\"185\" y1=\"62\" x2=\"185\" y2=\"50\" stroke=\"#3F7A3A\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"185\" cy=\"47\" r=\"6\" fill=\"#F4A6C0\"/><line x1=\"225\" y1=\"82\" x2=\"225\" y2=\"68\" stroke=\"#3F7A3A\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"225\" cy=\"64\" r=\"6\" fill=\"#FFD966\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where did families build the shelter?",
+    "answer": "Many families built an Anderson shelter in their {garden}.",
+    "distractors": [
+     "school",
+     "street",
+     "kitchen",
+     "cellar"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "Many families built",
+     "an Anderson shelter",
+     "in their garden."
+    ],
+    "chunk_decoys": [
+     "a huge castle",
+     "in their kitchen."
+    ],
+    "sentence_decoys": [
+     "Many families built an Anderson shelter in their school.",
+     "Many families built an Anderson shelter in their kitchen.",
+     "Many families built an Anderson castle in the street."
+    ],
+    "build_decoys": [
+     "school",
+     "street",
+     "kitchen",
+     "cellar"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "What does \"corrugated\" mean?",
+    "answer": "Corrugated steel has wavy {ridges}.",
+    "distractors": [
+     "holes",
+     "colours",
+     "spots",
+     "wheels"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Corrugated steel",
+     "has wavy ridges."
+    ],
+    "chunk_decoys": [
+     "has flat holes.",
+     "has bright spots."
+    ],
+    "sentence_decoys": [
+     "Corrugated steel has wavy holes.",
+     "Corrugated steel has round wheels.",
+     "Corrugated steel has flat colours."
+    ],
+    "build_decoys": [
+     "holes",
+     "colours",
+     "spots",
+     "wheels"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What did people dig, and what did they do with the steel sheets?",
+    "answer": "People dug a deep {hole} and {bolted} the steel sheets together.",
+    "distractors": [
+     "wall",
+     "tunnel",
+     "painted",
+     "washed"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "People dug",
+     "a deep hole",
+     "and bolted",
+     "the steel sheets together."
+    ],
+    "chunk_decoys": [
+     "a tall wall",
+     "and painted"
+    ],
+    "sentence_decoys": [
+     "People dug a deep tunnel and bolted the wooden sheets together.",
+     "People dug a shallow pond and painted the steel sheets.",
+     "People dug a deep hole and washed the steel sheets."
+    ],
+    "build_decoys": [
+     "wall",
+     "tunnel",
+     "painted",
+     "washed"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What grew on top of some shelters?",
+    "answer": "Some families grew {vegetables} and {flowers} on top.",
+    "distractors": [
+     "toys",
+     "bricks",
+     "clocks",
+     "tiles"
+    ],
+    "hint": "Look at sentence 6.",
+    "anyOrder": true,
+    "chunks": [
+     "Some families grew",
+     "vegetables and flowers",
+     "on top."
+    ],
+    "chunk_decoys": [
+     "toys and bricks",
+     "inside."
+    ],
+    "sentence_decoys": [
+     "Some families grew toys and bricks on top.",
+     "Some families grew toys and bricks inside.",
+     "Some families grew clocks and tiles on top."
+    ],
+    "build_decoys": [
+     "toys",
+     "bricks",
+     "clocks",
+     "tiles"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How many people could fit inside?",
+    "answer": "Up to {six} people could fit inside.",
+    "distractors": [
+     "two",
+     "ten",
+     "twelve",
+     "twenty"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Up to six people",
+     "could fit inside."
+    ],
+    "chunk_decoys": [
+     "Up to twenty people",
+     "could fit on top."
+    ],
+    "sentence_decoys": [
+     "Up to twenty people could fit inside.",
+     "Up to ten people could fit inside.",
+     "Up to six people could fit on top."
+    ],
+    "build_decoys": [
+     "two",
+     "ten",
+     "twelve",
+     "twenty"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-05",
+  "title": "The Blackout",
+  "sentences": [
+   "In September 1939, Britain began the blackout.",
+   "At night, no lights were allowed to show outside.",
+   "This made it harder for enemy planes to find the towns.",
+   "Families hung thick black curtains at their windows.",
+   "Street lamps were switched off, and car headlights had covers with narrow slots.",
+   "White stripes were painted on roads and lamp posts to help people see them.",
+   "An air raid warden walked the streets to check that no lights showed.",
+   "The blackout ended in April 1945, when the street lights came back on.",
+   "People were glad to see lights shining at night again."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "yue": [
+   "1939年9月，英國開始實施燈火管制。",
+   "夜晚嘅時候，唔可以俾任何燈光喺外面透出嚟。",
+   "咁樣，敵人嘅飛機就更難搵到啲城鎮。",
+   "一家人喺窗口掛上厚厚嘅黑色窗簾。",
+   "街燈熄晒，汽車車頭燈嘅燈罩上面只有窄窄嘅縫。",
+   "馬路同燈柱上面油咗白色條紋，等大家睇得清楚。",
+   "防空巡查員喺街上行嚟行去，檢查有冇燈光漏出嚟。",
+   "燈火管制喺1945年4月結束，街燈又再着返。",
+   "大家見到晚上又有燈光，都好開心。"
+  ],
+  "words": 98,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a quiet night street in a small town, a cosy house with thick dark curtains, a lamp post painted with white stripes, a crescent moon and stars in a deep blue sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A 1940s English town at night during the blackout, rooftops and a church spire in deep blue darkness with no lit windows, a pale moon and soft clouds, calm and quiet. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A 1940s house at dusk with thick black curtains drawn across a window, an unlit street lamp, and an old black car parked beside the kerb with covers over its headlights that have narrow slits. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A quiet road at dusk with white stripes painted on the kerb and around a lamp post, an air raid warden in a tin helmet walking away down the street seen from behind, holding a dimmed torch pointing at the ground. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A 1945 street in the evening with street lamps glowing again and lit windows with open curtains, families small in the distance on the pavement, warm golden light, joyful and peaceful mood. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#1E2A44\"/><circle cx=\"260\" cy=\"40\" r=\"22\" fill=\"#F5E9B8\"/><circle cx=\"268\" cy=\"34\" r=\"19\" fill=\"#1E2A44\"/><circle cx=\"40\" cy=\"30\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"90\" cy=\"55\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"24\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"200\" cy=\"48\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"90\" r=\"2\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"150\" width=\"320\" height=\"30\" fill=\"#2D3348\"/><rect x=\"20\" y=\"160\" width=\"40\" height=\"6\" fill=\"#FFFFFF\"/><rect x=\"120\" y=\"160\" width=\"40\" height=\"6\" fill=\"#FFFFFF\"/><rect x=\"60\" y=\"80\" width=\"120\" height=\"70\" fill=\"#3B3F55\"/><polygon points=\"50,84 120,40 190,84\" fill=\"#2A2D40\"/><rect x=\"78\" y=\"98\" width=\"28\" height=\"30\" fill=\"#0F1119\" rx=\"2\"/><rect x=\"134\" y=\"98\" width=\"28\" height=\"30\" fill=\"#0F1119\" rx=\"2\"/><rect x=\"108\" y=\"120\" width=\"24\" height=\"30\" fill=\"#14161F\" rx=\"2\"/><rect x=\"230\" y=\"66\" width=\"10\" height=\"84\" fill=\"#4B4F62\"/><rect x=\"230\" y=\"96\" width=\"10\" height=\"8\" fill=\"#FFFFFF\"/><rect x=\"230\" y=\"120\" width=\"10\" height=\"8\" fill=\"#FFFFFF\"/><rect x=\"222\" y=\"58\" width=\"26\" height=\"10\" fill=\"#14161F\" rx=\"3\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What did the blackout make harder?",
+    "answer": "It made it harder for enemy {planes} to find the {towns}.",
+    "distractors": [
+     "boats",
+     "trains",
+     "rivers",
+     "hills"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "It made it harder",
+     "for enemy planes",
+     "to find the towns."
+    ],
+    "chunk_decoys": [
+     "for enemy boats",
+     "to find the rivers."
+    ],
+    "sentence_decoys": [
+     "It made it harder for enemy boats to find the hills.",
+     "It made it easier for enemy planes to find the towns.",
+     "It made it harder for enemy trains to find the rivers."
+    ],
+    "build_decoys": [
+     "boats",
+     "trains",
+     "rivers",
+     "hills"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What did families hang at their windows?",
+    "answer": "Families hung thick {black} curtains at their windows.",
+    "distractors": [
+     "white",
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "Families hung",
+     "thick black curtains",
+     "at their windows."
+    ],
+    "chunk_decoys": [
+     "thin white curtains",
+     "at their doors."
+    ],
+    "sentence_decoys": [
+     "Families hung thin white curtains at their windows.",
+     "Families hung thick red curtains at their doors.",
+     "Families hung thick black curtains in the street."
+    ],
+    "build_decoys": [
+     "white",
+     "red",
+     "blue",
+     "yellow"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What did car headlights have?",
+    "answer": "Car headlights had covers with narrow {slots}.",
+    "distractors": [
+     "stars",
+     "flowers",
+     "colours",
+     "patterns"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "Car headlights had",
+     "covers",
+     "with narrow slots."
+    ],
+    "chunk_decoys": [
+     "bright bulbs",
+     "with colourful patterns."
+    ],
+    "sentence_decoys": [
+     "Car headlights had covers with shiny stars.",
+     "Car headlights had covers with colourful patterns.",
+     "Car headlights had no covers at all."
+    ],
+    "build_decoys": [
+     "stars",
+     "flowers",
+     "colours",
+     "patterns"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "inference",
+    "q": "Why were white stripes painted on roads and lamp posts?",
+    "answer": "So that people could {see} them at {night}.",
+    "distractors": [
+     "hear",
+     "smell",
+     "noon",
+     "lunch"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "So that people",
+     "could see them",
+     "at night."
+    ],
+    "chunk_decoys": [
+     "could hear them",
+     "at lunch."
+    ],
+    "sentence_decoys": [
+     "So that people could hear them at night.",
+     "So that people could smell them at lunch.",
+     "So that cars could drive faster in the day."
+    ],
+    "build_decoys": [
+     "hear",
+     "smell",
+     "noon",
+     "lunch"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What did an air raid warden do?",
+    "answer": "The warden {walked} the streets to {check} that no lights showed.",
+    "distractors": [
+     "drove",
+     "flew",
+     "hide",
+     "sing"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "The warden walked",
+     "the streets",
+     "to check",
+     "that no lights showed."
+    ],
+    "chunk_decoys": [
+     "flew over",
+     "to hide"
+    ],
+    "sentence_decoys": [
+     "The warden flew over the town to check that no lights showed.",
+     "The warden stayed at home to sing songs.",
+     "The warden walked the streets to turn on the lights."
+    ],
+    "build_decoys": [
+     "drove",
+     "flew",
+     "hide",
+     "sing"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-06",
+  "title": "The Land Girls",
+  "sentences": [
+   "Many farm workers left to join the army.",
+   "Women from towns and cities helped to grow Britain's food instead.",
+   "They were called Land Girls, and they joined the Women's Land Army.",
+   "Many had never worked on a farm before, but they learned quickly.",
+   "Some looked after cows on dairy farms.",
+   "Others drove tractors, or ploughed fields with horses.",
+   "At harvest time, they picked the crops when they were ready.",
+   "Some lived on the farm itself, and others shared big houses called hostels.",
+   "By 1944, more than 80,000 women had joined.",
+   "Their hard work helped to feed the whole country."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "好多農場工人走咗去參軍。",
+   "於是城鎮同城市嘅女士就嚟幫手，替英國種食物。",
+   "佢哋叫做 Land Girls，即係「農場女孩」，佢哋加入咗婦女農業軍。",
+   "好多人以前冇喺農場做過嘢，不過佢哋好快就學識。",
+   "有啲喺牛奶場照顧啲牛。",
+   "另一啲就揸拖拉機，或者用馬嚟犁田。",
+   "到收成嘅時候，農作物熟咗，佢哋就去摘。",
+   "有啲住喺農場入面，其他就一齊住喺叫「宿舍」嘅大屋。",
+   "到1944年，有多過八萬名女士加入咗。",
+   "佢哋辛勤工作，幫成個國家有嘢食。"
+  ],
+  "words": 99,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a red farm tractor in a sunny green field with neat crop rows and rolling hills, blue sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A quiet 1940s English farm in spring with a ploughed field and an old tractor shed, a farm lane where a few young women in practical work clothes arrive with bags, small and far away, soft morning light. No faces close up. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A farm scene with women in work clothes small in the distance: one milking a brown cow in a barn doorway, one driving a tractor across a field, and one leading two big horses pulling a plough, hedgerows and sunshine. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A golden harvest field where women in headscarves pick vegetables and load baskets onto a farm cart, seen from a distance, with a long low wooden hostel building and a bicycle at the edge of the field, warm afternoon light. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A farm cart loaded with sacks of potatoes and milk churns on a country road heading toward a town, women waving from a green field in the distance, proud and hopeful mood, bright sky. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><circle cx=\"270\" cy=\"36\" r=\"20\" fill=\"#FFD966\"/><path d=\"M0 110 Q80 70 160 100 Q240 70 320 105 L320 180 L0 180Z\" fill=\"#A9D18E\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"6\" fill=\"#7FB069\"/><rect x=\"0\" y=\"160\" width=\"320\" height=\"6\" fill=\"#7FB069\"/><rect x=\"100\" y=\"90\" width=\"80\" height=\"34\" fill=\"#C9503A\" rx=\"6\"/><rect x=\"146\" y=\"60\" width=\"38\" height=\"34\" fill=\"#C9503A\" rx=\"4\"/><rect x=\"152\" y=\"66\" width=\"26\" height=\"18\" fill=\"#CFE8F5\" rx=\"2\"/><rect x=\"112\" y=\"66\" width=\"8\" height=\"28\" fill=\"#3A3A3A\"/><circle cx=\"168\" cy=\"128\" r=\"28\" fill=\"#333333\"/><circle cx=\"168\" cy=\"128\" r=\"11\" fill=\"#9A9A9A\"/><circle cx=\"112\" cy=\"136\" r=\"16\" fill=\"#333333\"/><circle cx=\"112\" cy=\"136\" r=\"6\" fill=\"#9A9A9A\"/><ellipse cx=\"60\" cy=\"40\" rx=\"26\" ry=\"9\" fill=\"#FFFFFF\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Why did farms need women to help?",
+    "answer": "Many farm workers left to join the {army}.",
+    "distractors": [
+     "bank",
+     "school",
+     "circus",
+     "shop"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Many farm workers",
+     "left to join",
+     "the army."
+    ],
+    "chunk_decoys": [
+     "the circus.",
+     "the bank."
+    ],
+    "sentence_decoys": [
+     "Many farm workers left to join the circus.",
+     "Many farm workers left to open a shop.",
+     "Many farm workers left to work in banks."
+    ],
+    "build_decoys": [
+     "bank",
+     "school",
+     "circus",
+     "shop"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What were the women called?",
+    "answer": "The women were called {Land} {Girls}.",
+    "distractors": [
+     "Farm",
+     "Field",
+     "Boys",
+     "Garden"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The women were called",
+     "Land Girls."
+    ],
+    "chunk_decoys": [
+     "Farm Girls.",
+     "Field Women."
+    ],
+    "sentence_decoys": [
+     "The women were called Farm Girls.",
+     "The women were called Land Boys.",
+     "The women were called Garden Helpers."
+    ],
+    "build_decoys": [
+     "Farm",
+     "Field",
+     "Boys",
+     "Garden"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What did some Land Girls drive and plough with?",
+    "answer": "Others drove {tractors}, or ploughed fields with {horses}.",
+    "distractors": [
+     "buses",
+     "trains",
+     "boats",
+     "goats"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Others drove tractors,",
+     "or ploughed fields",
+     "with horses."
+    ],
+    "chunk_decoys": [
+     "buses,",
+     "with goats."
+    ],
+    "sentence_decoys": [
+     "Others drove buses, or ploughed fields with goats.",
+     "Others drove trains, or ploughed fields with horses.",
+     "Others flew planes, or ploughed fields with tractors."
+    ],
+    "build_decoys": [
+     "buses",
+     "trains",
+     "boats",
+     "goats"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "What does \"harvest\" mean?",
+    "answer": "Harvest is the time when {crops} are ready to be {picked}.",
+    "distractors": [
+     "cows",
+     "painted",
+     "washed",
+     "baked"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "Harvest is the time",
+     "when crops are ready",
+     "to be picked."
+    ],
+    "chunk_decoys": [
+     "when cows are ready",
+     "to be painted."
+    ],
+    "sentence_decoys": [
+     "Harvest is the time when cows are ready to be picked.",
+     "Harvest is the time when crops are ready to be painted.",
+     "Harvest is the time when crops are ready to be baked."
+    ],
+    "build_decoys": [
+     "cows",
+     "painted",
+     "washed",
+     "baked"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How many women had joined by 1944?",
+    "answer": "By 1944, more than {80,000} women had joined.",
+    "distractors": [
+     "200,000",
+     "500,000",
+     "800,000",
+     "1,000,000"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "By 1944,",
+     "more than 80,000",
+     "women had joined."
+    ],
+    "chunk_decoys": [
+     "more than 800,000",
+     "By 1944, no"
+    ],
+    "sentence_decoys": [
+     "By 1944, only 800 women had joined.",
+     "By 1944, more than 800,000 women had joined.",
+     "By 1944, more than 80,000 men had joined."
+    ],
+    "build_decoys": [
+     "800,000",
+     "1,000,000",
+     "fewer",
+     "men"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-07",
+  "title": "The Little Ships",
+  "sentences": [
+   "In May 1940, many soldiers were waiting on a beach at Dunkirk in France.",
+   "Most of them needed to cross the sea to get back to Britain.",
+   "Big ships could not get close, because the water was shallow, or not deep.",
+   "So the Navy asked people with small boats to help.",
+   "Fishing boats, lifeboats and pleasure boats sailed across the sea.",
+   "The smallest, called Tamzine, was less than five metres long.",
+   "The little ships took soldiers from the beaches out to bigger ships.",
+   "By 4 June, more than 300,000 soldiers had been brought safely across the sea.",
+   "Some of the little ships still sail today.",
+   "People remember them with pride."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "1940年5月，好多士兵喺法國鄧寇克嘅沙灘度等緊。",
+   "佢哋大部分要過海返英國。",
+   "大船駛唔埋去，因為啲水好淺，即係唔深。",
+   "所以海軍請有細船嘅人嚟幫手。",
+   "漁船、救生艇同遊樂艇都渡海過去。",
+   "最細嗰隻叫 Tamzine，仲唔夠五米長。",
+   "啲細船將士兵由沙灘載去較大嘅船上面。",
+   "到6月4日，超過三十萬名士兵已經安全咁被送過海。",
+   "其中有啲細船，到今日仲喺度航行。",
+   "大家都好自豪咁記住佢哋。"
+  ],
+  "words": 110,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of two small colourful boats with sails on calm blue sea near a sandy beach, sunny sky with soft clouds. No text in the image, no real people's faces, no people, no weapons. 16:9.",
+  "picture_prompts": [
+   "A wide flat sandy beach at Dunkirk in 1940 under a pale sky, long calm lines of men in plain greatcoats waiting near the shore, seen from far away, no weapons, shallow grey-blue water. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "Small boats sailing across a calm grey-blue sea in daylight: a fishing boat, a white lifeboat, a wooden pleasure boat and a very small dinghy with white wakes and seagulls, seen from a distance, English coast fading behind. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "Small boats lined up beside a large grey ship far from the shore, men climbing calmly up a rope ladder from one small boat, seen from a distance, calm sea, hopeful mood, no weapons. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A sunny harbour quayside today with old wooden little ships tied up, flags fluttering and a few visitors small in the distance admiring them, blue sky and calm water. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><circle cx=\"50\" cy=\"36\" r=\"20\" fill=\"#FFD966\"/><rect x=\"0\" y=\"100\" width=\"320\" height=\"80\" fill=\"#4F93B8\"/><ellipse cx=\"40\" cy=\"120\" rx=\"22\" ry=\"4\" fill=\"#8FC1DB\"/><ellipse cx=\"250\" cy=\"125\" rx=\"26\" ry=\"4\" fill=\"#8FC1DB\"/><ellipse cx=\"150\" cy=\"168\" rx=\"30\" ry=\"4\" fill=\"#8FC1DB\"/><path d=\"M70 118 L190 118 L170 148 L90 148Z\" fill=\"#B5473A\"/><rect x=\"126\" y=\"40\" width=\"5\" height=\"80\" fill=\"#6E3B1A\"/><polygon points=\"134,44 134,112 184,112\" fill=\"#FFFFFF\"/><polygon points=\"122,52 122,112 86,112\" fill=\"#F6E7B4\"/><rect x=\"131\" y=\"36\" width=\"20\" height=\"8\" fill=\"#D7263D\"/><path d=\"M215 130 L290 130 L278 152 L228 152Z\" fill=\"#2F6DA3\"/><rect x=\"250\" y=\"86\" width=\"4\" height=\"46\" fill=\"#6E3B1A\"/><polygon points=\"257,90 257,128 286,128\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"160\" width=\"320\" height=\"20\" fill=\"#E8D7A3\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where were the soldiers waiting?",
+    "answer": "The soldiers were on a beach at {Dunkirk} in {France}.",
+    "distractors": [
+     "Dover",
+     "Paris",
+     "Spain",
+     "Wales"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "The soldiers were",
+     "on a beach",
+     "at Dunkirk in France."
+    ],
+    "chunk_decoys": [
+     "at Dover in England.",
+     "on a ship"
+    ],
+    "sentence_decoys": [
+     "The soldiers were on a beach at Dover in England.",
+     "The soldiers were on a beach at Paris in Spain.",
+     "The soldiers were on a beach at Dunkirk in Wales."
+    ],
+    "build_decoys": [
+     "Dover",
+     "Paris",
+     "Spain",
+     "Wales"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "What does \"shallow\" mean?",
+    "answer": "Shallow means not {deep}.",
+    "distractors": [
+     "wide",
+     "cold",
+     "dark",
+     "wet"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Shallow means",
+     "not deep."
+    ],
+    "chunk_decoys": [
+     "not wide.",
+     "very cold."
+    ],
+    "sentence_decoys": [
+     "Shallow means not wide.",
+     "Shallow means very dark.",
+     "Shallow means very deep."
+    ],
+    "build_decoys": [
+     "wide",
+     "cold",
+     "dark",
+     "wet"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Who asked for help?",
+    "answer": "The {Navy} asked people with small {boats} to help.",
+    "distractors": [
+     "police",
+     "teachers",
+     "cars",
+     "buses"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "The Navy asked",
+     "people with small boats",
+     "to help."
+    ],
+    "chunk_decoys": [
+     "The police asked",
+     "people with big cars"
+    ],
+    "sentence_decoys": [
+     "The police asked people with small boats to help.",
+     "The Navy asked people with big cars to help.",
+     "The teachers asked people with small buses to help."
+    ],
+    "build_decoys": [
+     "police",
+     "teachers",
+     "cars",
+     "buses"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "How long was Tamzine?",
+    "answer": "Tamzine was less than five {metres} long.",
+    "distractors": [
+     "miles",
+     "hours",
+     "years",
+     "tonnes"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Tamzine was less than",
+     "five metres long."
+    ],
+    "chunk_decoys": [
+     "five miles long.",
+     "more than five metres long."
+    ],
+    "sentence_decoys": [
+     "Tamzine was less than five miles long.",
+     "Tamzine was more than five metres long.",
+     "Tamzine was less than five hours long."
+    ],
+    "build_decoys": [
+     "miles",
+     "hours",
+     "years",
+     "tonnes"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How many soldiers were brought safely across the sea?",
+    "answer": "More than {300,000} soldiers had been brought safely across the sea.",
+    "distractors": [
+     "600,000",
+     "1,000,000",
+     "3,000,000",
+     "5,000,000"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "More than 300,000 soldiers",
+     "had been brought",
+     "safely across the sea."
+    ],
+    "chunk_decoys": [
+     "Only 30,000 soldiers",
+     "safely across the river."
+    ],
+    "sentence_decoys": [
+     "Only 30,000 soldiers had been brought safely across the sea.",
+     "About 3,000,000 soldiers had been brought safely across the sea.",
+     "More than 300,000 soldiers had been left on the beach."
+    ],
+    "build_decoys": [
+     "3,000,000",
+     "fewer",
+     "few",
+     "boats"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-08",
+  "title": "Secret Codebreakers",
+  "sentences": [
+   "Bletchley Park is a big country house in Buckinghamshire.",
+   "During the war, thousands of people worked there in secret.",
+   "Codebreakers work out the meaning of secret messages.",
+   "Enemy messages sent in code look like a jumble of letters.",
+   "The Germans scrambled their messages with a machine called Enigma.",
+   "A clever man called Alan Turing helped to design a machine to crack codes.",
+   "It could try lots of different settings far faster than a person.",
+   "Many people worked in wooden huts in the grounds.",
+   "About three out of every four workers were women.",
+   "They kept their work secret, even from their families."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "布萊切利園係白金漢郡一座大型鄉間大宅。",
+   "戰爭期間，有幾千人喺嗰度秘密工作。",
+   "密碼破譯員要解出秘密訊息嘅意思。",
+   "用密碼傳送嘅敵軍訊息，睇落好似一堆亂晒嘅字母。",
+   "德國人用一部叫「恩尼格瑪」嘅機器，將佢哋嘅訊息打亂。",
+   "一位好聰明嘅人，叫艾倫·圖靈，幫手設計咗一部破解密碼嘅機器。",
+   "部機器可以試好多種唔同嘅設定，快過人好多。",
+   "好多人喺園入面嘅木屋裏面工作。",
+   "大約每四個員工，就有三個係女士。",
+   "佢哋對自己嘅工作保密，連家人都唔講。"
+  ],
+  "words": 101,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a small wooden hut with two windows in a green garden, next to a large golden key, sunny blue sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A grand red-brick Victorian country mansion with a green lawn, a small lake and tall trees in Buckinghamshire, a summer afternoon, quiet and calm, a few small figures walking far away. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A cipher machine with rows of round keys and rotors on a wooden desk, a sheet of paper covered in unreadable scribbled letters, a pencil and a desk lamp, warm light. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A large metal code-cracking machine with rows of round drums in a plain 1940s room, two women in 1940s dresses seen from behind adjusting it, a long low wooden hut visible through the window. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "Women in 1940s coats walking home along a country lane at dusk, seen from behind and far away, the mansion and wooden huts behind them, soft evening light, calm and secret mood. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"40\" fill=\"#8CC17E\"/><circle cx=\"40\" cy=\"36\" r=\"20\" fill=\"#FFD966\"/><rect x=\"60\" y=\"85\" width=\"150\" height=\"60\" fill=\"#A9774B\"/><polygon points=\"50,90 135,48 220,90\" fill=\"#6B4A2F\"/><rect x=\"70\" y=\"100\" width=\"26\" height=\"24\" fill=\"#CFE8F5\" rx=\"2\"/><rect x=\"172\" y=\"100\" width=\"26\" height=\"24\" fill=\"#CFE8F5\" rx=\"2\"/><rect x=\"115\" y=\"100\" width=\"36\" height=\"45\" fill=\"#6B4A2F\" rx=\"2\"/><rect x=\"60\" y=\"118\" width=\"150\" height=\"3\" fill=\"#8A5E37\"/><rect x=\"60\" y=\"130\" width=\"150\" height=\"3\" fill=\"#8A5E37\"/><circle cx=\"265\" cy=\"66\" r=\"18\" fill=\"#E8C547\"/><circle cx=\"265\" cy=\"66\" r=\"8\" fill=\"#CFE8F5\"/><rect x=\"259\" y=\"82\" width=\"12\" height=\"52\" fill=\"#E8C547\" rx=\"2\"/><rect x=\"271\" y=\"108\" width=\"14\" height=\"8\" fill=\"#E8C547\"/><rect x=\"271\" y=\"122\" width=\"14\" height=\"8\" fill=\"#E8C547\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where is Bletchley Park?",
+    "answer": "Bletchley Park is a big country house in {Buckinghamshire}.",
+    "distractors": [
+     "Kent",
+     "Devon",
+     "Essex",
+     "Norfolk"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Bletchley Park is",
+     "a big country house",
+     "in Buckinghamshire."
+    ],
+    "chunk_decoys": [
+     "a small cottage",
+     "in Kent."
+    ],
+    "sentence_decoys": [
+     "Bletchley Park is a big country house in Kent.",
+     "Bletchley Park is a big castle in Devon.",
+     "Bletchley Park is a small cottage in Essex."
+    ],
+    "build_decoys": [
+     "Kent",
+     "Devon",
+     "Essex",
+     "Norfolk"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "What do codebreakers do?",
+    "answer": "Codebreakers work out the meaning of secret {messages}.",
+    "distractors": [
+     "maps",
+     "songs",
+     "games",
+     "books"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Codebreakers work out",
+     "the meaning",
+     "of secret messages."
+    ],
+    "chunk_decoys": [
+     "of secret maps.",
+     "the price"
+    ],
+    "sentence_decoys": [
+     "Codebreakers work out the meaning of secret maps.",
+     "Codebreakers work out the meaning of secret songs.",
+     "Codebreakers work out the meaning of secret books."
+    ],
+    "build_decoys": [
+     "maps",
+     "songs",
+     "games",
+     "books"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Who helped to crack the codes, and with what?",
+    "answer": "A clever man called Alan {Turing} helped to design a {machine}.",
+    "distractors": [
+     "Smith",
+     "Brown",
+     "boat",
+     "bridge"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "A clever man called",
+     "Alan Turing",
+     "helped to design",
+     "a machine."
+    ],
+    "chunk_decoys": [
+     "Alan Smith",
+     "a bridge."
+    ],
+    "sentence_decoys": [
+     "A clever man called Alan Smith helped to design a machine.",
+     "A clever man called Alan Turing helped to design a bridge.",
+     "A clever man called Alan Brown helped to design a boat."
+    ],
+    "build_decoys": [
+     "Smith",
+     "Brown",
+     "boat",
+     "bridge"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "Where did many people work?",
+    "answer": "Many people worked in wooden {huts} in the {grounds}.",
+    "distractors": [
+     "tents",
+     "barns",
+     "caves",
+     "streets"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Many people worked",
+     "in wooden huts",
+     "in the grounds."
+    ],
+    "chunk_decoys": [
+     "in canvas tents",
+     "in the streets."
+    ],
+    "sentence_decoys": [
+     "Many people worked in wooden tents in the grounds.",
+     "Many people worked in stone barns in the streets.",
+     "Many people worked in caves in the grounds."
+    ],
+    "build_decoys": [
+     "tents",
+     "barns",
+     "caves",
+     "streets"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "How many workers were women?",
+    "answer": "About {three} out of every {four} workers were women.",
+    "distractors": [
+     "one",
+     "two",
+     "five",
+     "six"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "About three",
+     "out of every four",
+     "workers were women."
+    ],
+    "chunk_decoys": [
+     "About one",
+     "out of every ten"
+    ],
+    "sentence_decoys": [
+     "About one out of every four workers were women.",
+     "About three out of every four workers were men.",
+     "About two out of every five workers were women."
+    ],
+    "build_decoys": [
+     "one",
+     "two",
+     "five",
+     "six"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-09",
+  "title": "Pigeons and Medals",
+  "sentences": [
+   "Many animals helped in the Second World War, and pigeons were very important.",
+   "Pigeons can find their way home from far away.",
+   "A pigeon could carry a small message on its leg.",
+   "On 6 June 1944, Gustav the pigeon flew about 150 miles from France.",
+   "The flight took just over five hours.",
+   "He reached his home, a pigeon loft, near Portsmouth.",
+   "In 1943, a woman named Maria Dickin made a special medal for brave animals.",
+   "A medal is a special prize, often for being brave.",
+   "It is called the Dickin Medal, and dogs, horses and pigeons have all won it.",
+   "Its words, \"We Also Serve\", remind us that animals helped too."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "第二次世界大戰期間，好多動物都幫過手，而鴿子尤其重要。",
+   "鴿子識得由好遠嘅地方飛返屋企。",
+   "一隻鴿子可以喺腳上面帶住一份細細嘅訊息。",
+   "1944年6月6日，一隻叫古斯塔夫嘅鴿子由法國飛咗大約一百五十英里。",
+   "呢次飛行用咗五個鐘頭幾。",
+   "佢飛返去樸茨茅夫附近嘅鴿舍。",
+   "1943年，一位叫瑪麗亞·迪金嘅女士，為勇敢嘅動物設立咗一個特別嘅獎章。",
+   "獎章係一種特別嘅獎品，通常係獎勵勇敢嘅行為。",
+   "呢個獎章叫迪金勳章，狗、馬同鴿子都曾經得過。",
+   "勳章上面嘅字句「We Also Serve」，即係「我哋都有出力」，提醒我哋動物都幫過手。"
+  ],
+  "words": 111,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a grey pigeon flying through a soft blue sky with a tiny rolled note tied to its leg, and a shiny gold medal with a blue and red ribbon in the corner. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "Grey pigeons resting on a wooden loft platform, one pigeon with a tiny metal message capsule on its leg shown in sharp detail, green fields and blue sky behind. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A single grey pigeon flying low over a wide blue sea at sunrise, a faint coastline behind it and white cliffs ahead, a wide calm scene. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A round bronze medal with a dark green, brown and pale blue striped ribbon lying on a wooden table, plain disc with no lettering, soft window light. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A friendly group of animals together in a calm sunny meadow: a spaniel-type dog, a brown horse and a grey pigeon on a fence post, peaceful 1940s countryside. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><ellipse cx=\"50\" cy=\"40\" rx=\"30\" ry=\"10\" fill=\"#FFFFFF\"/><ellipse cx=\"75\" cy=\"33\" rx=\"20\" ry=\"9\" fill=\"#FFFFFF\"/><ellipse cx=\"260\" cy=\"56\" rx=\"28\" ry=\"9\" fill=\"#FFFFFF\"/><polygon points=\"104,98 70,86 72,112\" fill=\"#7C8591\"/><ellipse cx=\"150\" cy=\"98\" rx=\"52\" ry=\"32\" fill=\"#9AA3AE\"/><circle cx=\"204\" cy=\"72\" r=\"19\" fill=\"#9AA3AE\"/><polygon points=\"221,72 238,78 221,82\" fill=\"#F2A33A\"/><circle cx=\"208\" cy=\"68\" r=\"3\" fill=\"#1B1A20\"/><path d=\"M120 92 Q150 60 185 96 Q150 118 120 92Z\" fill=\"#7C8591\"/><ellipse cx=\"194\" cy=\"90\" rx=\"12\" ry=\"6\" fill=\"#A9D1A0\"/><line x1=\"142\" y1=\"126\" x2=\"142\" y2=\"150\" stroke=\"#E08E79\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"130\" y=\"144\" width=\"20\" height=\"10\" fill=\"#F7ECD0\" rx=\"2\"/><line x1=\"150\" y1=\"126\" x2=\"150\" y2=\"144\" stroke=\"#E08E79\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"268\" cy=\"146\" r=\"17\" fill=\"#E8C547\"/><circle cx=\"268\" cy=\"146\" r=\"9\" fill=\"#F7E39A\"/><polygon points=\"256,118 268,134 262,118\" fill=\"#2F6DA3\"/><polygon points=\"280,118 268,134 274,118\" fill=\"#D7263D\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "Where could a pigeon carry a message?",
+    "answer": "A pigeon could carry a small message on its {leg}.",
+    "distractors": [
+     "wing",
+     "head",
+     "tail",
+     "beak"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "A pigeon could carry",
+     "a small message",
+     "on its leg."
+    ],
+    "chunk_decoys": [
+     "a big parcel",
+     "on its head."
+    ],
+    "sentence_decoys": [
+     "A pigeon could carry a small message on its wing.",
+     "A pigeon could carry a small message on its tail.",
+     "A pigeon could carry a big parcel in its beak."
+    ],
+    "build_decoys": [
+     "wing",
+     "head",
+     "tail",
+     "beak"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "Which pigeon flew from France, and how far?",
+    "answer": "{Gustav} flew about {150} miles.",
+    "distractors": [
+     "Winston",
+     "Nelson",
+     "15",
+     "50"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "Gustav flew",
+     "about 150 miles."
+    ],
+    "chunk_decoys": [
+     "about 15 miles.",
+     "about 50 miles."
+    ],
+    "sentence_decoys": [
+     "Winston flew about 150 miles.",
+     "Gustav flew about 15 miles.",
+     "Gustav flew about 1,500 miles."
+    ],
+    "build_decoys": [
+     "Winston",
+     "Nelson",
+     "15",
+     "50"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "Who made the special medal?",
+    "answer": "Maria {Dickin} made a special medal in {1943}.",
+    "distractors": [
+     "Smith",
+     "Taylor",
+     "1939",
+     "1950"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "Maria Dickin made",
+     "a special medal",
+     "in 1943."
+    ],
+    "chunk_decoys": [
+     "a special hat",
+     "in 1939."
+    ],
+    "sentence_decoys": [
+     "Maria Smith made a special medal in 1943.",
+     "Maria Dickin made a special medal in 1950.",
+     "Maria Dickin made a special hat in 1939."
+    ],
+    "build_decoys": [
+     "Smith",
+     "Taylor",
+     "1939",
+     "1950"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "What is a medal?",
+    "answer": "A medal is a special {prize}, often for being {brave}.",
+    "distractors": [
+     "toy",
+     "game",
+     "quiet",
+     "slow"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "A medal is",
+     "a special prize,",
+     "often for being brave."
+    ],
+    "chunk_decoys": [
+     "a special toy,",
+     "often for being quiet."
+    ],
+    "sentence_decoys": [
+     "A medal is a special toy, often for being quiet.",
+     "A medal is a special game, often for being slow.",
+     "A medal is a special prize, often for being late."
+    ],
+    "build_decoys": [
+     "toy",
+     "game",
+     "quiet",
+     "slow"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Which animals have won the Dickin Medal?",
+    "answer": "Dogs, {horses} and {pigeons} have all won it.",
+    "distractors": [
+     "sheep",
+     "cows",
+     "goats",
+     "mice"
+    ],
+    "hint": "Look at sentence 9.",
+    "anyOrder": true,
+    "chunks": [
+     "Dogs, horses",
+     "and pigeons",
+     "have all won it."
+    ],
+    "chunk_decoys": [
+     "and sheep",
+     "have never won it."
+    ],
+    "sentence_decoys": [
+     "Dogs, sheep and cows have all won it.",
+     "Dogs, horses and goats have all won it.",
+     "Dogs, cows and mice have all won it."
+    ],
+    "build_decoys": [
+     "sheep",
+     "cows",
+     "goats",
+     "mice"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "ww2",
+  "id": "ww2-10",
+  "title": "VE Day",
+  "sentences": [
+   "On 8 May 1945, Britain celebrated the end of the war in Europe.",
+   "It was called VE Day, short for Victory in Europe Day.",
+   "Streets were hung with bunting, which is a string of little flags.",
+   "People could buy bunting without using their ration coupons.",
+   "Neighbours held street parties, and people danced and sang.",
+   "At three o'clock, Prime Minister Winston Churchill spoke on the radio.",
+   "Big crowds cheered outside Buckingham Palace as the royal family waved.",
+   "Bonfires and fireworks were lit that evening.",
+   "Many people also went to church to give thanks."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "yue": [
+   "1945年5月8日，英國慶祝歐洲戰事結束。",
+   "呢日叫做「VE Day」，係「歐洲勝利日」嘅簡稱。",
+   "街道上掛滿三角旗串，旗串即係一串串細細嘅旗。",
+   "大家買旗串，唔使用配給券。",
+   "街坊搞街頭派對，大家又跳舞又唱歌。",
+   "三點鐘，首相邱吉爾喺電台廣播度講話。",
+   "好多人喺白金漢宮外面歡呼，皇室成員向大家揮手。",
+   "當晚有人燒營火，同埋放煙花。",
+   "好多人仲去教堂感恩。"
+  ],
+  "words": 92,
+  "picture_prompt": "A warm, friendly flat children's-book illustration of a street party table with a pink cake and cherry, red, white and blue bunting flags strung overhead, sunny blue sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A 1945 British town street on a sunny May day with colourful bunting strung between the houses and small crowds cheering in the distance, joyful and calm, no text. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A long 1945 street party with tables covered in white cloths set along the middle of a street, bunting overhead, neighbours and children small in the distance, sandwiches and cakes on plates. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "A vintage wooden 1940s radio on a table in a cosy room with a window beyond it showing Buckingham Palace and The Mall filled with small cheering crowds waving flags, sunny day. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape.",
+   "An evening street with a big bonfire and fireworks bursting in a deep blue sky above the rooftops, families small in the distance watching, a church tower in the background lit by the warm glow. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters or numbers anywhere in the image. No close-up real faces. Calm mood: no weapons, no fighting, no injured people. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><rect x=\"0\" y=\"150\" width=\"320\" height=\"30\" fill=\"#9CCB8B\"/><path d=\"M0 40 Q160 90 320 40\" fill=\"none\" stroke=\"#4A4A4A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"22,49 42,49 32,71\" fill=\"#D7263D\"/><polygon points=\"54,56 74,56 64,78\" fill=\"#FFFFFF\"/><polygon points=\"86,61 106,61 96,83\" fill=\"#2F6DA3\"/><polygon points=\"118,64 138,64 128,86\" fill=\"#D7263D\"/><polygon points=\"150,65 170,65 160,87\" fill=\"#FFFFFF\"/><polygon points=\"182,64 202,64 192,86\" fill=\"#2F6DA3\"/><polygon points=\"214,61 234,61 224,83\" fill=\"#D7263D\"/><polygon points=\"246,56 266,56 256,78\" fill=\"#FFFFFF\"/><polygon points=\"278,49 298,49 288,71\" fill=\"#2F6DA3\"/><rect x=\"60\" y=\"130\" width=\"200\" height=\"12\" fill=\"#B07A44\" rx=\"2\"/><rect x=\"76\" y=\"142\" width=\"8\" height=\"22\" fill=\"#8A5E37\"/><rect x=\"236\" y=\"142\" width=\"8\" height=\"22\" fill=\"#8A5E37\"/><rect x=\"140\" y=\"106\" width=\"40\" height=\"24\" fill=\"#F4C2C2\" rx=\"3\"/><rect x=\"140\" y=\"106\" width=\"40\" height=\"8\" fill=\"#FFFFFF\" rx=\"3\"/><circle cx=\"160\" cy=\"100\" r=\"5\" fill=\"#D7263D\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "When did Britain celebrate the end of the war in Europe?",
+    "answer": "Britain celebrated the end of the war in Europe on {8} May 1945.",
+    "distractors": [
+     "1",
+     "3",
+     "18",
+     "28"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "Britain celebrated",
+     "the end of the war in Europe",
+     "on 8 May 1945."
+    ],
+    "chunk_decoys": [
+     "the start of the war",
+     "on 18 May 1945."
+    ],
+    "sentence_decoys": [
+     "Britain celebrated the end of the war in Europe on 18 May 1945.",
+     "Britain celebrated the end of the war in Europe on 3 May 1945.",
+     "Britain celebrated the start of the war in Europe on 8 May 1945."
+    ],
+    "build_decoys": [
+     "1",
+     "3",
+     "18",
+     "28"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What does VE stand for?",
+    "answer": "VE Day is short for {Victory} in Europe Day.",
+    "distractors": [
+     "Peace",
+     "Freedom",
+     "Winning",
+     "Friday"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "VE Day is short for",
+     "Victory in Europe Day."
+    ],
+    "chunk_decoys": [
+     "Peace in Europe Day.",
+     "Victory in England Day."
+    ],
+    "sentence_decoys": [
+     "VE Day is short for Peace in Europe Day.",
+     "VE Day is short for Freedom in Europe Day.",
+     "VE Day is short for Victory in England Day."
+    ],
+    "build_decoys": [
+     "Peace",
+     "Freedom",
+     "Winning",
+     "Friday"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "vocab",
+    "q": "What is bunting?",
+    "answer": "Bunting is a string of little {flags}.",
+    "distractors": [
+     "lights",
+     "bells",
+     "hats",
+     "plates"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "Bunting is",
+     "a string of",
+     "little flags."
+    ],
+    "chunk_decoys": [
+     "little lights.",
+     "big bells."
+    ],
+    "sentence_decoys": [
+     "Bunting is a string of little lights.",
+     "Bunting is a string of little bells.",
+     "Bunting is a string of little hats."
+    ],
+    "build_decoys": [
+     "lights",
+     "bells",
+     "hats",
+     "plates"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "How did Winston Churchill speak to people?",
+    "answer": "Winston Churchill spoke on the {radio} at {three} o'clock.",
+    "distractors": [
+     "television",
+     "telephone",
+     "two",
+     "five"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Winston Churchill spoke",
+     "on the radio",
+     "at three o'clock."
+    ],
+    "chunk_decoys": [
+     "on television",
+     "at five o'clock."
+    ],
+    "sentence_decoys": [
+     "Winston Churchill spoke on television at three o'clock.",
+     "Winston Churchill spoke on the telephone at three o'clock.",
+     "Winston Churchill spoke on the radio at five o'clock."
+    ],
+    "build_decoys": [
+     "television",
+     "telephone",
+     "two",
+     "five"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What was lit that evening?",
+    "answer": "{Bonfires} and fireworks were lit that evening.",
+    "distractors": [
+     "Kites",
+     "Balloons",
+     "Ovens",
+     "Buses"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Bonfires and fireworks",
+     "were lit",
+     "that evening."
+    ],
+    "chunk_decoys": [
+     "that morning.",
+     "Kites and balloons"
+    ],
+    "sentence_decoys": [
+     "Kites and balloons were lit that evening.",
+     "Bonfires and fireworks were put out that evening.",
+     "Only bonfires were lit that evening."
+    ],
+    "build_decoys": [
+     "Kites",
+     "Balloons",
+     "Ovens",
+     "Buses"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "cny",
+  "id": "cny-01",
+  "title": "The Reunion Dinner",
+  "sentences": [
+   "In 2027, Chinese New Year begins on 6 February.",
+   "Before then, families clean their homes to get ready.",
+   "The evening before, families meet for a big dinner.",
+   "It is called the reunion dinner, because family members come together again.",
+   "Some people travel a long way to be there.",
+   "The table is full of food, such as fish and hot pot.",
+   "In Hong Kong, many families share poon choi, a big bowl full of tasty food.",
+   "Families often leave a little of the fish uneaten.",
+   "This is for luck, so there will be extra food in the new year.",
+   "People say \"Kung Hei Fat Choi\", a Cantonese greeting for the new year."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "2027年嘅農曆新年喺2月6日開始。",
+   "喺嗰之前，家家戶戶都會打掃屋企，準備迎接新年。",
+   "新年前一晚，一家人會一齊食一餐豐富嘅飯。",
+   "呢餐叫做團年飯，因為一家人可以再聚埋一齊。",
+   "有啲人會由好遠嘅地方趕返嚟。",
+   "張枱擺滿食物，例如魚同火鍋。",
+   "喺香港，好多家庭都會一齊食盆菜，就係一大盆好多好味嘅食物。",
+   "一家人通常會留低少少魚唔食晒。",
+   "咁係為咗好意頭，年年有餘，新一年都有多啲食物。",
+   "大家會講「恭喜發財」，係廣東話嘅新年祝福語。"
+  ],
+  "words": 111,
+  "picture_prompt": "A warm, respectful flat children's-book illustration in red and gold of a round family dinner table with bowls, chopsticks and a whole fish on a plate, a red lantern hanging above, cosy cream background. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A tidy Hong Kong flat before Chinese New Year, red paper decorations, a mandarin orange plant and a vase of pink peach blossom on a table, a mop and bucket by the door, bright morning light. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A large round dinner table with a white cloth in warm lantern light, several generations of a family seated around it seen from behind, steaming dishes and red decorations. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A round table laid for the reunion dinner with a whole steamed fish on a platter, a bubbling hot pot, plates of vegetables and dumplings, red chopsticks, and a big bowl of poon choi layered with prawns, mushrooms and vegetables. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A steamed fish platter with a little fish left uneaten beside red lanterns and mandarin oranges, a family small in the distance sharing happy greetings with hands clasped, warm festive light. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#FFF1DC\"/><ellipse cx=\"160\" cy=\"124\" rx=\"130\" ry=\"42\" fill=\"#8F2D2D\"/><ellipse cx=\"70\" cy=\"120\" rx=\"22\" ry=\"8\" fill=\"#FFFFFF\"/><ellipse cx=\"250\" cy=\"120\" rx=\"22\" ry=\"8\" fill=\"#FFFFFF\"/><ellipse cx=\"110\" cy=\"146\" rx=\"22\" ry=\"8\" fill=\"#FFFFFF\"/><ellipse cx=\"210\" cy=\"146\" rx=\"22\" ry=\"8\" fill=\"#FFFFFF\"/><ellipse cx=\"70\" cy=\"118\" rx=\"14\" ry=\"4\" fill=\"#C8102E\"/><ellipse cx=\"250\" cy=\"118\" rx=\"14\" ry=\"4\" fill=\"#C8102E\"/><ellipse cx=\"160\" cy=\"124\" rx=\"40\" ry=\"16\" fill=\"#F2A33A\"/><polygon points=\"196,124 222,108 222,140\" fill=\"#F2A33A\"/><circle cx=\"142\" cy=\"120\" r=\"3\" fill=\"#1B1A20\"/><line x1=\"100\" y1=\"140\" x2=\"130\" y2=\"128\" stroke=\"#E8C547\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"104\" y1=\"146\" x2=\"134\" y2=\"134\" stroke=\"#E8C547\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"24\" x2=\"160\" y2=\"42\" stroke=\"#E8C547\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"160\" cy=\"62\" rx=\"20\" ry=\"24\" fill=\"#C8102E\"/><rect x=\"150\" y=\"38\" width=\"20\" height=\"6\" fill=\"#E8C547\" rx=\"2\"/><rect x=\"150\" y=\"82\" width=\"20\" height=\"6\" fill=\"#E8C547\" rx=\"2\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "When does Chinese New Year begin in 2027?",
+    "answer": "In 2027, Chinese New Year begins on {6} {February}.",
+    "distractors": [
+     "5",
+     "16",
+     "January",
+     "March"
+    ],
+    "hint": "Look at sentence 1.",
+    "chunks": [
+     "In 2027,",
+     "Chinese New Year begins",
+     "on 6 February."
+    ],
+    "chunk_decoys": [
+     "on 16 February.",
+     "on 6 March."
+    ],
+    "sentence_decoys": [
+     "In 2027, Chinese New Year begins on 16 February.",
+     "In 2027, Chinese New Year begins on 6 January.",
+     "In 2027, Chinese New Year begins on 6 March."
+    ],
+    "build_decoys": [
+     "5",
+     "16",
+     "January",
+     "March"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "vocab",
+    "q": "What does \"reunion\" mean?",
+    "answer": "A reunion is when family members come together {again}.",
+    "distractors": [
+     "alone",
+     "early",
+     "never",
+     "quietly"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "A reunion is when",
+     "family members",
+     "come together again."
+    ],
+    "chunk_decoys": [
+     "come together alone.",
+     "never meet."
+    ],
+    "sentence_decoys": [
+     "A reunion is when family members come together alone.",
+     "A reunion is when family members never meet.",
+     "A reunion is when family members leave early."
+    ],
+    "build_decoys": [
+     "alone",
+     "early",
+     "never",
+     "quietly"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What is on the table?",
+    "answer": "The table is full of food, such as {fish} and hot pot.",
+    "distractors": [
+     "chips",
+     "pizza",
+     "toast",
+     "burgers"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "The table is full of food,",
+     "such as fish",
+     "and hot pot."
+    ],
+    "chunk_decoys": [
+     "such as pizza",
+     "and burgers."
+    ],
+    "sentence_decoys": [
+     "The table is full of food, such as pizza and burgers.",
+     "The table is full of food, such as chips and toast.",
+     "The table is full of toys, such as fish and hot pot."
+    ],
+    "build_decoys": [
+     "chips",
+     "pizza",
+     "toast",
+     "burgers"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "Why do families leave a little fish?",
+    "answer": "It is for luck, so there will be {extra} food in the new year.",
+    "distractors": [
+     "less",
+     "cold",
+     "spicy",
+     "hot"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "It is for luck,",
+     "so there will be",
+     "extra food",
+     "in the new year."
+    ],
+    "chunk_decoys": [
+     "less food",
+     "in the old year."
+    ],
+    "sentence_decoys": [
+     "It is for luck, so there will be less food in the new year.",
+     "It is for luck, so there will be no fish in the new year.",
+     "It is because the fish is too spicy to finish."
+    ],
+    "build_decoys": [
+     "less",
+     "cold",
+     "spicy",
+     "hot"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What kind of greeting is \"Kung Hei Fat Choi\"?",
+    "answer": "\"Kung Hei Fat Choi\" is a {Cantonese} greeting.",
+    "distractors": [
+     "French",
+     "English",
+     "Welsh",
+     "Spanish"
+    ],
+    "hint": "Look at sentence 10.",
+    "chunks": [
+     "\"Kung Hei Fat Choi\" is a",
+     "Cantonese greeting."
+    ],
+    "chunk_decoys": [
+     "French greeting.",
+     "Welsh greeting."
+    ],
+    "sentence_decoys": [
+     "\"Kung Hei Fat Choi\" is a French greeting.",
+     "\"Kung Hei Fat Choi\" is an English greeting.",
+     "\"Kung Hei Fat Choi\" is a Spanish greeting."
+    ],
+    "build_decoys": [
+     "French",
+     "English",
+     "Welsh",
+     "Spanish"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "cny",
+  "id": "cny-02",
+  "title": "Red Envelopes",
+  "sentences": [
+   "At Chinese New Year, children often get small red envelopes from their families.",
+   "In Cantonese, they are called lai see.",
+   "In Mandarin, they are called hongbao.",
+   "Inside each envelope is some money.",
+   "The money is often in new notes, which feel fresh for a new year.",
+   "Older family members give them to the children as a gift.",
+   "Bosses may give them to the people who work for them, too.",
+   "Red is a lucky colour in China, so the envelopes are red.",
+   "The giver says \"Kung Hei Fat Choi\" as they hand it over."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "yue": [
+   "農曆新年嘅時候，小朋友通常會收到家人俾嘅細細個紅色信封。",
+   "廣東話叫佢做利是。",
+   "普通話就叫佢做紅包。",
+   "每個利是封入面都有啲錢。",
+   "啲錢通常係新紙，新年用新紙，感覺好新淨。",
+   "長輩會將利是當作禮物送俾小朋友。",
+   "老闆有時都會派利是俾員工。",
+   "紅色喺中國係吉利嘅顏色，所以利是封係紅色。",
+   "派利是嘅人會一邊遞俾你，一邊講「恭喜發財」。"
+  ],
+  "words": 93,
+  "picture_prompt": "A warm, respectful flat children's-book illustration in red and gold of a bright red envelope with a gold circle seal and gold border, a small pink plum-blossom sprig and gold sparkles around it, cream background. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A pile of small red envelopes with gold patterns fanned out on a wooden table beside a bowl of mandarin oranges and a kumquat plant, no writing or characters, warm light. No people. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "Crisp new banknotes with an abstract pattern being slipped into a red envelope, hands only, no faces, soft warm light, red tablecloth. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A grandparent's hands passing a red envelope to a child's outstretched hands, red sleeve cuffs, hands only, no faces, warm festive light. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A bright red-themed room with hanging red lanterns, red paper cut-outs without writing, and a tray of red envelopes beside a bowl of oranges, a family small and far away in the doorway. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#FFF1DC\"/><rect x=\"90\" y=\"40\" width=\"140\" height=\"100\" fill=\"#C8102E\" rx=\"8\"/><rect x=\"100\" y=\"50\" width=\"120\" height=\"80\" fill=\"none\" rx=\"5\" stroke=\"#F5C542\" stroke-width=\"2\"/><polygon points=\"90,40 160,96 230,40\" fill=\"#A50D26\"/><circle cx=\"160\" cy=\"96\" r=\"16\" fill=\"#F5C542\"/><circle cx=\"160\" cy=\"96\" r=\"7\" fill=\"#C8102E\"/><circle cx=\"262\" cy=\"146\" r=\"13\" fill=\"#F4A6C0\"/><circle cx=\"262\" cy=\"146\" r=\"5\" fill=\"#F5C542\"/><circle cx=\"40\" cy=\"146\" r=\"13\" fill=\"#F4A6C0\"/><circle cx=\"40\" cy=\"146\" r=\"5\" fill=\"#F5C542\"/><polygon points=\"50,50 54,62 66,66 54,70 50,82 46,70 34,66 46,62\" fill=\"#F5C542\"/><polygon points=\"270,40 273,48 281,51 273,54 270,62 267,54 259,51 267,48\" fill=\"#F5C542\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "What are red envelopes called in Cantonese?",
+    "answer": "In Cantonese, they are called {lai} {see}.",
+    "distractors": [
+     "hongbao",
+     "choi",
+     "kung",
+     "fat"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "In Cantonese,",
+     "they are called",
+     "lai see."
+    ],
+    "chunk_decoys": [
+     "hongbao.",
+     "In Mandarin,"
+    ],
+    "sentence_decoys": [
+     "In Cantonese, they are called hongbao.",
+     "In Mandarin, they are called lai see.",
+     "In Cantonese, they are called choi fat."
+    ],
+    "build_decoys": [
+     "hongbao",
+     "choi",
+     "kung",
+     "fat"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What do people who speak Mandarin call a red envelope?",
+    "answer": "The Mandarin word for a red envelope is {hongbao}.",
+    "distractors": [
+     "lai",
+     "see",
+     "choi",
+     "fat"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The Mandarin word",
+     "for a red envelope",
+     "is hongbao."
+    ],
+    "chunk_decoys": [
+     "is lai see.",
+     "The Cantonese word"
+    ],
+    "sentence_decoys": [
+     "The Mandarin word for a red envelope is lai see.",
+     "The Cantonese word for a red envelope is hongbao.",
+     "The Mandarin word for a red envelope is fat choi."
+    ],
+    "build_decoys": [
+     "lai",
+     "see",
+     "choi",
+     "fat"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What is inside each envelope?",
+    "answer": "Inside each envelope is some {money}.",
+    "distractors": [
+     "sweets",
+     "toys",
+     "cards",
+     "stamps"
+    ],
+    "hint": "Look at sentence 4.",
+    "chunks": [
+     "Inside each envelope",
+     "is some money."
+    ],
+    "chunk_decoys": [
+     "is a toy.",
+     "is some sweets."
+    ],
+    "sentence_decoys": [
+     "Inside each envelope is a toy.",
+     "Inside each envelope is a birthday card.",
+     "Inside each envelope is a stamp."
+    ],
+    "build_decoys": [
+     "sweets",
+     "toys",
+     "cards",
+     "stamps"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "Who gives the envelopes?",
+    "answer": "{Older} family members give them to the {children}.",
+    "distractors": [
+     "Younger",
+     "Baby",
+     "teachers",
+     "doctors"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Older family members",
+     "give them",
+     "to the children."
+    ],
+    "chunk_decoys": [
+     "Baby family members",
+     "to the teachers."
+    ],
+    "sentence_decoys": [
+     "Babies give them to the children.",
+     "Older family members give them to the teachers.",
+     "Doctors give them to the children."
+    ],
+    "build_decoys": [
+     "Baby",
+     "teachers",
+     "doctors",
+     "pets"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Why are the envelopes red?",
+    "answer": "Red is a {lucky} colour in China.",
+    "distractors": [
+     "sad",
+     "quiet",
+     "cold",
+     "plain"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Red is",
+     "a lucky colour",
+     "in China."
+    ],
+    "chunk_decoys": [
+     "a sad colour",
+     "in France."
+    ],
+    "sentence_decoys": [
+     "Red is a sad colour in China.",
+     "Red is a quiet colour in China.",
+     "Red is a plain colour in China."
+    ],
+    "build_decoys": [
+     "sad",
+     "quiet",
+     "cold",
+     "plain"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "cny",
+  "id": "cny-03",
+  "title": "The Lion Dance",
+  "sentences": [
+   "At Chinese New Year, you may see a lion dance in the street.",
+   "The lion is a colourful costume, with two dancers inside.",
+   "One dancer moves the head, and the other moves the tail.",
+   "Dancers practise for a long time so they can move together like one animal.",
+   "Loud drums, gongs and cymbals play as the lion leaps about.",
+   "Cymbals are two metal plates that go clang.",
+   "The dance is meant to bring good luck and chase away bad spirits.",
+   "Shops and restaurants sometimes invite a lion to visit for good luck.",
+   "The lion may \"eat\" a lettuce with a red envelope tied to it."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ]
+  ],
+  "yue": [
+   "農曆新年嘅時候，你可能會喺街上睇到舞獅。",
+   "獅子係一件好鮮艷嘅戲服，入面有兩個舞者。",
+   "一個舞者郁獅頭，另一個郁獅尾。",
+   "舞者要練好耐，先可以好似一隻動物咁一齊郁。",
+   "獅子跳嚟跳去嘅時候，鼓、鑼同鈸會好大聲咁打。",
+   "鈸係兩塊金屬板，打落去會「鏘」一聲。",
+   "舞獅係為咗帶嚟好運，同埋趕走邪氣。",
+   "商店同餐廳有時會請獅子嚟拜年，帶嚟好運。",
+   "獅子可能會「食」一棵生菜，生菜上面綁住一個利是封。"
+  ],
+  "words": 105,
+  "picture_prompt": "A warm, respectful flat children's-book illustration in red and gold of a friendly lion dance lion head with a golden mane, big round eyes and a red face, cream background with a few gold sparkles. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A colourful red and gold Chinese lion dance costume in a Hong Kong street at New Year, big fluffy head and two pairs of legs showing below, a small crowd far away, red lanterns, bright daylight. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "Two dancers inside a lion costume shown from behind in a mid-leap, one lifting the head high and the other raising the tail, red and gold, an outdoor street, no faces. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A big red drum with drumsticks, a brass gong and a pair of shiny cymbals on a table at the edge of a street, musicians small in the distance, red lanterns overhead. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A lion costume reaching up to a green lettuce hanging with a red envelope tied to it above a shop door decorated with red lanterns, a small crowd watching far away. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#FFF1DC\"/><circle cx=\"160\" cy=\"96\" r=\"74\" fill=\"#F5C542\"/><circle cx=\"160\" cy=\"96\" r=\"60\" fill=\"#F0A81E\"/><circle cx=\"160\" cy=\"100\" r=\"52\" fill=\"#D7263D\"/><circle cx=\"110\" cy=\"60\" r=\"14\" fill=\"#D7263D\"/><circle cx=\"210\" cy=\"60\" r=\"14\" fill=\"#D7263D\"/><circle cx=\"160\" cy=\"58\" r=\"8\" fill=\"#F5C542\"/><circle cx=\"138\" cy=\"86\" r=\"13\" fill=\"#FFFFFF\"/><circle cx=\"182\" cy=\"86\" r=\"13\" fill=\"#FFFFFF\"/><circle cx=\"140\" cy=\"88\" r=\"7\" fill=\"#1B1A20\"/><circle cx=\"180\" cy=\"88\" r=\"7\" fill=\"#1B1A20\"/><circle cx=\"160\" cy=\"106\" r=\"9\" fill=\"#F5C542\"/><path d=\"M126 124 Q160 154 194 124 Q160 140 126 124Z\" fill=\"#7A0F1F\"/><polygon points=\"140,132 146,132 143,140\" fill=\"#FFFFFF\"/><polygon points=\"174,132 180,132 177,140\" fill=\"#FFFFFF\"/><circle cx=\"120\" cy=\"112\" r=\"6\" fill=\"#F4A6C0\"/><circle cx=\"200\" cy=\"112\" r=\"6\" fill=\"#F4A6C0\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "How many dancers are inside the lion?",
+    "answer": "The lion is a costume, with {two} dancers inside.",
+    "distractors": [
+     "one",
+     "four",
+     "five",
+     "ten"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "The lion is a costume,",
+     "with two dancers inside."
+    ],
+    "chunk_decoys": [
+     "with ten dancers inside.",
+     "with one dancer inside."
+    ],
+    "sentence_decoys": [
+     "The lion is a costume, with ten dancers inside.",
+     "The lion is a costume, with four dancers inside.",
+     "The lion is a costume, with one dancer inside."
+    ],
+    "build_decoys": [
+     "one",
+     "four",
+     "five",
+     "ten"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What does each dancer move?",
+    "answer": "One dancer moves the {head}, and the other moves the {tail}.",
+    "distractors": [
+     "legs",
+     "eyes",
+     "ears",
+     "paws"
+    ],
+    "hint": "Look at sentence 3.",
+    "anyOrder": true,
+    "chunks": [
+     "One dancer moves the head,",
+     "and the other",
+     "moves the tail."
+    ],
+    "chunk_decoys": [
+     "moves the legs.",
+     "and the third"
+    ],
+    "sentence_decoys": [
+     "One dancer moves the legs, and the other moves the eyes.",
+     "One dancer moves the head, and the other moves the ears.",
+     "One dancer moves the tail, and the other plays the drum."
+    ],
+    "build_decoys": [
+     "legs",
+     "eyes",
+     "ears",
+     "paws"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "vocab",
+    "q": "What are cymbals?",
+    "answer": "Cymbals are two metal {plates} that go {clang}.",
+    "distractors": [
+     "spoons",
+     "hats",
+     "pop",
+     "moo"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "Cymbals are",
+     "two metal plates",
+     "that go clang."
+    ],
+    "chunk_decoys": [
+     "two wooden spoons",
+     "that go moo."
+    ],
+    "sentence_decoys": [
+     "Cymbals are two wooden spoons that go clang.",
+     "Cymbals are two metal hats that go pop.",
+     "Cymbals are two metal plates that go moo."
+    ],
+    "build_decoys": [
+     "spoons",
+     "hats",
+     "pop",
+     "moo"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "What is the lion dance meant to bring?",
+    "answer": "The dance is meant to bring good {luck} and chase away bad {spirits}.",
+    "distractors": [
+     "rain",
+     "snow",
+     "sweets",
+     "friends"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "The dance is meant to bring",
+     "good luck",
+     "and chase away",
+     "bad spirits."
+    ],
+    "chunk_decoys": [
+     "good rain",
+     "bad friends."
+    ],
+    "sentence_decoys": [
+     "The dance is meant to bring good rain and chase away bad friends.",
+     "The dance is meant to bring snow and chase away bad sweets.",
+     "The dance is meant to bring good luck and chase away good spirits."
+    ],
+    "build_decoys": [
+     "rain",
+     "snow",
+     "sweets",
+     "friends"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What may the lion \"eat\"?",
+    "answer": "The lion may \"eat\" a {lettuce} with a red {envelope} tied to it.",
+    "distractors": [
+     "cabbage",
+     "carrot",
+     "ribbon",
+     "parcel"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "The lion may \"eat\"",
+     "a lettuce",
+     "with a red envelope",
+     "tied to it."
+    ],
+    "chunk_decoys": [
+     "a cabbage",
+     "with a red ribbon"
+    ],
+    "sentence_decoys": [
+     "The lion may \"eat\" a carrot with a red ribbon tied to it.",
+     "The lion may \"eat\" a cabbage with a red parcel tied to it.",
+     "The lion may \"eat\" a lettuce with a blue ribbon tied to it."
+    ],
+    "build_decoys": [
+     "cabbage",
+     "carrot",
+     "ribbon",
+     "parcel"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "cny",
+  "id": "cny-04",
+  "title": "The Great Race",
+  "sentences": [
+   "The Chinese zodiac has twelve animals, and each one has its own year.",
+   "There is a legend, or old story, about how the animals got their places.",
+   "In the story, the Jade Emperor held a great race across a wide river.",
+   "The first twelve animals to arrive would each have a year named after them.",
+   "The clever Rat rode across the river on the Ox's back.",
+   "Just before the finish, the Rat hopped off and ran in first.",
+   "The Ox was second, and the Tiger came third.",
+   "The Goat (some say the Sheep) arrived eighth.",
+   "The Pig was the last of the twelve to arrive.",
+   "In 2027, the Year of the Goat begins on 6 February."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "十二生肖有十二隻動物，每隻都有自己嘅一年。",
+   "有一個傳說，即係一個古老嘅故事，講啲動物點樣得到自己嘅位置。",
+   "故事話，玉皇大帝舉行咗一場大賽跑，要游過一條闊闊嘅河。",
+   "最先到達嘅十二隻動物，每隻都會有一年用佢哋嘅名嚟命名。",
+   "聰明嘅老鼠騎喺牛嘅背上面過河。",
+   "就快到終點嗰陣，老鼠由牛背跳落嚟，衝咗第一。",
+   "牛跑第二，老虎跑第三。",
+   "山羊（有人話係綿羊）第八個到。",
+   "豬係十二隻之中最後一個到嘅。",
+   "2027年係羊年，喺2月6日開始。"
+  ],
+  "words": 116,
+  "picture_prompt": "A warm, respectful flat children's-book illustration of a friendly brown ox swimming across a blue river with a small grey rat sitting on its back, green far bank, soft sky. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "Twelve realistic animals (rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog and pig) standing together in a row on a green hillside under a bright sky, painted in a soft traditional Chinese landscape style. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A wide river with misty mountains and a golden-roofed palace in the clouds in the distance, a group of animals lining up on the near riverbank ready for a race, calm morning light. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A small rat riding on the back of a large ox as it swims across a wide river, a tiger swimming alongside, misty hills, near a red finish ribbon strung between two posts. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A goat standing at the riverbank beside a red finish ribbon between two posts, a pig arriving last at the back with other animals, cheerful sunny scene, no text. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#CFE8F5\"/><rect x=\"0\" y=\"128\" width=\"320\" height=\"52\" fill=\"#4F93B8\"/><rect x=\"250\" y=\"100\" width=\"70\" height=\"40\" fill=\"#8CC17E\"/><ellipse cx=\"60\" cy=\"150\" rx=\"26\" ry=\"4\" fill=\"#8FC1DB\"/><ellipse cx=\"180\" cy=\"158\" rx=\"30\" ry=\"4\" fill=\"#8FC1DB\"/><ellipse cx=\"280\" cy=\"160\" rx=\"24\" ry=\"4\" fill=\"#8FC1DB\"/><rect x=\"80\" y=\"78\" width=\"120\" height=\"48\" fill=\"#7A4B2A\" rx=\"18\"/><rect x=\"100\" y=\"114\" width=\"12\" height=\"20\" fill=\"#7A4B2A\"/><rect x=\"170\" y=\"114\" width=\"12\" height=\"20\" fill=\"#7A4B2A\"/><circle cx=\"210\" cy=\"92\" r=\"24\" fill=\"#7A4B2A\"/><polygon points=\"196,72 190,52 204,66\" fill=\"#F7ECD0\"/><polygon points=\"222,72 232,52 236,70\" fill=\"#F7ECD0\"/><circle cx=\"216\" cy=\"90\" r=\"3\" fill=\"#FFFFFF\"/><ellipse cx=\"124\" cy=\"66\" rx=\"15\" ry=\"10\" fill=\"#9AA3AE\"/><circle cx=\"140\" cy=\"62\" r=\"7\" fill=\"#9AA3AE\"/><circle cx=\"136\" cy=\"54\" r=\"4\" fill=\"#F4A6C0\"/><path d=\"M110 68 Q96 74 92 62\" fill=\"none\" stroke=\"#9AA3AE\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"142\" cy=\"60\" r=\"1.5\" fill=\"#1B1A20\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "vocab",
+    "q": "What is a legend?",
+    "answer": "A legend is an old {story}.",
+    "distractors": [
+     "song",
+     "game",
+     "map",
+     "lesson"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "A legend is",
+     "an old story."
+    ],
+    "chunk_decoys": [
+     "an old song.",
+     "a new game."
+    ],
+    "sentence_decoys": [
+     "A legend is an old song.",
+     "A legend is a new game.",
+     "A legend is a school lesson."
+    ],
+    "build_decoys": [
+     "song",
+     "game",
+     "map",
+     "lesson"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "What did the Jade Emperor hold?",
+    "answer": "The Jade Emperor held a great {race}.",
+    "distractors": [
+     "party",
+     "dance",
+     "school",
+     "market"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "The Jade Emperor held",
+     "a great race."
+    ],
+    "chunk_decoys": [
+     "a great party.",
+     "a big market."
+    ],
+    "sentence_decoys": [
+     "The Jade Emperor held a great party.",
+     "The Jade Emperor held a great dance.",
+     "The Jade Emperor held a big market."
+    ],
+    "build_decoys": [
+     "party",
+     "dance",
+     "school",
+     "market"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "How did the Rat cross the river?",
+    "answer": "The Rat rode across the river on the Ox's {back}.",
+    "distractors": [
+     "foot",
+     "tail",
+     "horn",
+     "boat"
+    ],
+    "hint": "Look at sentence 5.",
+    "chunks": [
+     "The Rat rode",
+     "across the river",
+     "on the Ox's back."
+    ],
+    "chunk_decoys": [
+     "on the Ox's foot.",
+     "in a boat."
+    ],
+    "sentence_decoys": [
+     "The Rat rode across the river on the Ox's foot.",
+     "The Rat rode across the river in a boat.",
+     "The Rat rode across the river on the Tiger's back."
+    ],
+    "build_decoys": [
+     "foot",
+     "tail",
+     "horn",
+     "boat"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "retrieval",
+    "q": "How did the Rat finish the race?",
+    "answer": "The Rat hopped off and ran in {first}.",
+    "distractors": [
+     "last",
+     "second",
+     "third",
+     "slowly"
+    ],
+    "hint": "Look at sentence 6.",
+    "chunks": [
+     "The Rat hopped off",
+     "and ran in first."
+    ],
+    "chunk_decoys": [
+     "and ran in last.",
+     "and came second."
+    ],
+    "sentence_decoys": [
+     "The Rat hopped off and ran in last.",
+     "The Rat hopped off and ran in second.",
+     "The Rat stayed on the Ox and came third."
+    ],
+    "build_decoys": [
+     "last",
+     "second",
+     "third",
+     "slowly"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "Which animal is the Year of 2027?",
+    "answer": "In 2027, it is the Year of the {Goat}.",
+    "distractors": [
+     "Rat",
+     "Ox",
+     "Tiger",
+     "Horse"
+    ],
+    "hint": "Look at sentence 10.",
+    "chunks": [
+     "In 2027,",
+     "it is the Year",
+     "of the Goat."
+    ],
+    "chunk_decoys": [
+     "of the Rat.",
+     "of the Ox."
+    ],
+    "sentence_decoys": [
+     "In 2027, it is the Year of the Rat.",
+     "In 2027, it is the Year of the Tiger.",
+     "In 2027, it is the Year of the Horse."
+    ],
+    "build_decoys": [
+     "Rat",
+     "Ox",
+     "Tiger",
+     "Horse"
+    ]
+   }
+  ]
+ },
+ {
+  "set": "cny",
+  "id": "cny-05",
+  "title": "The Lantern Festival",
+  "sentences": [
+   "The Lantern Festival is the last day of Chinese New Year.",
+   "It is held on the fifteenth day of the new year.",
+   "In 2027, it falls on 20 February.",
+   "The moon in the sky is almost full that night.",
+   "People carry bright paper lanterns outdoors at night.",
+   "Lanterns come in many shapes, such as fish, flowers and animals.",
+   "Most lanterns are red, which is a colour for good luck.",
+   "Some lanterns have riddles, which are tricky questions to solve.",
+   "Families eat tangyuan (tong yuen in Cantonese), which are sweet, round rice balls in soup.",
+   "The round shape reminds people of families staying together."
+  ],
+  "paragraphs": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "yue": [
+   "元宵節係農曆新年嘅最後一日。",
+   "佢喺新年嘅第十五日舉行。",
+   "2027年，元宵節喺2月20日。",
+   "嗰晚天上面嘅月亮差唔多圓晒。",
+   "大家會喺夜晚拎住光猛嘅紙燈籠出街。",
+   "燈籠有好多形狀，例如魚、花同動物。",
+   "大部分燈籠都係紅色，紅色係帶嚟好運嘅顏色。",
+   "有啲燈籠掛住燈謎，即係考人嘅謎語，要估答案。",
+   "一家人會食湯圓，即係浸喺糖水入面、又甜又圓嘅糯米丸。",
+   "圓圓哋嘅形狀，令人諗起一家人團聚喺一齊。"
+  ],
+  "words": 103,
+  "picture_prompt": "A warm, respectful flat children's-book illustration in red and gold of a large glowing red lantern with gold caps and a tassel, two smaller orange lanterns beside it, against a deep blue night sky with a few stars. No text in the image, no real people's faces, no people. 16:9.",
+  "picture_prompts": [
+   "A street at dusk strung with rows of glowing red paper lanterns, a few families small in the distance walking beneath them, the first stars appearing, warm festive mood. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A child's hand holding a glowing paper lantern at night, a bright nearly full moon above the rooftops behind, hands only, no faces. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "Paper lanterns of many shapes hanging in rows: a fish, a rabbit, a flower and plain red round ones, small blank paper strips tied to a few of them, no writing, night market glow. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape.",
+   "A white bowl of tangyuan, round white glutinous rice balls in sweet soup, a spoon beside it and steam rising, blurred red lanterns in the background, family hands around the table, no faces. Realistic painted children's-encyclopaedia style, soft natural colours and gentle light. No text, letters, numbers or Chinese characters anywhere in the image. No close-up real faces. 4:3 landscape."
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"180\" fill=\"#1B2340\"/><circle cx=\"40\" cy=\"30\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"290\" cy=\"24\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"120\" r=\"2\" fill=\"#FFFFFF\"/><line x1=\"160\" y1=\"0\" x2=\"160\" y2=\"32\" stroke=\"#E8C547\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"160\" cy=\"96\" rx=\"50\" ry=\"60\" fill=\"#D7263D\"/><path d=\"M160 38 Q122 96 160 154\" fill=\"none\" stroke=\"#A50D26\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M160 38 Q198 96 160 154\" fill=\"none\" stroke=\"#A50D26\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"134\" y=\"30\" width=\"52\" height=\"12\" fill=\"#E8C547\" rx=\"3\"/><rect x=\"134\" y=\"150\" width=\"52\" height=\"12\" fill=\"#E8C547\" rx=\"3\"/><line x1=\"160\" y1=\"162\" x2=\"160\" y2=\"176\" stroke=\"#E8C547\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"52\" stroke=\"#E8C547\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"80\" rx=\"22\" ry=\"28\" fill=\"#F2552C\"/><rect x=\"46\" y=\"50\" width=\"28\" height=\"6\" fill=\"#E8C547\" rx=\"2\"/><rect x=\"46\" y=\"104\" width=\"28\" height=\"6\" fill=\"#E8C547\" rx=\"2\"/><line x1=\"260\" y1=\"0\" x2=\"260\" y2=\"52\" stroke=\"#E8C547\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"260\" cy=\"80\" rx=\"22\" ry=\"28\" fill=\"#F2552C\"/><rect x=\"246\" y=\"50\" width=\"28\" height=\"6\" fill=\"#E8C547\" rx=\"2\"/><rect x=\"246\" y=\"104\" width=\"28\" height=\"6\" fill=\"#E8C547\" rx=\"2\"/></svg>",
+  "questions": [
+   {
+    "n": 1,
+    "type": "retrieval",
+    "q": "On which day is the Lantern Festival held?",
+    "answer": "It is held on the {fifteenth} day of the new year.",
+    "distractors": [
+     "first",
+     "fifth",
+     "tenth",
+     "twelfth"
+    ],
+    "hint": "Look at sentence 2.",
+    "chunks": [
+     "It is held",
+     "on the fifteenth day",
+     "of the new year."
+    ],
+    "chunk_decoys": [
+     "on the first day",
+     "of the old year."
+    ],
+    "sentence_decoys": [
+     "It is held on the first day of the new year.",
+     "It is held on the tenth day of the new year.",
+     "It is held on the fifth day of the new year."
+    ],
+    "build_decoys": [
+     "first",
+     "fifth",
+     "tenth",
+     "twelfth"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "retrieval",
+    "q": "When is the Lantern Festival in 2027?",
+    "answer": "In 2027, it falls on {20} February.",
+    "distractors": [
+     "6",
+     "10",
+     "15",
+     "28"
+    ],
+    "hint": "Look at sentence 3.",
+    "chunks": [
+     "In 2027,",
+     "it falls",
+     "on 20 February."
+    ],
+    "chunk_decoys": [
+     "on 6 February.",
+     "on 28 March."
+    ],
+    "sentence_decoys": [
+     "In 2027, it falls on 6 February.",
+     "In 2027, it falls on 10 February.",
+     "In 2027, it falls on 28 February."
+    ],
+    "build_decoys": [
+     "6",
+     "10",
+     "15",
+     "28"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "retrieval",
+    "q": "What colour are most lanterns?",
+    "answer": "Most lanterns are {red}.",
+    "distractors": [
+     "blue",
+     "green",
+     "white",
+     "black"
+    ],
+    "hint": "Look at sentence 7.",
+    "chunks": [
+     "Most lanterns",
+     "are red."
+    ],
+    "chunk_decoys": [
+     "are blue.",
+     "are black."
+    ],
+    "sentence_decoys": [
+     "Most lanterns are blue.",
+     "Most lanterns are green.",
+     "Most lanterns are white."
+    ],
+    "build_decoys": [
+     "blue",
+     "green",
+     "white",
+     "black"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "vocab",
+    "q": "What are riddles?",
+    "answer": "Riddles are tricky {questions} to {solve}.",
+    "distractors": [
+     "cakes",
+     "songs",
+     "draw",
+     "sing"
+    ],
+    "hint": "Look at sentence 8.",
+    "chunks": [
+     "Riddles are",
+     "tricky questions",
+     "to solve."
+    ],
+    "chunk_decoys": [
+     "sweet cakes",
+     "to sing."
+    ],
+    "sentence_decoys": [
+     "Riddles are tricky cakes to solve.",
+     "Riddles are tricky songs to draw.",
+     "Riddles are easy questions to sing."
+    ],
+    "build_decoys": [
+     "cakes",
+     "songs",
+     "draw",
+     "sing"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "retrieval",
+    "q": "What do families eat?",
+    "answer": "Families eat {tangyuan}, which are sweet, round rice balls in soup.",
+    "distractors": [
+     "hongbao",
+     "noodles",
+     "lanterns",
+     "riddles"
+    ],
+    "hint": "Look at sentence 9.",
+    "chunks": [
+     "Families eat tangyuan,",
+     "which are sweet,",
+     "round rice balls",
+     "in soup."
+    ],
+    "chunk_decoys": [
+     "salty noodles",
+     "flat bread rolls."
+    ],
+    "sentence_decoys": [
+     "Families eat noodles, which are long, thin strips in soup.",
+     "Families eat hongbao, which are sweet, round rice balls in soup.",
+     "Families eat tangyuan, which are salty, flat bread rolls."
+    ],
+    "build_decoys": [
+     "hongbao",
+     "noodles",
+     "lanterns",
+     "riddles"
+    ]
+   }
+  ]
+ }
+]
